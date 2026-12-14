@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.7.0",
+  "version": "0.7.1",
   "updates": [
     {
       "from": "0.2.0",
@@ -695,6 +695,66 @@
           "operation": "download",
           "source": "updates/files/0.7.0/scripts/data.gd",
           "sha256": "aefa5db1618c739053f31dc9c963a69e8b196576fa0550d3e2852bbfc9fed721"
+        }
+      ]
+    },
+    {
+      "from": "0.7.0",
+      "to": "0.7.1",
+      "files": [
+        {
+          "path": "Main.tscn",
+          "operation": "download",
+          "source": "updates/files/0.7.1/Main.tscn",
+          "sha256": "ab0ca01a4aa3aa8236e0c73221f012d57d0777a6ef9b1101b2e56f225b239097"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.7.1/project.godot",
+          "sha256": "04f867f9a4abfdc4fd2bc6d699107b1d173c4ece2126da38b38c9b5f1a329b87"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.1/scripts/aram_v71.gd",
+          "sha256": "7b217a663b354ae5ce8c0024b1a2445211371564f3a04cf25b53916af52a2c64"
+        },
+        {
+          "path": "scripts/aram_v71.gd.uid",
+          "operation": "download",
+          "source": "updates/files/0.7.1/scripts/aram_v71.gd.uid",
+          "sha256": "78c55dc5dae8f01cc11bd0a89820a795bf3cb528f1855a214e030d1d7569395b"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.1/scripts/main.gd",
+          "sha256": "ddc1313c8b7967287cd97cb6e5eeda21accf084bad049d1fb96d8a8beb8ac99c"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.1/scripts/season.gd",
+          "sha256": "3bf7ba85ebf006a53888b7b9f0d5893727333d8a7148457d7a92b858a6e91e00"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.1/scripts/client_ui.gd",
+          "sha256": "34d7334fe72a625c1659470a35079cd42cb0b7693e312dc7c7592a6244494033"
+        },
+        {
+          "path": "scripts/polish.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.1/scripts/polish.gd",
+          "sha256": "2a6dfde0d13902bdcda71580f445bef04bbcffda4ea7ea415147672f644ac46b"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.1/scripts/upgrade.gd",
+          "sha256": "20f94548265a8646b0c676a985a299a77ceaa9f5b0a37ea55777f6c8af23496a"
         }
       ]
     }
