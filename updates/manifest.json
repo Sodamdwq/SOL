@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.7.1",
+  "version": "0.7.2",
   "updates": [
     {
       "from": "0.2.0",
@@ -755,6 +755,54 @@
           "operation": "download",
           "source": "updates/files/0.7.1/scripts/upgrade.gd",
           "sha256": "20f94548265a8646b0c676a985a299a77ceaa9f5b0a37ea55777f6c8af23496a"
+        }
+      ]
+    },
+    {
+      "from": "0.7.1",
+      "to": "0.7.2",
+      "files": [
+        {
+          "path": "Main.tscn",
+          "operation": "download",
+          "source": "updates/files/0.7.2/Main.tscn",
+          "sha256": "002c957e253f4f60b5309117f1a0fff76e94831265b85b921865939530d7eea3"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.7.2/project.godot",
+          "sha256": "769aa606cb277331ec265015beaf42005624a1db190a7930d3bc89cf1a2ecd15"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.2/scripts/client_ui.gd",
+          "sha256": "f16ab02c5c74f3ec467200a59d8fc6bdf2d2ef0ae1c52c471188f86aa634c1e7"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.2/scripts/season.gd",
+          "sha256": "7a0cb340520b59418b9a55e30a989bfffa4adf28e236a2e320cf81976b6faf70"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.2/scripts/aram_v71.gd",
+          "sha256": "3cf750a2388a4dc798ccdfaac43cffe3b5a2d877534f835787b3cc0e5c9db0b2"
+        },
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.2/scripts/reforge_v72.gd",
+          "sha256": "7814163e26f41b1d3661639c750c83e216f076bb6ca2fb55bd2e7daa680f58fc"
+        },
+        {
+          "path": "scripts/reforge_v72.gd.uid",
+          "operation": "download",
+          "source": "updates/files/0.7.2/scripts/reforge_v72.gd.uid",
+          "sha256": "a384be3d141a6a69f6427b898171cca42e8ecc1d10473f571203f3df3370c110"
         }
       ]
     }
