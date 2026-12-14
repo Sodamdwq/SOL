@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "updates": [
     {
       "from": "0.2.0",
@@ -81,6 +81,50 @@
           "new": "config/version=\"0.3.0\"",
           "before_sha256": "31104909b6016fb6f89cf7f969deff929b42b69cbdc6a40e7067a629157743d3",
           "sha256": "836e3e3b3a3daa31ffe9d76b1873996bf133715fa57477f3b6e1d8a04e46375c"
+        }
+      ]
+    },
+    {
+      "from": "0.3.0",
+      "to": "0.4.0",
+      "files": [
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.4.0/combat.gd",
+          "sha256": "48bc4fa83c628afd499dc0db5ba893842f5857d99498f10a141b7b79cb70191e"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "replace_text",
+          "old": "v0.3.0",
+          "new": "v0.4.0",
+          "before_sha256": "4adc36953e9f58c28ab0d58693b38137c3abcfafbc7eaa190fcdde78e9f51be3",
+          "sha256": "4c172fc52b4ebeb9139ef2cca90b776fdb29f83e7ea42189fac327b3202fe150"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "replace_text",
+          "old": "(v.pos.x+70.2)/140.4",
+          "new": "(v.pos.x+80)/160",
+          "before_sha256": "aadc513ac026aba2911ebbd168cd57346ff6fee1897ae1118365e4d6208793b1",
+          "sha256": "223785cb639fbfa99bd5a8f63830a988525a58dd9c5b3bf446a31680c7297803"
+        },
+        {
+          "path": "Main.tscn",
+          "operation": "replace_text",
+          "old": "res://scripts/upgrade.gd",
+          "new": "res://scripts/combat.gd",
+          "before_sha256": "0c4b3027cfe2ea66191135ba649ceaf4a6de27fa9362e2e84cc10fc753a4029e",
+          "sha256": "400b1fdb6098bea5e1398e4cb33cd618afacb498aabf39197c0f2d0cffb9eea7"
+        },
+        {
+          "path": "project.godot",
+          "operation": "replace_text",
+          "old": "config/version=\"0.3.0\"",
+          "new": "config/version=\"0.4.0\"",
+          "before_sha256": "836e3e3b3a3daa31ffe9d76b1873996bf133715fa57477f3b6e1d8a04e46375c",
+          "sha256": "d3c64e853e98b38dc9eb4526f3dd6224ed1d8edffeab75f4145c28b7e69769f8"
         }
       ]
     }
