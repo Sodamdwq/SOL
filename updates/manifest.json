@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.2.1",
+  "version": "0.3.0",
   "updates": [
     {
       "from": "0.2.0",
@@ -21,6 +21,66 @@
           "new": "개발 버전 0.2.1",
           "before_sha256": "ecbdb4b96dfd7f7379c555b4de207f00c62d980dcba3087ae808955295e9daa0",
           "sha256": "e39b29ade4d093ef1fa576262663cfa2baa7f5f6d1acddfd68cd957e5344c274"
+        }
+      ]
+    },
+    {
+      "from": "0.2.1",
+      "to": "0.3.0",
+      "files": [
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.3.0/upgrade.gd",
+          "sha256": "4adc36953e9f58c28ab0d58693b38137c3abcfafbc7eaa190fcdde78e9f51be3"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "replace_text",
+          "old": "\t\t\tif in_base(u):\n\t\t\t\tu.hp=minf(u.maxhp,u.hp+u.maxhp*0.14*dt); u.mp=minf(u.maxmp,u.mp+u.maxmp*0.2*dt)\n\t\t\telse: u.hp=minf(u.maxhp,u.hp+(4.0 if u.regen else 1.6)*dt)",
+          "new": "\t\t\tu.hp=minf(u.maxhp,u.hp+(4.0 if u.regen else 1.6)*dt)",
+          "before_sha256": "e39b29ade4d093ef1fa576262663cfa2baa7f5f6d1acddfd68cd957e5344c274",
+          "sha256": "f4a28412f0074aef58c63217bf187de47a65e26873de1280047f612205f7fa3f"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "replace_text",
+          "old": "\tif u.hp/u.maxhp < (0.30 if difficulty>0 else 0.18): u.retreat=true\n",
+          "new": "",
+          "before_sha256": "f4a28412f0074aef58c63217bf187de47a65e26873de1280047f612205f7fa3f",
+          "sha256": "1701d50ed029d3855bbd2c086e38bc4c9d5108a3513ead51026c81c45c94c120"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "replace_text",
+          "old": "if u.attack_move and u.target==0: u.target=nearest(u,6.5)",
+          "new": "if u.attack_move and u.target==0: u.target=nearest(u,maxf(6.5,u[\"range\"]+0.25))",
+          "before_sha256": "1701d50ed029d3855bbd2c086e38bc4c9d5108a3513ead51026c81c45c94c120",
+          "sha256": "27eeb7ec2ee7cafa6edf2e0f94091d45999c6dcd26264f4ca1e4b94a66cb5d7f"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "replace_text",
+          "old": "(v.pos.x+52)/104*lane.size.x,(v.pos.z+8)/16*lane.size.y",
+          "new": "(v.pos.x+70.2)/140.4*lane.size.x,(v.pos.z+10.2)/20.4*lane.size.y",
+          "before_sha256": "816277933728ddb66802cc0d6c4bf3cc0813e881f42839af3978bc798f3a5eee",
+          "sha256": "aadc513ac026aba2911ebbd168cd57346ff6fee1897ae1118365e4d6208793b1"
+        },
+        {
+          "path": "Main.tscn",
+          "operation": "replace_text",
+          "old": "res://scripts/main.gd",
+          "new": "res://scripts/upgrade.gd",
+          "before_sha256": "a25bcdc17865b064333f0236045e2e6e5b86e0f3236f9403a486c7ffea0715ad",
+          "sha256": "0c4b3027cfe2ea66191135ba649ceaf4a6de27fa9362e2e84cc10fc753a4029e"
+        },
+        {
+          "path": "project.godot",
+          "operation": "replace_text",
+          "old": "config/version=\"0.2.1\"",
+          "new": "config/version=\"0.3.0\"",
+          "before_sha256": "31104909b6016fb6f89cf7f969deff929b42b69cbdc6a40e7067a629157743d3",
+          "sha256": "836e3e3b3a3daa31ffe9d76b1873996bf133715fa57477f3b6e1d8a04e46375c"
         }
       ]
     }
