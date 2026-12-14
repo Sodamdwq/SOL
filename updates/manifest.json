@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.6.1",
+  "version": "0.6.2",
   "updates": [
     {
       "from": "0.2.0",
@@ -569,6 +569,84 @@
           "operation": "download",
           "source": "updates/files/0.6.1/scripts/visual.gd.uid",
           "sha256": "9e33adff7314d906ee835c6e00273273eb044402da601ce7fee2f7ca21b4618d"
+        }
+      ]
+    },
+    {
+      "from": "0.6.1",
+      "to": "0.6.2",
+      "files": [
+        {
+          "path": "Main.tscn",
+          "operation": "download",
+          "source": "updates/files/0.6.2/Main.tscn",
+          "sha256": "0d06decd541651ca0d19c67dcf0a0986e89dac77c0cc4951ae23ef50873b10af"
+        },
+        {
+          "path": "assets/abilities.webp",
+          "operation": "download",
+          "source": "updates/files/0.6.2/assets/abilities.webp",
+          "sha256": "a702403ee36253aff590f89c35a8b9434805733c153f5df7311d486398b246cb"
+        },
+        {
+          "path": "assets/voice/allykill.wav",
+          "operation": "download",
+          "source": "updates/files/0.6.2/assets/voice/allykill.wav",
+          "sha256": "541a2dbee84802d612824fe5b348c1af87f5d5fe3b1212bdce926920659c1e38"
+        },
+        {
+          "path": "assets/voice/death.wav",
+          "operation": "download",
+          "source": "updates/files/0.6.2/assets/voice/death.wav",
+          "sha256": "5e446f4f37e7b02a15d1edb013bacd5ebf5dea69ab07e0f07b89e867a85baa33"
+        },
+        {
+          "path": "assets/voice/enemykill.wav",
+          "operation": "download",
+          "source": "updates/files/0.6.2/assets/voice/enemykill.wav",
+          "sha256": "d0b02cb3a024055673a4a2215401191cd6667bbf19b918cb1e2d161741679eec"
+        },
+        {
+          "path": "assets/voice/ownkill.wav",
+          "operation": "download",
+          "source": "updates/files/0.6.2/assets/voice/ownkill.wav",
+          "sha256": "4d2581c36c9e6706e197f59d22cafc0f4728b4ed056ecf0d02fe1714d23db448"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.6.2/project.godot",
+          "sha256": "e83ba93fe067ea0457c2e14d89ed3da027064737361afb85628e6344d0b8c428"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.6.2/scripts/client_ui.gd",
+          "sha256": "65a21bfdb822d118a93dc947cb1f3058c5dfd1a7d1f836b9f3279dbf23b82c02"
+        },
+        {
+          "path": "scripts/hud_v62.gd",
+          "operation": "download",
+          "source": "updates/files/0.6.2/scripts/hud_v62.gd",
+          "sha256": "24ca3d779383e139a14c4beed0605a18cc82f16e973a2cec9d9cc021675413fd"
+        },
+        {
+          "path": "scripts/hud_v62.gd.uid",
+          "operation": "download",
+          "source": "updates/files/0.6.2/scripts/hud_v62.gd.uid",
+          "sha256": "30f4ca29c03bd2289a02df783cef357d80483cedcb64d01b3f205d616f499447"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "download",
+          "source": "updates/files/0.6.2/scripts/minimap.gd",
+          "sha256": "8979e99a98dbb9a1809e262c9bbeed5eeb303d0eee815a370744b9a8cbc10b20"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.6.2/scripts/season.gd",
+          "sha256": "07849c3e92c3531d0c4b50643a0d584cb66d2e0d0ceb72541996aac3871c1464"
         }
       ]
     }
