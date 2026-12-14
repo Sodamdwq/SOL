@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.6.2",
+  "version": "0.7.0",
   "updates": [
     {
       "from": "0.2.0",
@@ -647,6 +647,54 @@
           "operation": "download",
           "source": "updates/files/0.6.2/scripts/season.gd",
           "sha256": "07849c3e92c3531d0c4b50643a0d584cb66d2e0d0ceb72541996aac3871c1464"
+        }
+      ]
+    },
+    {
+      "from": "0.6.2",
+      "to": "0.7.0",
+      "files": [
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.0/scripts/arena_v70.gd",
+          "sha256": "817e413aca10025a84f91f80fab7cb86e02e73ddec2d2fe0e7ea8096ed0a0d89"
+        },
+        {
+          "path": "scripts/arena_v70.gd.uid",
+          "operation": "download",
+          "source": "updates/files/0.7.0/scripts/arena_v70.gd.uid",
+          "sha256": "583381e0a68d637f80b4aeb47b34ec9e777f86314538c87643400082dd018df4"
+        },
+        {
+          "path": "Main.tscn",
+          "operation": "download",
+          "source": "updates/files/0.7.0/Main.tscn",
+          "sha256": "d847c28673b9640579ad2b663b7829ab8dca231fbfcd538c84042424a7cda2cc"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.7.0/project.godot",
+          "sha256": "57047d92ff7c6e91d4df4821749ad57f98a1a7168f1743638194671aa35a7e3c"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.0/scripts/season.gd",
+          "sha256": "4458b5b3f54de2751a84bff93a4dbda85cb55e7c9296eb86672ad92605ba8d6c"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.0/scripts/minimap.gd",
+          "sha256": "df5521f877a4baab4a2df8c7f9d56ea976461637bbdf88016e99df9dd9aee8bd"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.0/scripts/data.gd",
+          "sha256": "aefa5db1618c739053f31dc9c963a69e8b196576fa0550d3e2852bbfc9fed721"
         }
       ]
     }
