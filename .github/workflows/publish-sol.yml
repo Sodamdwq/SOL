@@ -1,0 +1,31 @@
+name: Publish SOL update
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'SOL_v*_Update.zip'
+      - 'packages/SOL_v*_Update.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sol-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and stage update
+        run: python3 tools/publish_package.py
+      - name: Publish to existing launcher
+        run: |
+          git config user.name "SOL Release Bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates/
+          if git diff --cached --quiet; then
+            echo "No new update"
+            exit 0
+          fi
+          git commit -m "Publish SOL automatic update"
+          git push origin HEAD:main
