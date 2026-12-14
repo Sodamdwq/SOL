@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "updates": [
     {
       "from": "0.2.0",
@@ -125,6 +125,42 @@
           "new": "config/version=\"0.4.0\"",
           "before_sha256": "836e3e3b3a3daa31ffe9d76b1873996bf133715fa57477f3b6e1d8a04e46375c",
           "sha256": "d3c64e853e98b38dc9eb4526f3dd6224ed1d8edffeab75f4145c28b7e69769f8"
+        }
+      ]
+    },
+    {
+      "from": "0.4.0",
+      "to": "0.5.0",
+      "files": [
+        {
+          "path": "scripts/polish.gd",
+          "operation": "download",
+          "source": "updates/files/0.5.0/polish.gd",
+          "sha256": "e1ec200a8dbadb7b84df6220e18847907f7898f7e41a402a1bb5b925d2ed3847"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "replace_text",
+          "old": "if v.dead: continue",
+          "new": "if v.dead: continue\n\t\tif game.units.has(game.local_id) and game.has_method(\"visible_to\") and not game.visible_to(v,game.units[game.local_id].team): continue",
+          "before_sha256": "223785cb639fbfa99bd5a8f63830a988525a58dd9c5b3bf446a31680c7297803",
+          "sha256": "7f07b5f842341b2ab195b1519e5e1f157ba707fb70f47d20b172a3e07a1fb862"
+        },
+        {
+          "path": "Main.tscn",
+          "operation": "replace_text",
+          "old": "res://scripts/combat.gd",
+          "new": "res://scripts/polish.gd",
+          "before_sha256": "400b1fdb6098bea5e1398e4cb33cd618afacb498aabf39197c0f2d0cffb9eea7",
+          "sha256": "ba249e5c50fe9648c3488674e3ccaa2e258b281dc79db02b4bc048dc858eeedc"
+        },
+        {
+          "path": "project.godot",
+          "operation": "replace_text",
+          "old": "config/version=\"0.4.0\"",
+          "new": "config/version=\"0.5.0\"",
+          "before_sha256": "d3c64e853e98b38dc9eb4526f3dd6224ed1d8edffeab75f4145c28b7e69769f8",
+          "sha256": "919d57fb67fda5795118c6387308f4cff2b4b9559148451d726a1c9b5a8217a8"
         }
       ]
     }
