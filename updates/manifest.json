@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "version": "0.2.1",
+  "updates": [
+    {
+      "from": "0.2.0",
+      "to": "0.2.1",
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "replace_text",
+          "old": "config/version=\"0.2.0\"",
+          "new": "config/version=\"0.2.1\"",
+          "before_sha256": "eb500b267769d989706fcfddea55dbe3466bf89865d01bec8482bdcab9aaed4b",
+          "sha256": "31104909b6016fb6f89cf7f969deff929b42b69cbdc6a40e7067a629157743d3"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "replace_text",
+          "old": "개발 버전 0.2.0",
+          "new": "개발 버전 0.2.1",
+          "before_sha256": "ecbdb4b96dfd7f7379c555b4de207f00c62d980dcba3087ae808955295e9daa0",
+          "sha256": "e39b29ade4d093ef1fa576262663cfa2baa7f5f6d1acddfd68cd957e5344c274"
+        }
+      ]
+    }
+  ]
+}
