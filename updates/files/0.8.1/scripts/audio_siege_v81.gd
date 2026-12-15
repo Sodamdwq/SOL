@@ -131,7 +131,7 @@ func install_audio81(name:String,path:String)->bool:
  return true
 
 func next_audio_asset81():
- if asset_next81>=AUDIO_PACKS81.size(): return
+ if request81!=null or asset_next81>=AUDIO_PACKS81.size(): return
  if playing:
   # Never unpack large audio archives in the middle of a match.
   return
@@ -413,8 +413,13 @@ func minion_ai(u:Dictionary):
  if u.target!=0 and units.has(u.target) and not units[u.target].dead: return
  var obj=objective81(u,false)
  if not obj.is_empty():
-  u.target=obj.id
-  u.dest=obj.pos
+  # Advance through the lane until the objective is near enough to engage.
+  if u.pos.distance_to(obj.pos)<=12.0 or u.pos.x*(1.0 if u.team==0 else -1.0)>52.0:
+   u.target=obj.id
+   u.dest=obj.pos
+  else:
+   u.target=0
+   u.dest=Vector3(obj.pos.x,0,0)
 
 func hero_ai(u:Dictionary):
  super.hero_ai(u)
