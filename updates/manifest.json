@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.31",
+  "version": "0.8.32",
   "updates": [
     {
       "from": "0.2.0",
@@ -2645,6 +2645,42 @@
           "operation": "download",
           "source": "updates/files/0.8.31/scripts/client_ui.gd",
           "sha256": "36323cd833e57861b8819d4d367d45352b9f34b148e858abccf454e0f235cc3f"
+        }
+      ]
+    },
+    {
+      "from": "0.8.31",
+      "to": "0.8.32",
+      "files": [
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.32/scripts/akane_v812.gd",
+          "sha256": "af956b9b2d39c937b20f88517e8b88ea80e7386c0a9886c96911191148a1a6d7"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.32/scripts/presentation_v814.gd",
+          "sha256": "b775c138f3d3a45e1393822422a4884b103314a3d4ee558e3b7630f620a1cbbc"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.32/project.godot",
+          "sha256": "9cbfc3af824c9d75c132727acf962539007064b4b2ecfe5f82331c333b379026"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.32/scripts/season.gd",
+          "sha256": "ae590d22389149fad827a3e627287dbbbfd9aa4430155240d40289c9d62e4659"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.32/scripts/client_ui.gd",
+          "sha256": "a0b610ca5142e2c0ce9c5fe2eecb68be1d27ee628a70d1e09f5c2b1d1e7ff229"
         }
       ]
     }
