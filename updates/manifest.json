@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.7.2",
+  "version": "0.7.3",
   "updates": [
     {
       "from": "0.2.0",
@@ -803,6 +803,54 @@
           "operation": "download",
           "source": "updates/files/0.7.2/scripts/reforge_v72.gd.uid",
           "sha256": "a384be3d141a6a69f6427b898171cca42e8ecc1d10473f571203f3df3370c110"
+        }
+      ]
+    },
+    {
+      "from": "0.7.2",
+      "to": "0.7.3",
+      "files": [
+        {
+          "path": "Main.tscn",
+          "operation": "download",
+          "source": "updates/files/0.7.3/Main.tscn",
+          "sha256": "19e12fc2d748b434e6bd9b829310bd5d52aad977cdf2762bb1f7841e44d701bf"
+        },
+        {
+          "path": "assets/sol73_items.webp",
+          "operation": "download",
+          "source": "updates/files/0.7.3/assets/sol73_items.webp",
+          "sha256": "e8a1385ce802b5cfd2c8f692d8f4e34ea29b93869cbd6ec986d6b051648a39d7"
+        },
+        {
+          "path": "assets/sol73_skills.webp",
+          "operation": "download",
+          "source": "updates/files/0.7.3/assets/sol73_skills.webp",
+          "sha256": "5865dcc8fdeec6504c0b699bdec54232be59ffa2a9f6a8cfa9845d75e171d727"
+        },
+        {
+          "path": "assets/sol73_spells.webp",
+          "operation": "download",
+          "source": "updates/files/0.7.3/assets/sol73_spells.webp",
+          "sha256": "7d936543564691730bb6bcb2c8637e5348e3d8e6b51e922818e385b0d1fa19db"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.7.3/project.godot",
+          "sha256": "625db32aee7991249a502b59ac58bd189320c3aa0787813e950fe0a0ea5690e5"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.3/scripts/shop_v73.gd",
+          "sha256": "9282c20494f07b2fe3bf399d272a5655b755e356d8d1f48714c3becce8515a9e"
+        },
+        {
+          "path": "scripts/shop_v73.gd.uid",
+          "operation": "download",
+          "source": "updates/files/0.7.3/scripts/shop_v73.gd.uid",
+          "sha256": "176e0361fadb657a4d7faa1c71a5233afeeeb6a6817a569a89e50befe2efdcd2"
         }
       ]
     }
