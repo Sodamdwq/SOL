@@ -230,10 +230,26 @@ func build_ui():
  super.build_ui()
  var small_icons:Array[Texture2D]=[]
  for i in range(D.SPELLS.size()):
-  var im=spell_icon(i).get_image()
+  var tex=spell_icon(i)
+  if tex==null:
+   small_icons.append(null)
+   continue
+  var im=tex.get_image()
+  if im==null or im.is_empty():
+   small_icons.append(null)
+   continue
   im.resize(24,24,Image.INTERPOLATE_LANCZOS)
   small_icons.append(ImageTexture.create_from_image(im))
  for b in [spell_d,spell_f]:
+  for style in ["normal","hover","pressed","disabled","focus"]:
+   var frame=StyleBoxFlat.new()
+   frame.bg_color=Color("182739") if style!="hover" else Color("253c54")
+   frame.border_color=Color("60748a")
+   frame.set_content_margin_all(4)
+   frame.set_border_width_all(1)
+   frame.set_corner_radius_all(3)
+   b.add_theme_stylebox_override(style,frame)
+  b.fit_to_longest_item=false
   b.expand_icon=false
   b.custom_minimum_size=Vector2(118,32)
   b.add_theme_font_size_override("font_size",14)
@@ -304,6 +320,13 @@ func _peer_connected(id:int):
   multiplayer.multiplayer_peer.disconnect_peer(id)
   return
  super._peer_connected(id)
+
+@rpc("any_peer","call_remote","reliable")
+func register_player(c:Dictionary):
+ if hosting and draft_phase74==2:
+  multiplayer.multiplayer_peer.disconnect_peer(multiplayer.get_remote_sender_id())
+  return
+ super.register_player(c)
 
 func finish_draft74():
  if not ready_picks.has(1): peers[1]=config()
