@@ -74,7 +74,7 @@ static func gather(n:Node,skeletons:Array,players:Array):
 # Build an anatomical frame from the rest rig, independent of Blender's
 # export axes. Toes establish forward and the hip line establishes lateral.
 static func anatomy(sk:Skeleton3D,m:Dictionary)->Basis:
- var x=sk.get_bone_global_rest(int(m[9])).origin-sk.get_bone_global_rest(int(m[6])).origin
+ var x=sk.get_bone_global_rest(int(m[6])).origin-sk.get_bone_global_rest(int(m[9])).origin
  var up=sk.get_bone_global_rest(int(m[5])).origin-sk.get_bone_global_rest(int(m[1])).origin
  up=up.normalized()
  x=(x-up*x.dot(up)).normalized()
@@ -132,7 +132,6 @@ static func import_glb(bytes:PackedByteArray)->bool:
  sk.reset_bone_poses()
  sk.force_update_all_bone_transforms()
  var basis=anatomy(sk,m)
- align_sides(sk,m,basis)
  var bank={"node":n,"sk":sk,"player":player,"map":m,"basis":basis}
  banks.append(bank)
  for name in player.get_animation_list():
@@ -234,20 +233,15 @@ static func sample(entry:Dictionary,p:float)->Dictionary:
   pts[key]=b.inverse()*r.origin
  var hip:int=bank.map[1]
  var delta=b.inverse()*(sk.get_bone_global_pose(hip).origin-sk.get_bone_global_rest(hip).origin)
- var size=maxf(.001,Vector3(pts[5]-pts[1]).length())
+ var extent:Vector3=pts[5]-pts[1]
+ var size=maxf(.001,extent.length())
  return {"rest":rest,"poses":poses,"pts":pts,"delta":delta/size,"length":anim.length}
 
 static func target_map(m:Dictionary)->Dictionary:
  var sk:Skeleton3D=m.mesh_skeleton837
- var mp:Dictionary=m.mesh_mapping837.duplicate()
  var extra=map_bones(sk)
- # The imported target has already been aligned to SOL's +Z convention.
- var conv:Basis=m.mesh_convert837
- if complete(extra):
-  align_sides(sk,extra,conv.inverse())
-  for id in [25,26,27,28]:
-   if extra.has(id): mp[id]=extra[id]
- return mp
+ if complete(extra): return extra
+ return {}
 
 static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  if banks.is_empty(): return false
@@ -255,7 +249,9 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var kind=int(info.get("kind",-1))
  var moving=float(info.get("move",0.0))
  var dead=bool(info.get("dead",false))
- if dead: return false
+ if dead:
+  m.erase("clip842")
+  return false
  var p=float(info.get("p",0.0))
  var variant=int(info.get("variant",0))
  var reverse=bool(info.get("reverse",false))
@@ -294,13 +290,13 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  for i in chain:
   var j:int=chain[i]
   if not src.pts.has(i) or not src.pts.has(j): continue
-  var from=conv*(sk.get_bone_global_rest(int(mp[j])).origin-sk.get_bone_global_rest(int(mp[i])).origin)
+  var from_dir=conv*(sk.get_bone_global_rest(int(mp[j])).origin-sk.get_bone_global_rest(int(mp[i])).origin)
   var to:Vector3=src.pts[j]-src.pts[i]
-  if from.length_squared()>.000001 and to.length_squared()>.000001: corr[i]=Basis(Quaternion(from.normalized(),to.normalized()))
+  if from_dir.length_squared()>.000001 and to.length_squared()>.000001: corr[i]=Basis(Quaternion(from_dir.normalized(),to.normalized()))
  for pair in [[8,7],[11,10],[14,13],[17,16]]:
   if corr.has(pair[1]): corr[pair[0]]=corr[pair[1]]
  # Never move the gameplay root: retain only small body-weight shifts.
- var size=(sk.get_bone_global_rest(int(mp[5])).origin-sk.get_bone_global_rest(int(mp[1])).origin).length()*base.basis.get_scale().y
+ var size=PREC.rest_point839(body,sk,int(mp[5])).distance_to(PREC.rest_point839(body,sk,int(mp[1])))
  var delta:Vector3=src.delta*size
  var shift=Vector3(clampf(delta.x,-.12,.12),clampf(delta.y,-.23,.15),clampf(delta.z,-.14,.14))
  var last_shift:Vector3=state.get("shift",Vector3.ZERO)
@@ -331,7 +327,10 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  # The weapon is a rigid prop fixed to the retargeted hand, not a separate
  # independently animated object. The clip's wrist now owns the swing.
  var ik:Dictionary=m.ik839
- var right:Dictionary=ik.right
+ if not state.has("hand_right"):
+  state.hand_right=PREC.hand_info839(body,sk,int(mp[11]),int(mp[10]))
+  state.hand_left=PREC.hand_info839(body,sk,int(mp[8]),int(mp[7]))
+ var right:Dictionary=state.hand_right
  var hand=sk.get_bone_global_pose(int(mp[11]))
  var frame=PREC.world_basis839(body,sk)*hand.basis.orthonormalized()*right.frame
  var z=frame.x.normalized()
@@ -339,11 +338,12 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var y=z.cross(x).normalized()
  var blade=Basis(x,y,z).orthonormalized()
  var size_weapon=clampf(float(right.length)/.085,.57,.76)
+ m.clip_sheath_side842=-signf(PREC.body_point839(body,sk,int(mp[9])).x-PREC.body_point839(body,sk,int(mp[6])).x)
  m.weapon_scale841=size_weapon
  var palm=PREC.body_point839(body,sk,int(mp[11]))+frame.y.normalized()*float(right.length)
  weapon.transform=Transform3D(blade.scaled(Vector3.ONE*size_weapon),palm+blade.z*(.09*size_weapon))
  PREC.grip839(sk,right,.89)
- PREC.grip839(sk,ik.left,.48 if kind>=0 else .26)
+ PREC.grip839(sk,state.hand_left,.48 if kind>=0 else .26)
  PREC.secondary840(m,sk,kind,p,moving,dt)
  sk.force_update_all_bone_transforms()
  return true
