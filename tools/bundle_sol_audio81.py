@@ -1,4 +1,5 @@
 """Bundle CC0 audio from original artist download links; publish only after validation."""
+# The workflow installs FFmpeg/ffprobe before running this script.
 from pathlib import Path
 import hashlib
 import io
