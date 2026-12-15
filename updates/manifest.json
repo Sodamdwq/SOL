@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.23",
+  "version": "0.8.24",
   "updates": [
     {
       "from": "0.2.0",
@@ -2321,6 +2321,60 @@
           "operation": "download",
           "source": "updates/files/0.8.23/scripts/client_ui.gd",
           "sha256": "24f2997e3a0d3f719b1b130fc98c54bc5ef16f56c7e15e6b490a23a96908b129"
+        }
+      ]
+    },
+    {
+      "from": "0.8.23",
+      "to": "0.8.24",
+      "files": [
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.24/scripts/items_v89.gd",
+          "sha256": "4addbc5f5d731a248ba3cbe5a1c5dc407425ee26deb01eef2fe5bd1c5170968a"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.24/project.godot",
+          "sha256": "10d29cf6df0de3b6f14c12201eb484b44d736b5df11e747dc94cd258cac52509"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.24/scripts/season.gd",
+          "sha256": "85a82e7c3758b35d518a99c472916bf9ef6125e79939d79bb2018acf79059222"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.24/scripts/client_ui.gd",
+          "sha256": "0930840215e58897c757d2e782d45744a81e0a807b05ff9c4087c8cbfcf57ee0"
+        },
+        {
+          "path": "assets/item_icons_fix824_0.json",
+          "operation": "download",
+          "source": "updates/files/0.8.24/assets/item_icons_fix824_0.json",
+          "sha256": "33e2f305d73939d145b29201aa0d5039f838dcdca04a410db41c77e13a436d41"
+        },
+        {
+          "path": "assets/item_icons_fix824_1.json",
+          "operation": "download",
+          "source": "updates/files/0.8.24/assets/item_icons_fix824_1.json",
+          "sha256": "e28c7cf6ce069004b0ebdd3c0cabd3d6dba94f984464828ecc298bc6b877a94c"
+        },
+        {
+          "path": "assets/item_icons_fix824_2.json",
+          "operation": "download",
+          "source": "updates/files/0.8.24/assets/item_icons_fix824_2.json",
+          "sha256": "5dd6aec0f9a654eca403502f87afeede2b8b65edee27768ad66bb950fb7736aa"
+        },
+        {
+          "path": "assets/item_icons_fix824_3.json",
+          "operation": "download",
+          "source": "updates/files/0.8.24/assets/item_icons_fix824_3.json",
+          "sha256": "383ed3be16877558521b0d0fa967b209ac165b053ba172c554fff70e142b2a4a"
         }
       ]
     }
