@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.39",
+  "version": "0.8.40",
   "updates": [
     {
       "from": "0.2.0",
@@ -2969,6 +2969,54 @@
           "operation": "download",
           "source": "updates/files/0.8.39/scripts/client_ui.gd",
           "sha256": "9484c958c4de573d88bc199c299b922ca5b4e1c2961b67cb9d65ff7c6c4c1e83"
+        }
+      ]
+    },
+    {
+      "from": "0.8.39",
+      "to": "0.8.40",
+      "files": [
+        {
+          "path": "scripts/akane_weapon838.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.40/scripts/akane_weapon838.gd",
+          "sha256": "cebe53813a30ca5b4692c2fad72cae3e0ca5fef557dad51a6640dfdae32a848e"
+        },
+        {
+          "path": "scripts/akane_precision839.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.40/scripts/akane_precision839.gd",
+          "sha256": "bb03d8af09879eac36b3a2e94397da3206a1e6f5e0aff248fa2d9e22cf3f2101"
+        },
+        {
+          "path": "scripts/akane_rig836.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.40/scripts/akane_rig836.gd",
+          "sha256": "f381d678e966b7d2a2994bb0bdbc8c8d3d752bfb39e7017a27ccdb7860be963c"
+        },
+        {
+          "path": "scripts/akane_mesh837.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.40/scripts/akane_mesh837.gd",
+          "sha256": "5775a4347b2ebe901b01445d83d05532d403aeb73c14e2966976316b9ffc4206"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.40/project.godot",
+          "sha256": "b397779a4b8ed28bed33729c4cb337593ce942c47ac841cc3c152fda1864ad08"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.40/scripts/season.gd",
+          "sha256": "ca0a9f0ba0a2e43252dbf71b092abda0c543857d54cbd7541c3b804acfaf473c"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.40/scripts/client_ui.gd",
+          "sha256": "8098ea7d57172ba12c6ba691434e1db00cbdfc32ad82203562222d2885d61ca3"
         }
       ]
     }
