@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.27",
+  "version": "0.8.28",
   "updates": [
     {
       "from": "0.2.0",
@@ -2495,6 +2495,36 @@
           "operation": "download",
           "source": "updates/files/0.8.27/scripts/client_ui.gd",
           "sha256": "0198ef95b4968db8bddc872fd0ca79892463bb6205cba11afe79766f57af5833"
+        }
+      ]
+    },
+    {
+      "from": "0.8.27",
+      "to": "0.8.28",
+      "files": [
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.28/scripts/reforge_v72.gd",
+          "sha256": "a29aed0f98d5808da88b61d74d0431697538abdb038c534c486d04aea1780ed1"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.28/project.godot",
+          "sha256": "99de6d67b0df9e2c533c9ad9554d45ec1f73d7f48ffd0aaf42b8ff3d78e8b72c"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.28/scripts/season.gd",
+          "sha256": "0a2230190f0fee108c961506c191683f873d8b76425398dceeddc39b34d4a905"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.28/scripts/client_ui.gd",
+          "sha256": "a30284c781a7734f3ece6ae2bced669ba969e5894e3c06799c1aded1ea71b324"
         }
       ]
     }
