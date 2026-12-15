@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.12",
+  "version": "0.8.13",
   "updates": [
     {
       "from": "0.2.0",
@@ -1685,6 +1685,48 @@
           "operation": "download",
           "source": "updates/files/0.8.12/scripts/akane_v812.gd",
           "sha256": "d754fd984151695244380bdbb65ca23e25b11fea817080f8b2397d310c7c37b4"
+        }
+      ]
+    },
+    {
+      "from": "0.8.12",
+      "to": "0.8.13",
+      "files": [
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.13/scripts/items_v89.gd",
+          "sha256": "b56a5b8e241549437307f57746a8b8dfd0b386023277faac442e580e3d4b403f"
+        },
+        {
+          "path": "assets/item_icons_painted812.b64",
+          "operation": "download",
+          "source": "updates/files/0.8.13/assets/item_icons_painted812.b64",
+          "sha256": "c229246aa4a1eec95197583d7152027c91684dc3694dd87e15ae636f2516dba4"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.13/scripts/tactics_v83.gd",
+          "sha256": "89cc21ddf8d76b8f3df4823bcccc31de0381a8563fda86cb71b5e70d7707d7c5"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.13/project.godot",
+          "sha256": "64c414f547490c194f4a9156f3e8228c730a302b49c85c5531d92b905a9c1982"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.13/scripts/season.gd",
+          "sha256": "464f859cda0a5c739b6195d9643de9782828145c8091fb1de157b5f6948a15db"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.13/scripts/client_ui.gd",
+          "sha256": "efcca707e998c2aa790dd8f4d348d93457a96c36ff03f36d50b494a900978d06"
         }
       ]
     }
