@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.21",
+  "version": "0.8.22",
   "updates": [
     {
       "from": "0.2.0",
@@ -2213,6 +2213,84 @@
           "operation": "download",
           "source": "updates/files/0.8.21/scripts/client_ui.gd",
           "sha256": "e342f4868b20890e49d8061c7b7c7e7440e47a2bf874677e01664db545f698bb"
+        }
+      ]
+    },
+    {
+      "from": "0.8.21",
+      "to": "0.8.22",
+      "files": [
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.22/scripts/items_v89.gd",
+          "sha256": "6e57d17ba33f2a597385f5be8263f1f3abdf88e06ff12c5b572ff3176a8c3fd4"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.22/scripts/tactics_v83.gd",
+          "sha256": "3a042a0e159cfa643bbdc4df5404459b0d27f2b363c954483f2980aa43d38d61"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.22/scripts/main.gd",
+          "sha256": "d4e40cf17282ec12621c90697d02fb26574cff2b001e31e875c11974ce1f6085"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.22/scripts/presentation_v814.gd",
+          "sha256": "0c5bfce6e0fb85585644be07118c683ce06db2a4c87afc8e5ca3f3ddc78cfee9"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.22/project.godot",
+          "sha256": "92e49e3f60797982cfaa0b19bb4b6624fdb5ef870b74ca77d006bb7996310b3c"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.22/scripts/season.gd",
+          "sha256": "11ecd2a7aef976009ea8a63d7a3d112afee8ffcf5ba2405147f6a0d2f1e25fff"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.22/scripts/client_ui.gd",
+          "sha256": "5ff9f7e1ffcdb65e7de02c74175ec9ec8b9ad94afa8c7a9a3c9f8af6c6ceb911"
+        },
+        {
+          "path": "assets/item_icons_rework821_0.json",
+          "operation": "download",
+          "source": "updates/files/0.8.22/assets/item_icons_rework821_0.json",
+          "sha256": "3b482268ba8022b961135eb38169428a1b25dc7a45a85021fd849c01f032b91b"
+        },
+        {
+          "path": "assets/item_icons_rework821_1.json",
+          "operation": "download",
+          "source": "updates/files/0.8.22/assets/item_icons_rework821_1.json",
+          "sha256": "5603155f8506a1a3fe758d9629a5a37b1f79b63d196be54b6c421b3578e507e1"
+        },
+        {
+          "path": "assets/item_icons_rework821_2.json",
+          "operation": "download",
+          "source": "updates/files/0.8.22/assets/item_icons_rework821_2.json",
+          "sha256": "8c1567fc965bead5478d7f35e876660699d506614c6cd5f75a4bdc547a325628"
+        },
+        {
+          "path": "assets/item_icons_rework821_3.json",
+          "operation": "download",
+          "source": "updates/files/0.8.22/assets/item_icons_rework821_3.json",
+          "sha256": "9336ec6ab4e128cbf42b1d63867224a5197056b8c61058b5e61d928c3aeaa444"
+        },
+        {
+          "path": "assets/item_icons_rework821_4.json",
+          "operation": "download",
+          "source": "updates/files/0.8.22/assets/item_icons_rework821_4.json",
+          "sha256": "fe42ecc71e6b33e2b9264afc3d94a3d6cbe14af3a10777cce7c9533d63425c9c"
         }
       ]
     }
