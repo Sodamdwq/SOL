@@ -1,3 +1,4 @@
+param([switch]$SkipImport)
 $ErrorActionPreference='Stop'
 $ProgressPreference='SilentlyContinue'
 $Project=$PSScriptRoot
@@ -28,10 +29,16 @@ try {
     $env:SOL_QA_OUTPUT=$Output
     $Log=Join-Path $Output 'godot.log'
     Write-Host 'Preparing isolated QA scene...'
-    $Import=Start-Process -FilePath $RunExe -ArgumentList ('--headless --path "{0}" --editor --import --quit' -f $Project) -NoNewWindow -Wait -PassThru
-    if ($Import.ExitCode -ne 0) { throw "Project import failed: $($Import.ExitCode)" }
+    if (-not $SkipImport) {
+        $Import=Start-Process -FilePath $RunExe -ArgumentList ('--headless --path "{0}" --editor --import --quit --log-file "{1}"' -f $Project,(Join-Path $Output 'import.log')) -NoNewWindow -Wait -PassThru
+        if ($Import.ExitCode -ne 0) { throw "Project import failed: $($Import.ExitCode)" }
+    }
     Write-Host 'Capturing animations. Keep the window open and do not minimize it.'
-    $Process=Start-Process -FilePath $RunExe -ArgumentList ('--path "{0}" --rendering-method gl_compatibility --windowed --log-file "{1}" res://AnimationQA.tscn' -f $Project,$Log) -NoNewWindow -Wait -PassThru
+    $Process=Start-Process -FilePath $RunExe -ArgumentList ('--path "{0}" --rendering-method gl_compatibility --windowed --log-file "{1}" res://AnimationQA.tscn' -f $Project,$Log) -NoNewWindow -PassThru
+    if (-not $Process.WaitForExit(900000)) {
+        Stop-Process -Id $Process.Id -Force -ErrorAction SilentlyContinue
+        throw 'QA watchdog timed out; partial captures and logs are retained.'
+    }
     if ($Process.ExitCode -ne 0) { throw "QA stopped with exit code $($Process.ExitCode)" }
     $ReportPath=Join-Path $Output 'report.json'
     if (-not (Test-Path -LiteralPath $ReportPath)) { throw 'QA did not create report.json.' }
