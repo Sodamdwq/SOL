@@ -1,0 +1,10 @@
+Music: Joth - Fantasy Orchestral Theme (CC0)
+https://opengameart.org/content/fantasy-orchestral-theme
+request - Heartfelt Battle (CC0)
+https://opengameart.org/content/heartfelt-battle-loopable-fantasy-stringspianohorn
+Sword recordings: StarNinjas, CC0
+https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+RPG Sound Pack: artisticdude, CC0
+https://opengameart.org/content/rpg-sound-pack
+Original fallback effects: SOL procedural synthesis.
+Audio archives downloaded asynchronously and cached on first run if not bundled.
