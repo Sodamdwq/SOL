@@ -188,7 +188,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var drop=float(a[8])+weight*.055
  var rest:Dictionary=state.rest
  var pivot:Vector3=rest[1]
- var shift=Vector3(side*.045*sin(gait)*walk+side*float(a[6])*.003*weight,-drop-fall*.48,.11*walk+thrust-fall*.18)
+ var shift=Vector3(side*.045*sin(gait)*walk+side*float(a[6])*.003*weight,.0-drop-fall*.97,.11*walk+thrust-fall*.18)
  # Rotate around the anatomical pelvis, rather than around the imported
  # mesh origin. Avoid the body orbiting its own feet during R.
  holder.transform=Transform3D(rotate*base.basis,pivot+rotate*(base.origin-pivot)+shift)
@@ -254,6 +254,11 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    rotation846(body,sk,int(mp[ids[0]]),Vector3(-22.0*fall,0,s*9.0*fall))
    rotation846(body,sk,int(mp[ids[1]]),Vector3(45.0*fall,0,0))
   else:
+   var foot_targets:Dictionary=state.get("foot_targets847",{})
+   var previous_foot:Vector3=foot_targets.get(j,foot)
+   if not can_lock: foot=previous_foot.lerp(foot,1.0-exp(-dt*38.0))
+   foot_targets[j]=foot
+   state.foot_targets847=foot_targets
    foot846(body,sk,mp,ids,foot,pitch,s*.13)
  # Sword arm: solve the actual wrist first, then attach rigidly to the palm.
  var right:Dictionary=state.hand_right
@@ -291,7 +296,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var ls=P.body_point839(body,sk,int(mp[6]))
  var long=-blade.y
  var wrist=palm-long*float(right.length)
- P.limb839(body,sk,int(mp[9]),int(mp[10]),int(mp[11]),wrist,rs+rotate*Vector3(side*.30,-.38,-.08),1.0)
+ P.limb839(body,sk,int(mp[9]),int(mp[10]),int(mp[11]),wrist,rs+rotate*Vector3(side*.30,-.38,-.08+.12*weight),1.0)
  var palm_axes=Basis(blade.z,-blade.y,blade.x).orthonormalized()
  var desired_hand=P.world_basis839(body,sk).inverse()*palm_axes*right.frame.inverse()
  P.set_global_basis839(sk,int(mp[11]),desired_hand)
@@ -348,7 +353,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  if cutting and slide.length()>.35 and slide.length()<35.0:
   var edge_goal=-slide.normalized()
   var roll=x.signed_angle_to(edge_goal,z)
-  var correction=clampf(roll,-dt*13.0,dt*13.0)
+  var correction=clampf(roll,-dt*9.0,dt*9.0)
   var conv=P.world_basis839(body,sk)
   P.set_global_basis839(sk,int(mp[11]),Basis(Quaternion(conv.inverse()*z,correction))*hand.basis.orthonormalized())
   hand=sk.get_bone_global_pose(int(mp[11]))
