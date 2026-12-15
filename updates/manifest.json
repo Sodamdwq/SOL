@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.0",
+  "version": "0.8.1",
   "updates": [
     {
       "from": "0.2.0",
@@ -1139,6 +1139,48 @@
           "operation": "download",
           "source": "updates/files/0.8.0/scripts/season.gd",
           "sha256": "254c00f26848b2bf508c7883b7999adcde1bd8db8960d98be3f34893ab6ca9a2"
+        }
+      ]
+    },
+    {
+      "from": "0.8.0",
+      "to": "0.8.1",
+      "files": [
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.1/scripts/audio_siege_v81.gd",
+          "sha256": "a16bcf29cced2a228f2a27eaa8df9dabe46f5957026a9a52db4343111aca10c8"
+        },
+        {
+          "path": "Main.tscn",
+          "operation": "download",
+          "source": "updates/files/0.8.1/Main.tscn",
+          "sha256": "1d011db75f3675d99e415270529f65dd2cd2d436329956bdd60cc8c5d9dfadba"
+        },
+        {
+          "path": "assets/audio81/CREDITS.txt",
+          "operation": "download",
+          "source": "updates/files/0.8.1/assets/audio81/CREDITS.txt",
+          "sha256": "da3a6cd49affa6ddcf75c6b3654e0bdd1321f5b2e27714cc555b9a51249175da"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.1/project.godot",
+          "sha256": "07d3185930561c596088f39ed30a0448fe1716119c6bfd0dbfb64d59bbf57107"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.1/scripts/season.gd",
+          "sha256": "46de04045ddaec1b5110dc7e90291b9cc1ff564cee0c49268d0823030cc01cbc"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.1/scripts/client_ui.gd",
+          "sha256": "7fba52d165951a8f7de655f4849d9a1d3fd3d487489fc88be1fa693cf24a15e9"
         }
       ]
     }
