@@ -274,74 +274,74 @@ func apply_action(u:Dictionary,kind:String,value):
 
 # Per-champion windup (seconds). Zero = deliberately instant mobility or defense.
 const CAST_TIMES75=[
- [0.25,0.0,0.10,0.48],
- [0.24,0.12,0.0,0.58],
- [0.32,0.0,0.16,0.72],
- [0.28,0.38,0.0,0.82],
- [0.18,0.0,0.0,0.24],
- [0.26,0.30,0.12,0.58],
- [0.36,0.0,0.20,0.85],
- [0.42,0.30,0.0,0.40],
- [0.18,0.0,0.0,0.35],
- [0.30,0.48,0.32,0.78],
- [0.42,0.32,0.0,1.15],
- [0.24,0.28,0.28,0.62]
+	[0.25,0.0,0.10,0.48],
+	[0.24,0.12,0.0,0.58],
+	[0.32,0.0,0.16,0.72],
+	[0.28,0.38,0.0,0.82],
+	[0.18,0.0,0.0,0.24],
+	[0.26,0.30,0.12,0.58],
+	[0.36,0.0,0.20,0.85],
+	[0.42,0.30,0.0,0.40],
+	[0.18,0.0,0.0,0.35],
+	[0.30,0.48,0.32,0.78],
+	[0.42,0.32,0.0,1.15],
+	[0.24,0.28,0.28,0.62]
 ]
 func skill_cast_time75(hero:int,slot:int)->float:
- if slot<0 or slot>=4: return 0.0
- return float(CAST_TIMES75[hero][slot])
+	if slot<0 or slot>=4: return 0.0
+	return float(CAST_TIMES75[hero][slot])
 
 func cancel_skill75(u:Dictionary):
- var a:Dictionary=u.get("cast75",{})
- if a.is_empty(): return
- if a.get("channel",false) and not u.dead:
-  u.cd[a.i]=maxf(u.cd[a.i],1.5)
- u.erase("cast75")
- u.anim72_end=match_time
+	var a:Dictionary=u.get("cast75",{})
+	if a.is_empty(): return
+	if a.get("channel",false) and not u.dead:
+		u.cd[a.i]=maxf(u.cd[a.i],1.5)
+	u.erase("cast75")
+	u.anim72_end=match_time
 
 func start_skill75(u:Dictionary,i:int,p:Vector3,target:int)->bool:
- var duration=skill_cast_time75(int(u.hero),i)
- if duration<=0.0 or u.get("release75",false): return false
- if u.stun>0: return true
- cancel_attack(u)
- pending_casts.erase(u.id)
- u.cast75={"i":i,"p":p,"target":target,"start":match_time,"end":match_time+duration,"channel":duration>=0.70}
- u.dest=u.pos; u.target=0; u.attack_move=false; u.moving=false
- var dir=p-u.pos
- if dir.length_squared()>0.01: u.yaw=atan2(dir.x,dir.z)
- return true
+	var duration=skill_cast_time75(int(u.hero),i)
+	if duration<=0.0 or u.get("release75",false): return false
+	if u.stun>0: return true
+	cancel_attack(u)
+	pending_casts.erase(u.id)
+	u.cast75={"i":i,"p":p,"target":target,"start":match_time,"end":match_time+duration,"channel":duration>=0.70}
+	u.dest=u.pos; u.target=0; u.attack_move=false; u.moving=false
+	var dir=p-u.pos
+	if dir.length_squared()>0.01: u.yaw=atan2(dir.x,dir.z)
+	return true
 
 func act_unit(u:Dictionary,dt:float):
- if u.has("cast75"):
-  u.moving=false
-  return
- super.act_unit(u,dt)
+	if u.has("cast75"):
+		u.moving=false
+		return
+	super.act_unit(u,dt)
 
 func release_skills75():
- for id in units.keys():
-  if not units.has(id): continue
-  var u=units[id]
-  if not u.has("cast75"): continue
-  var a:Dictionary=u.cast75
-  if u.dead or u.stun>0:
-   cancel_skill75(u)
-   continue
-  if match_time<a.end: continue
-  u.erase("cast75")
-  var i=int(a.i)
-  var p:Vector3=a.p
-  if int(a.target)!=0:
-   if not units.has(a.target): continue
-   var v=units[a.target]
-   if v.dead or not visible_to(v,u.team) or u.pos.distance_to(v.pos)>float(RANGES[u.hero][i]): continue
-   p=v.pos
-  if AIM_KIND[u.hero][i]=="area" and u.pos.distance_to(p)>float(RANGES[u.hero][i]): continue
-  u.release75=true
-  cast(u,i,p)
-  u.erase("release75")
+	for id in units.keys():
+		if not units.has(id): continue
+		var u=units[id]
+		if not u.has("cast75"): continue
+		var a:Dictionary=u.cast75
+		if u.dead or u.stun>0:
+			cancel_skill75(u)
+			continue
+		if match_time<a.end: continue
+		u.erase("cast75")
+		var i=int(a.i)
+		var p:Vector3=a.p
+		if int(a.target)!=0:
+			if not units.has(a.target): continue
+			var v=units[a.target]
+			if v.dead or not visible_to(v,u.team) or u.pos.distance_to(v.pos)>float(RANGES[u.hero][i]): continue
+			p=v.pos
+		if AIM_KIND[u.hero][i]=="area" and u.pos.distance_to(p)>float(RANGES[u.hero][i]): continue
+		u.release75=true
+		cast(u,i,p)
+		u.erase("release75")
 
 func cast(u:Dictionary,i:int,p:Vector3):
- if i<4 and u.has("cast75") and not u.get("release75",false): return
+	if i<4 and u.has("cast75") and not u.get("release75",false): return
 	if i<0 or i>5 or u.dead or u.cd[i]>0 or (i<4 and (skill_rank(u,i)==0 or u.mp<D.HEROES[u.hero].cost[i])): return
 	var mode=AIM_KIND[u.hero][i] if i<4 else ("target" if u.spells[i-4] in [2,6,7] else "self")
 	var r=float(RANGES[u.hero][i]) if i<4 else float(SPELL_RANGES[u.spells[i-4]])
