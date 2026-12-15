@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.6",
+  "version": "0.8.7",
   "updates": [
     {
       "from": "0.2.0",
@@ -1397,6 +1397,66 @@
           "operation": "download",
           "source": "updates/files/0.8.6/scripts/client_ui.gd",
           "sha256": "c443846555f157658b53d711c3b841aadba1bbbbde9596ea68518b820282a4c4"
+        }
+      ]
+    },
+    {
+      "from": "0.8.6",
+      "to": "0.8.7",
+      "files": [
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.7/scripts/tactics_v83.gd",
+          "sha256": "3337e363dd3d675631a6f92b66d22291d9328405976ba42b982c93e83f2da39c"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.7/scripts/shop_v73.gd",
+          "sha256": "9231cbe94a2039066832e0adb57f7519b45a37eccac04d9ed237f5fa0306a891"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.7/scripts/main.gd",
+          "sha256": "fb856abb62d5f8e8086e8f7073dbc515c94ac4dd9357c1b0f7108b598c882d07"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.7/scripts/minimap.gd",
+          "sha256": "9ba447a5e5710bae70fe4275cc8adfd551ee8d5d48bd029d20b45d923178a898"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.7/scripts/client_ui.gd",
+          "sha256": "3a7ad4afa7bd8c94ef418845e8b96fb69f04ea51256eb0effa3194df5a696802"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.7/project.godot",
+          "sha256": "e4eebabaadad78313a1386c97259ebbc20927f1d88bace9965fc7e90a717483f"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.7/scripts/season.gd",
+          "sha256": "31686312216cd9cea1c1989b8f5b92860b389341256a94ef2c8490d8f4bf6ff9"
+        },
+        {
+          "path": "Main.tscn",
+          "operation": "download",
+          "source": "updates/files/0.8.7/Main.tscn",
+          "sha256": "05cffaebef3f79cf3324f876bf55f965ef02c8d59c3043b84b9bead0b9925b63"
+        },
+        {
+          "path": "scripts/practice_v87.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.7/scripts/practice_v87.gd",
+          "sha256": "69596fb4ffc418e2a43241252a0d71f96885113d2cd6b1bc0f57d79ce50e4bcc"
         }
       ]
     }
