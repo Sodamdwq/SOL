@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.19",
+  "version": "0.8.20",
   "updates": [
     {
       "from": "0.2.0",
@@ -2087,6 +2087,72 @@
           "operation": "download",
           "source": "updates/files/0.8.19/assets/item_icons_painted819_9.json",
           "sha256": "5fa1edb068f3efd257ab9e3a200222064d5d4ab1a10777325af49c77de1f38bb"
+        }
+      ]
+    },
+    {
+      "from": "0.8.19",
+      "to": "0.8.20",
+      "files": [
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.20/scripts/akane_v812.gd",
+          "sha256": "be617d194563b72e8737bc55b4db4e4634de1bc97f12c92e0722347696ae7fda"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.20/scripts/data.gd",
+          "sha256": "b364680fe1ee550fb5272b831c56421c1945e1c87f4a65f049ea3fea9ba1ee7d"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.20/scripts/upgrade.gd",
+          "sha256": "9a110922e53c005f2ce4e0696f8f577a6ba6502fb4d972e3512e7515650c7013"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.20/scripts/combat.gd",
+          "sha256": "88bc18c1f90812199a90bcfb5b7f291d21c1b692d2d6c3b6b1040cafdefb71f0"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.20/scripts/main.gd",
+          "sha256": "1a5c9ff16236a8a501f1b07b7387a8e3a5696db64336a9654af7e81ed8535d88"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.20/scripts/presentation_v814.gd",
+          "sha256": "860960b0cdff0079bdea1abf730ff325d04bacb1c0d83a10be61f6f294f71fc8"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.20/scripts/audio_siege_v81.gd",
+          "sha256": "76f3b218563c61aa6d13da821cee07f425bc30ca64d51757322f0da4c1bc18f2"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.20/project.godot",
+          "sha256": "2519c1fdfd9af0d85ff584ddacba8e3817d484d3e8a91cbdb6b17686132c08c9"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.20/scripts/season.gd",
+          "sha256": "32a1db15a917bd1eea14bb36b2c9644986dc887b2f3d1bd6a7798795bee468ac"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.20/scripts/client_ui.gd",
+          "sha256": "4a1c2dad55b685767a2a665283fa7fe6c139e8fe9ff4b26a6c76c2176c704a78"
         }
       ]
     }
