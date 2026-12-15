@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.22",
+  "version": "0.8.23",
   "updates": [
     {
       "from": "0.2.0",
@@ -2291,6 +2291,36 @@
           "operation": "download",
           "source": "updates/files/0.8.22/assets/item_icons_rework821_4.json",
           "sha256": "fe42ecc71e6b33e2b9264afc3d94a3d6cbe14af3a10777cce7c9533d63425c9c"
+        }
+      ]
+    },
+    {
+      "from": "0.8.22",
+      "to": "0.8.23",
+      "files": [
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.23/scripts/main.gd",
+          "sha256": "2538204949891f138cc542324d33cfe235f74d7375c825388f871320d6e84888"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.23/scripts/season.gd",
+          "sha256": "be5eb1074bd381290f460f5599140f37bd3e6494c9af7cd8f5211b8a83fab887"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.23/project.godot",
+          "sha256": "177b3c45c613be8dfa5fae62240fdc880f7e8b7bbb5dfe7be303acd93fd59d79"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.23/scripts/client_ui.gd",
+          "sha256": "24f2997e3a0d3f719b1b130fc98c54bc5ef16f56c7e15e6b490a23a96908b129"
         }
       ]
     }
