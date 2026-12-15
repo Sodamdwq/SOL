@@ -298,7 +298,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  if prior_x.length_squared()>.00001:
   prior_x=prior_x.normalized()
   var roll=prior_x.signed_angle_to(edge,direction)
-  var max_roll=24.0 if is_cut and p<.74 else 11.0
+  var max_roll=18.0 if is_cut and p<.74 else 11.0
   edge=prior_x.rotated(direction,clampf(roll,-dt*max_roll,dt*max_roll))
  var blade=Basis(edge,direction.cross(edge).normalized(),direction).orthonormalized()
  state.blade=blade
@@ -363,9 +363,16 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  if cutting and slide.length()>.35 and slide.length()<45.0:
   var edge_goal=-slide.normalized()
   var roll=x.signed_angle_to(edge_goal,z)
-  var correction=clampf(roll,-dt*23.0,dt*23.0)
+  var correction=clampf(roll,-dt*13.0,dt*13.0)
   var conv=P.world_basis839(body,sk)
   P.set_global_basis839(sk,int(mp[11]),Basis(Quaternion(conv.inverse()*z,correction))*hand.basis.orthonormalized())
+  # Enforce the final local wrist budget after the second IK correction.
+  var wrist_id:int=mp[11]
+  var wrist_old:Quaternion=previous[wrist_id]
+  var wrist_new:Quaternion=sk.get_bone_pose_rotation(wrist_id).normalized()
+  var wrist_angle=2.0*acos(clampf(absf(wrist_old.dot(wrist_new)),0.0,1.0))
+  sk.set_bone_pose_rotation(wrist_id,wrist_old.slerp(wrist_new,minf(1.0,deg_to_rad(1100.0)*dt/maxf(.00001,wrist_angle))).normalized())
+  sk.force_update_all_bone_transforms()
   hand=sk.get_bone_global_pose(int(mp[11]))
   frame=conv*hand.basis.orthonormalized()*right.frame
   z=frame.x.normalized()
