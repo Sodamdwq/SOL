@@ -145,10 +145,10 @@ func minion_ai(u:Dictionary):
  candidates.append_array(structures78)
  for v in candidates:
   if v.dead or v.team==u.team: continue
-  if v.kind in ["tower","core"] and (protected_structure(v) or (v.kind=="core" and protected_core(v.team))): continue
-  if v.kind=="hero" and not visible_to(v,u.team): continue
   var d=u.pos.distance_to(v.pos)
   if d>8.2: continue
+  if v.kind in ["tower","core"] and (protected_structure(v) or (v.kind=="core" and protected_core(v.team))): continue
+  if v.kind=="hero" and not visible_to(v,u.team): continue
   var score=d+(2.7 if v.kind=="hero" else (1.3 if v.kind in ["tower","core"] else 0.0))
   if v.id==u.target: score-=0.35
   if score<best_score:
@@ -234,12 +234,12 @@ func move_unit(u:Dictionary,goal:Vector3,dt:float):
  u.moving=true
  u.attack_anim=0
  u.yaw=atan2(actual.x,actual.z)
- var from=cell78(old)
- var to=cell78(best)
- if from!=to:
-  if cells78.has(from): cells78[from].erase(u)
-  if not cells78.has(to): cells78[to]=[]
-  cells78[to].append(u)
+ var old_cell=cell78(old)
+ var new_cell=cell78(best)
+ if old_cell!=new_cell:
+  if cells78.has(old_cell): cells78[old_cell].erase(u)
+  if not cells78.has(new_cell): cells78[new_cell]=[]
+  cells78[new_cell].append(u)
 
 
 func hero_ai(u:Dictionary):
