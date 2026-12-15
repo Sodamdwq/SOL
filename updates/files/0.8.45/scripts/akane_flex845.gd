@@ -140,7 +140,8 @@ static func step(m:Dictionary,dt:float):
   f.last_speed=Vector3.ZERO
   f.initialized=true
  dt=clampf(dt,.001,.05)
- var speed=(pos-Vector3(f.last_pos))/dt
+ var old_pos:Vector3=f.last_pos
+ var speed=(pos-old_pos)/dt
  if speed.length()>30.0: speed=Vector3.ZERO
  var last_speed:Vector3=f.last_speed
  var local=body.global_transform.basis.orthonormalized().inverse()
@@ -157,12 +158,13 @@ static func step(m:Dictionary,dt:float):
  f.last_head=head_q
  f.last_hip=hip_q
  f.last_speed=speed
- var n=Time.get_ticks_msec()*.001
  for i in range(4):
   var target=Vector3.ZERO
   if i<2:
    target=Vector3(clampf(-move.z*.045-accel.z*.010-.022*head_turn.x,-.35,.35),clampf(-turn.y*.035-.030*head_turn.y-accel.x*.009,-.40,.40),clampf(.012*head_turn.z+accel.x*.008,-.28,.28))
-   if i==1: target=target*.75+Vector3(f.angles[0])*.32
+   if i==1:
+    var base_angle:Vector3=f.angles[0]
+    target=target*.75+base_angle*.32
   else:
    var side=-1.0 if i==2 else 1.0
    target=Vector3(clampf(-move.z*.035-accel.z*.006,-.28,.28),clampf(-turn.y*.022-.018*hip_turn.y,-.23,.23),clampf(side*absf(move.z)*.018+accel.x*.004,-.20,.20))
