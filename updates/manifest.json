@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.7.4",
+  "version": "0.7.5",
   "updates": [
     {
       "from": "0.2.0",
@@ -905,6 +905,54 @@
           "operation": "download",
           "source": "updates/files/0.7.4/project.godot",
           "sha256": "6dfa7e6e2a257841f4c4d4eef0d6b7d733ac0265a3eab918c377068f43996df6"
+        }
+      ]
+    },
+    {
+      "from": "0.7.4",
+      "to": "0.7.5",
+      "files": [
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.5/scripts/shop_v73.gd",
+          "sha256": "b205f4d0af0c5fcfab5bdb83c89a3adfd81cdce84ca187cd5804042f353f54d1"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.5/scripts/arena_v70.gd",
+          "sha256": "ed171ae4adac2a107731e1a63a9de0490fda7c3819dfbf2411691a90a9b04461"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.5/scripts/main.gd",
+          "sha256": "f520a4b66c8357df63a21f41ac8d00f84a05d9b4a32edd703a0105201a7f78e8"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.5/scripts/minimap.gd",
+          "sha256": "7ae3aa1113878b6622aac139bf05d79828c96d265a0961b23c219d29236e0556"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.5/scripts/season.gd",
+          "sha256": "05e2e71d2dee1c80d85deebe1597bc26fecb21f1ad3d9cf62e732a7aec798ee6"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.5/scripts/client_ui.gd",
+          "sha256": "8876e2157810344c77bce116390b16faef12383e4c5e808f33e8ae6e6fec4e13"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.7.5/project.godot",
+          "sha256": "aad754a0b769bbc39576848cf895e9d2d0ca9a57f88e7477206528bb5a603806"
         }
       ]
     }
