@@ -2,7 +2,7 @@ extends RefCounted
 # Experimental private/evaluation character asset. Keep the original rig as a
 # fallback and animation driver. Never require a network connection to play.
 const DRIVER = preload("res://scripts/akane_rig836.gd")
-const V837 = preload("res://scripts/visual.gd")
+const WEAPON838 = preload("res://scripts/akane_weapon838.gd")
 const MODEL_URL = "https://cdn.creativeclaw.co/u/0f037137/3d-models/43c728c6-8f34-4cbe-a640-ee48a220bb17.glb"
 const CACHE = "user://akane_rigged_837.glb"
 const LOCAL = "res://assets/akane_rigged_837.glb"
@@ -127,53 +127,6 @@ static func bounds837(body:Node3D,meshes:Array)->Dictionary:
    lo=lo.min(p); hi=hi.max(p)
  return {"lo":lo,"hi":hi}
 
-# Separate rigid weapon: a solid, double-sided, high-contrast katana for the
-# overhead gameplay camera. All dimensions are in the normalized body space.
-static func katana838(weapon:Node3D):
- V837.box(weapon,Vector3(0,0,-.10),Vector3(.09,.08,.33),Color("25202b"))
- for i in range(5):
-  var wrap=V837.box(weapon,Vector3(0,0,-.23+i*.06),Vector3(.10,.09,.027),Color("c7a365"))
-  wrap.rotation.z=.35 if i%2==0 else -.35
- V837.box(weapon,Vector3(0,0,-.28),Vector3(.115,.105,.047),Color("e2bd73"))
- V837.box(weapon,Vector3(0,0,.085),Vector3(.25,.13,.065),Color("ad843e"))
- V837.box(weapon,Vector3(0,0,.145),Vector3(.12,.071,.08),Color("e9d08d"))
- # Extruded diamond cross sections with a swept tip, no dependency on the
- # imported character's materials or skin weights.
- var rings=[
-  [Vector3(-.075,0,.18),Vector3(0,.032,.18),Vector3(.075,0,.18),Vector3(0,-.032,.18)],
-  [Vector3(-.074,0,.86),Vector3(0,.027,.86),Vector3(.067,0,.86),Vector3(0,-.027,.86)],
-  [Vector3(-.048,0,1.37),Vector3(.015,.020,1.37),Vector3(.075,0,1.37),Vector3(.015,-.020,1.37)]
- ]
- var tip=Vector3(.10,0,1.59)
- var st=SurfaceTool.new()
- st.begin(Mesh.PRIMITIVE_TRIANGLES)
- var colors=[Color("eef7ff"),Color("9baac5"),Color("75829c"),Color("d3e4f4")]
- for k in range(rings.size()-1):
-  for j in range(4):
-   var n=(j+1)%4
-   st.set_color(colors[j])
-   for p in [rings[k][j],rings[k+1][j],rings[k+1][n],rings[k][j],rings[k+1][n],rings[k][n]]:
-    st.add_vertex(p)
- for j in range(4):
-  st.set_color(colors[j])
-  for p in [rings[2][j],tip,rings[2][(j+1)%4]]: st.add_vertex(p)
- st.generate_normals()
- var blade=MeshInstance3D.new()
- blade.mesh=st.commit()
- var mat=StandardMaterial3D.new()
- mat.vertex_color_use_as_albedo=true
- mat.cull_mode=BaseMaterial3D.CULL_DISABLED
- mat.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
- mat.roughness=.45
- blade.material_override=mat
- weapon.add_child(blade)
- V837.segment(weapon,Vector3(-.073,.002,.19),Vector3(-.048,.002,1.37),.014,.010,Color("f4fbff"),.24,6)
- V837.segment(weapon,Vector3(-.048,.002,1.37),tip,.010,.003,Color("f4fbff"),.24,6)
- for child in weapon.get_children():
-  if child is MeshInstance3D and child.material_override is BaseMaterial3D:
-   child.material_override=child.material_override.duplicate()
-   child.material_override.cull_mode=BaseMaterial3D.CULL_DISABLED
-
 static func install837(m:Dictionary)->bool:
  if m.has("mesh837"): return true
  if m.get("mesh_rejected837",false) or not is_instance_valid(template837): return false
@@ -257,11 +210,10 @@ static func install837(m:Dictionary)->bool:
    corrections[i]=Basis(Quaternion(from_dir.normalized(),to_dir.normalized()))
  for pair in [[8,7],[11,10],[14,13],[17,16]]:
   if corrections.has(pair[1]): corrections[pair[0]]=corrections[pair[1]]
- var weapon=Node3D.new()
+ var weapon=WEAPON838.attach838(body,false)
  weapon.name="AkaneKatana"
- body.add_child(weapon)
- katana838(weapon)
- weapon.show()
+ var sheath=WEAPON838.attach838(body,true)
+ sheath.name="AkaneSaya"
  var mats:Array=[]
  for item in meshes:
   var mi:MeshInstance3D=item
@@ -277,6 +229,7 @@ static func install837(m:Dictionary)->bool:
  m.mesh_correction837=corrections
  m.mesh_base837=holder.transform
  m.mesh_weapon837=weapon
+ m.mesh_sheath838=sheath
  m.mesh_mats837=mats
  m.mesh_alpha837=-1.0
  source.hide()
@@ -329,19 +282,18 @@ static func update837(m:Dictionary,alpha:float=1.0):
  var elbow=sk.get_bone_global_pose(int(mapping[10]))
  var wrist=body.to_local(sk.to_global(hand.origin))
  var forearm=wrist-body.to_local(sk.to_global(elbow.origin))
- # The imported hand bone usually marks the wrist, not the center of its grip.
- var palm=wrist+forearm.normalized()*.075
- var pose_basis=source.get_bone_global_pose(11).basis.orthonormalized()
- # Tilt the weapon away from the body, preserving the animated swing.
- var grip_basis=pose_basis*Basis(Vector3.RIGHT,.45)*Basis(Vector3.UP,.38)
- weapon.transform=Transform3D(grip_basis,palm)
- weapon.visible=alpha>.02
- for child in weapon.get_children():
-  if child is MeshInstance3D and child.material_override is BaseMaterial3D:
-   var mat:BaseMaterial3D=child.material_override
-   if not is_equal_approx(mat.albedo_color.a,alpha):
-    mat.transparency=BaseMaterial3D.TRANSPARENCY_DISABLED if alpha>=.99 else BaseMaterial3D.TRANSPARENCY_ALPHA
-    var c=mat.albedo_color
-    c.a=alpha
-    mat.albedo_color=c
+ var hand_basis=source.get_bone_global_pose(11).basis.orthonormalized()
+ var palm=wrist+forearm.normalized()*.055
+ # Preserve original swordplay axes, with a small guard clearance.
+ var grip=hand_basis*Basis(Vector3.UP,.15)
+ weapon.transform=Transform3D(grip,palm+grip.z*.09)
+ var sheath:Node3D=m.mesh_sheath838
+ var pelvis=sk.get_bone_global_pose(int(mapping[1]))
+ var pelvis_origin=body.to_local(sk.to_global(pelvis.origin))
+ var hips=source.get_bone_global_pose(1).basis.orthonormalized()
+ var direction=(hips*Vector3(-.25,-.54,-.81)).normalized()
+ var basis=Basis.looking_at(-direction,hips*Vector3.UP).orthonormalized()
+ sheath.transform=Transform3D(basis,pelvis_origin+hips*Vector3(-.26,.04,-.02))
+ WEAPON838.fade838(weapon,alpha)
+ WEAPON838.fade838(sheath,alpha)
  alpha837(m,alpha)
