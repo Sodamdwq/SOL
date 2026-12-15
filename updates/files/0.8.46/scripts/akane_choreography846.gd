@@ -128,8 +128,6 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var dead=bool(info.get("dead",false))
  dt=clampf(dt,.001,.05)
  var old_kind=int(state.kind)
- var old_game=float(state.get("game_p",-1.0))
- var changed=action!=int(state.action) or (kind>=0 and game_p<old_game-.10)
  if kind>=0 and not dead:
   state.action=action
   # The actual attack portion occupies 78%; retain visual-only recovery.
@@ -157,7 +155,6 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  state.gait=gait
  var keys=keys846(int(state.action))
  var a=sample846(keys,p) if active else keys846(-1)[0].duplicate()
- var raw=a.duplicate()
  var recovery=kind<0 and active
  if not active:
   a[1]=lerpf(.21,.29,walk)
@@ -204,7 +201,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    var foot:Vector3=rest[ids[2]]
    var s= -side if j==0 else side
    var cyc=fposmod(gait/TAU+.5*j,1.0)
-   var stride=.24*walk
+   var stride=.34*walk
    var stance=cyc<.60
    var forward=lerpf(stride,-stride,cyc/.60) if stance else lerpf(-stride,stride,smoothstep(0.0,1.0,(cyc-.60)/.40))
    var lift=0.0 if stance else sin(PI*(cyc-.60)/.40)*.17*walk
@@ -215,6 +212,13 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    if active and not recovery:
     foot.z+=float(a[9])*(.70 if j==0 else -.25)
    var pitch=lerpf(-.10,.24,cyc/.60)*walk if stance else lerpf(.24,-.10,(cyc-.60)/.40)*walk
+   # Maintain the foot in world space during the support phase.
+   var anchors:Dictionary=state.foot_anchors
+   if walk>.18 and stance and not active:
+    if not anchors.has(j) or body.to_global(foot).distance_to(anchors[j])>.35:
+     anchors[j]=body.to_global(foot)
+    foot=body.to_local(anchors[j])
+   else: anchors.erase(j)
    foot846(body,sk,mp,ids,foot,pitch,s*.10)
  # Sword arm: solve the actual wrist first, then attach rigidly to the palm.
  var right:Dictionary=state.hand_right
@@ -230,7 +234,15 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   var bb=sample846(keys,minf(1.0,p+.008))
   tangent=rotate*(tip846(bb,side,1.16*scale_weapon)-tip846(aa,side,1.16*scale_weapon))
  var lateral=tangent-direction*tangent.dot(direction)
- var edge=P.normalized839(-lateral,Vector3.DOWN)
+ # In guard, use a comfortable forearm-aligned wrist. During the
+ # actual cut, orient the edge along the cutting region's velocity.
+ var rshoulder=P.body_point839(body,sk,int(mp[9]))
+ var natural=P.normalized839(palm-rshoulder,Vector3.DOWN)
+ natural=P.normalized839(natural-direction*natural.dot(direction),Vector3.DOWN)
+ var natural_edge=direction.cross(natural).normalized()
+ var edge=natural_edge
+ if active and p>.20 and p<.74 and int(state.action) in [0,1,2,3,4,6,7,8] and lateral.length_squared()>.00001:
+  edge=P.normalized839(-lateral,natural_edge)
  var prior:Basis=state.get("blade",P.sword_basis839(direction,tangent))
  var prior_x=prior.x-direction*prior.x.dot(direction)
  if prior_x.length_squared()>.00001:
@@ -241,11 +253,12 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  state.blade=blade
  var rs=P.body_point839(body,sk,int(mp[9]))
  var ls=P.body_point839(body,sk,int(mp[6]))
- var long=P.normalized839(palm-rs,Vector3.DOWN)
- long=P.normalized839(long-direction*long.dot(direction),blade.y)
+ var long=-blade.y
  var wrist=palm-long*float(right.length)
  P.limb839(body,sk,int(mp[9]),int(mp[10]),int(mp[11]),wrist,rs+rotate*Vector3(side*.30,-.38,-.08),1.0)
- P.aim_hand839(body,sk,int(mp[11]),int(mp[10]),right,blade,1.0,1.0)
+ var palm_axes=Basis(blade.z,-blade.y,blade.x).orthonormalized()
+ var desired_hand=P.world_basis839(body,sk).inverse()*palm_axes*right.frame.inverse()
+ P.set_global_basis839(sk,int(mp[11]),desired_hand)
  var free=ls+rotate*Vector3(-side*.12,-.43,.10)
  free+=rotate*Vector3(-side*.04*sin(gait)*walk,.05*sin(gait)*walk,.14*sin(gait)*walk)
  var support=0.0
