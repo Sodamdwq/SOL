@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.17",
+  "version": "0.8.18",
   "updates": [
     {
       "from": "0.2.0",
@@ -1901,6 +1901,96 @@
           "operation": "download",
           "source": "updates/files/0.8.17/scripts/client_ui.gd",
           "sha256": "5ec28234e1bc8c0e73d81fef16fec4fe695edf31d667450493ed9b4b39bac0c0"
+        }
+      ]
+    },
+    {
+      "from": "0.8.17",
+      "to": "0.8.18",
+      "files": [
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.18/scripts/items_v89.gd",
+          "sha256": "875985dca59b8439ed58e0cb79f340e8a1639b6ed7d011a63879dc546ebd8b1c"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.18/project.godot",
+          "sha256": "b7fa493bc0444ddf018114a58eea294535d520758d6ac9d9b99240553efbc59d"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.18/scripts/season.gd",
+          "sha256": "d80648fd1d53f11aa34bc30d7ab6dcb3cbe6c63266a42b4637acf1db2c90c880"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.18/scripts/client_ui.gd",
+          "sha256": "833d7174112c8c04027a1d61ad69416e9f4684b8a08b8b3b51cfeda6377bdc06"
+        },
+        {
+          "path": "assets/item_icons_painted818_0.json",
+          "operation": "download",
+          "source": "updates/files/0.8.18/assets/item_icons_painted818_0.json",
+          "sha256": "00514f01ad0242ad7dfcfdc58a928c5703593db34bedbf6575d8fbda1a9f428b"
+        },
+        {
+          "path": "assets/item_icons_painted818_1.json",
+          "operation": "download",
+          "source": "updates/files/0.8.18/assets/item_icons_painted818_1.json",
+          "sha256": "a4a97f26b2cfcb58b69709d336d1184eb9eac6f05da6d5ee59718ddac19ddaf7"
+        },
+        {
+          "path": "assets/item_icons_painted818_2.json",
+          "operation": "download",
+          "source": "updates/files/0.8.18/assets/item_icons_painted818_2.json",
+          "sha256": "0bc0eeddb2a614148ae90843472760d8659cfeb30e76315fa37e03350df1134c"
+        },
+        {
+          "path": "assets/item_icons_painted818_3.json",
+          "operation": "download",
+          "source": "updates/files/0.8.18/assets/item_icons_painted818_3.json",
+          "sha256": "fdcfac2d1eaad7a941d182ab417bae01e00be9e602796d88a98d3bf1920c1eb4"
+        },
+        {
+          "path": "assets/item_icons_painted818_4.json",
+          "operation": "download",
+          "source": "updates/files/0.8.18/assets/item_icons_painted818_4.json",
+          "sha256": "b0ca41d1817f22fe9468d85cbe937e13c38ae33bae32b9d236889382761dd6a3"
+        },
+        {
+          "path": "assets/item_icons_painted818_5.json",
+          "operation": "download",
+          "source": "updates/files/0.8.18/assets/item_icons_painted818_5.json",
+          "sha256": "c783592dc65ad9aab97bf5e1a74de8195b91299383ad9ebf0d5de9a17378a042"
+        },
+        {
+          "path": "assets/item_icons_painted818_6.json",
+          "operation": "download",
+          "source": "updates/files/0.8.18/assets/item_icons_painted818_6.json",
+          "sha256": "23f259170a6045c8c60bc7dcae29e95f79db8cbea81bf72055408d5ab0820b1a"
+        },
+        {
+          "path": "assets/item_icons_painted818_7.json",
+          "operation": "download",
+          "source": "updates/files/0.8.18/assets/item_icons_painted818_7.json",
+          "sha256": "5c7f3728861f6865e0dc70a846adeb350b7d1f482fc8d5b7417781e491a2434b"
+        },
+        {
+          "path": "assets/item_icons_painted818_8.json",
+          "operation": "download",
+          "source": "updates/files/0.8.18/assets/item_icons_painted818_8.json",
+          "sha256": "5da40dcbea61154e33d444dea851524bc4f66c90c5da468cd661cd324f4db6c7"
+        },
+        {
+          "path": "assets/item_icons_painted818_9.json",
+          "operation": "download",
+          "source": "updates/files/0.8.18/assets/item_icons_painted818_9.json",
+          "sha256": "0820fa3dc170a6247717a8cf0672dc2295c4b6f67e50a7f617b4d37ac68d0a23"
         }
       ]
     }

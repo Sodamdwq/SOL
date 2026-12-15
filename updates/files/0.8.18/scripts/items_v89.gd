@@ -1,0 +1,288 @@
+extends "res://scripts/practice_v87.gd"
+
+# New ranged equipment and stackable consumables share the six normal item slots.
+const NEW89=[
+ [210,"폭풍 추적궁",3050,{"ad":35,"as":.22,"crit":.25},"charged89",[128,110],3],
+ [211,"달빛 사냥활",3200,{"ad":44,"crit":.25,"lifesteal":.10},"moonhunt89",[172,120],3],
+ [212,"왕실 속사포",2850,{"as":.30,"crit":.25,"speed":.12},"longshot89",[128,129],3],
+ [213,"거인 파쇄석궁",3250,{"ad":38,"as":.25},"tankbolt89",[129,110,100],3],
+ [214,"균열 추적궁",3000,{"ad":43,"as":.20,"armor_pen":12},"shieldshot89",[129,121],3],
+ [215,"마력 연쇄궁",2900,{"as":.38,"ap":25},"arcbolt89",[129,101],3],
+ [216,"독니 사수포",3050,{"ad":30,"as":.30,"crit":.25},"venom89",[128,110],3]
+]
+const POTION89=[
+ [220,"체력 물약",50,{},"potion_hp89",[],5],
+ [221,"충전형 물약",150,{},"potion_refill89",[],5],
+ [222,"마나 물약",50,{},"potion_mp89",[],5]
+]
+const PAINTED_IDS90=[210,211,212,213,214,215,216,220,221,222]
+var painted90:Texture2D
+var art_cache89:Dictionary={}
+var painted_pack814:Dictionary={}
+var painted_cache814:Dictionary={}
+
+func _ready():
+ var pack=JSON.parse_string(FileAccess.get_file_as_string("res://assets/item_icons_painted814.json"))
+ if pack is Dictionary: painted_pack814=pack
+ # Replace all purchasable item illustrations as a single coherent set.
+ # Preserve the status and skill art stored in the previous bundle.
+ var replacement818:Dictionary={}
+ for part in range(10):
+  var path818="res://assets/item_icons_painted818_%d.json"%part
+  if not FileAccess.file_exists(path818):
+   push_error("SOL item art pack missing: "+path818)
+   continue
+  var batch818=JSON.parse_string(FileAccess.get_file_as_string(path818))
+  if batch818 is Dictionary: replacement818.merge(batch818,true)
+ var expected818=ART_IDS78.duplicate()
+ for row818 in NEW89+POTION89: expected818.append(row818[0])
+ var complete818=replacement818.size()==expected818.size()
+ for id818 in expected818:
+  if not replacement818.has("item_"+str(id818)): complete818=false
+ if complete818:
+  painted_pack814.merge(replacement818,true)
+ else:
+  push_error("SOL item art pack incomplete; keeping prior textures.")
+ painted_cache814.clear()
+ super._ready()
+ for row in NEW89+POTION89: v71_catalog[row[0]]=row.slice(1)
+ for id in range(230,234):
+  v71_catalog[id]=["체력 물약",50*item_charges89(id),{},"potion_hp89",[],5]
+ for id in range(240,244):
+  v71_catalog[id]=["마나 물약",50*item_charges89(id),{},"potion_mp89",[],5]
+ for id in [224,225]:
+  v71_catalog[id]=["충전형 물약",150,{},"potion_refill89",[],5]
+ var atlas_image=Image.new()
+ var raw=Marshalls.base64_to_raw(FileAccess.get_file_as_string("res://assets/item_icons_painted812.b64").strip_edges())
+ if atlas_image.load_webp_from_buffer(raw)==OK and atlas_image.get_size()==Vector2i(320,128):
+  painted90=ImageTexture.create_from_image(atlas_image)
+ art_cache89.clear()
+ v71_shop_sig=""
+
+func item_ids73()->Array:
+ var ids=super.item_ids73()
+ for row in NEW89+POTION89:
+  if v71_catalog.has(row[0]) and not row[0] in ids: ids.append(row[0])
+ ids.sort_custom(func(a,b): return item_spec(a)[1]<item_spec(b)[1] if item_spec(a)[1]!=item_spec(b)[1] else a<b)
+ return ids
+
+func potion_base89(id:int)->int:
+ if id==220 or id>=230 and id<=233: return 220
+ if id==222 or id>=240 and id<=243: return 222
+ if id in [221,224,225]: return 221
+ return -1
+
+func potion_id89(base:int,count:int)->int:
+ if count<=0: return 225 if base==221 else -1
+ if base==221: return 221 if count>=2 else 224
+ if count==1: return base
+ return (228 if base==220 else 238)+clampi(count,2,5)
+
+func potion_slot89(u:Dictionary,base:int)->int:
+ var bag=inv(u)
+ for i in range(bag.size()):
+  if potion_base89(bag[i])==base: return i
+ return -1
+
+func painted_art814(key:String)->Texture2D:
+ if painted_cache814.has(key): return painted_cache814[key]
+ if not painted_pack814.has(key): return null
+ var im=Image.new()
+ if im.load_webp_from_buffer(Marshalls.base64_to_raw(str(painted_pack814[key])))!=OK: return null
+ var tex=ImageTexture.create_from_image(im)
+ painted_cache814[key]=tex
+ return tex
+
+func item_art(id:int)->Texture2D:
+ var base=potion_base89(id)
+ var art_id=base if base>=0 else id
+ var key=str(art_id)
+ var fresh=painted_art814("item_"+key)
+ if fresh!=null: return fresh
+ if art_cache89.has(key): return art_cache89[key]
+ var index=PAINTED_IDS90.find(art_id)
+ # Prefer the original 128-pixel painted artwork for existing equipment.
+ if art_id<210: return super.item_art(id)
+ if index>=0 and painted90!=null:
+  var tile=AtlasTexture.new()
+  tile.atlas=painted90
+  tile.region=Rect2((index%5)*64,floori(float(index)/5.0)*64,64,64)
+  tile.filter_clip=true
+  tile.margin=Rect2(0,0,0,0)
+  art_cache89[key]=tile
+  return tile
+ return super.item_art(id)
+
+func item_details(id:int)->String:
+ var base=potion_base89(id)
+ if base<0: return super.item_details(id)
+ var a=item_spec(id)
+ var count=item_charges89(id)
+ var detail=""
+ if base==220: detail="10초에 걸쳐 체력을 총 120 회복합니다.\n소모 후 사라집니다. 한 슬롯에 최대 5개."
+ elif base==222: detail="10초에 걸쳐 마나를 총 100 회복합니다.\n소모 후 사라집니다. 한 슬롯에 최대 5개."
+ else: detail="1회 사용 시 10초간 체력 100 회복.\n최대 2회 충전. 기지 복귀 또는 부활 시 충전됩니다."
+ return "%s  ·  %d G\n능력치\n소모품  /  보유 %d회\n\n고유 사용 효과\n%s"%[a[0],a[1],count,detail]
+
+func short_stats75(id:int)->String:
+ var base=potion_base89(id)
+ if base==220: return "10초간 체력 120 회복"
+ if base==222: return "10초간 마나 100 회복"
+ if base==221: return "10초간 체력 100 회복 · 최대 2회 충전"
+ return super.short_stats75(id)
+
+func quote_item(u:Dictionary,id:int)->Dictionary:
+ if not id in [220,221,222]: return super.quote_item(u,id)
+ var slot=potion_slot89(u,id)
+ var ok=inv(u).has(-1)
+ if slot>=0: ok=id!=221 and item_charges89(inv(u)[slot])<5
+ return {"ok":ok,"price":int(item_spec(id)[1]),"used":[]}
+
+func purchase(u:Dictionary,id:int)->bool:
+ if not id in [220,221,222]: return super.purchase(u,id)
+ if not shop_allowed(u): return false
+ var q=quote_item(u,id)
+ if not q.ok or u.gold<q.price: return false
+ var bag=inv(u)
+ var slot=potion_slot89(u,id)
+ if slot<0:
+  slot=bag.find(-1)
+  if slot<0: return false
+  bag[slot]=id
+  u.item_cd[slot]=0.0
+ else:
+  bag[slot]=potion_id89(id,item_charges89(bag[slot])+1)
+ u.inventory=bag; u.gold-=q.price
+ if u.id==local_id: sound("buy")
+ return true
+
+func item_active(u:Dictionary,i:int):
+ if i<0 or i>=6 or u.dead or u.item_cd[i]>0 or u.get("stasis83_until",0.0)>match_time: return
+ var id=int(inv(u)[i])
+ var base=potion_base89(id)
+ if base<0:
+  super.item_active(u,i)
+  return
+ var charges=item_charges89(id)
+ if charges<=0: return
+ if base==222:
+  if u.mp>=u.maxmp-1 or float(u.get("pot_mana89",0.0))>0.0: return
+  u.pot_mana89=10.0
+ else:
+  if u.hp>=u.maxhp-1 or float(u.get("pot_heal89",0.0))>0.0: return
+  u.pot_heal89=10.0
+  u.pot_rate89=10.0 if base==221 else 12.0
+ u.inventory[i]=potion_id89(base,charges-1)
+ u.item_cd[i]=1.0 if u.inventory[i]>=0 else 0.0
+ u.shop_undo86=[]
+ effect(u.pos,.8,Color("88bce9") if base==222 else Color("82d6a0"),.5)
+ emit_fx81("heal",u.pos,2)
+ if u.id==local_id: v71_shop_sig=""
+
+func refill89(u:Dictionary):
+ var i=potion_slot89(u,221)
+ if i>=0 and inv(u)[i]!=221:
+  u.inventory[i]=221
+  u.item_cd[i]=0.0
+  u.shop_undo86=[]
+
+func respawn(u:Dictionary):
+ super.respawn(u)
+ refill89(u)
+ u.pot_heal89=0.0; u.pot_mana89=0.0
+
+func simulate(dt:float):
+ super.simulate(dt)
+ for u in units.values():
+  if u.kind!="hero" or u.get("practice_dummy87",false): continue
+  if u.dead:
+   u.pot_heal89=0.0; u.pot_mana89=0.0
+   continue
+  var inside=in_base(u)
+  if inside and not u.get("pot_was_base89",false): refill89(u)
+  u.pot_was_base89=inside
+  if practice_mode87 and practice_cooldowns87 and u.id==local_id: refill89(u)
+  var heal_time=minf(dt,float(u.get("pot_heal89",0.0)))
+  if heal_time>0:
+   heal(u,heal_time*float(u.get("pot_rate89",12.0)))
+   u.pot_heal89=maxf(0.0,float(u.pot_heal89)-heal_time)
+  var mana_time=minf(dt,float(u.get("pot_mana89",0.0)))
+  if mana_time>0:
+   u.mp=minf(u.maxmp,u.mp+mana_time*10.0)
+   u.pot_mana89=maxf(0.0,float(u.pot_mana89)-mana_time)
+  var prev:Vector3=u.get("charge_pos89",u.pos)
+  if "charged89" in u.get("v71_effects",[]):
+   u.charge89=minf(100.0,float(u.get("charge89",0.0))+minf(2.0,prev.distance_to(u.pos))*5.0)
+  else: u.charge89=0.0
+  u.charge_pos89=u.pos
+
+func update_hud():
+ super.update_hud()
+ if not units.has(local_id): return
+ var u=units[local_id]
+ for i in range(6):
+  var count=item_charges89(inv(u)[i])
+  if count>=0 and i<compact_items_keys.size():
+   compact_items_keys[i].text=key_name(i+6)+" · "+str(count)
+
+func recommended73(hero:int)->Array:
+ if hero==0: return [196,185,195,142,179,198]
+ if hero in [1,10]: return [163,154,140,212,210,211,213,214,215,216,176,151,142]
+ return super.recommended73(hero)
+
+func context_recommend89(u:Dictionary)->Array:
+ var tanks=0; var magic=0; var assassins=0; var sustain=0; var shields=0
+ for v in units.values():
+  if v.kind!="hero" or v.team==u.team or v.get("practice_dummy87",false): continue
+  if v.hero in [2,6,7] or v.armor>=110 or v.maxhp>=3200: tanks+=1
+  if v.hero in [3,5,9,11] or v.ap>=100: magic+=1
+  if v.hero in [4,8]: assassins+=1
+  if v.hero in [5,7,11] or v.lifesteal>=.10: sustain+=1
+  if v.hero in [2,6,11] or v.shield>0: shields+=1
+ var plan=[]
+ if u.hero in [1,10]:
+  if tanks>=2: plan.append([213,"상대 전열 체력이 높음"]); plan.append([176,"상대 방어력 관통"])
+  if assassins>=1: plan.append([142,"암살자 대비 보호막·흡혈"])
+  if magic>=2: plan.append([143,"마법 피해 대비 마법 저항"])
+  if sustain>=2: plan.append([151,"상대 치유 감소"])
+  if shields>=2: plan.append([214,"보호막 대응"])
+  plan.append_array([[163,"공속·치명타 핵심"],[140,"치명타 피해 강화"],[212,"안전한 사거리 확보"],[210,"이동 후 강화 평타"],[211,"회복과 마무리"],[216,"연속 사격 강화"],[154,"공격 속도 보강"]])
+ elif u.hero in [3,9]:
+  if tanks>=2: plan.append([157,"마법 저항력 관통"])
+  if assassins>=1: plan.append([146,"폭딜 회피용 정적"])
+  if sustain>=2: plan.append([152,"상대 치유 감소"])
+  plan.append_array([[144,"스킬 피해·마나"],[145,"주문력 증폭"],[187,"전열 지속 피해"],[153,"마법 관통 보강"]])
+ elif u.hero==0:
+  if tanks>=2: plan.append([176,"높은 방어력 대응"])
+  if shields>=2: plan.append([177,"보호막 대응"])
+  if magic>=2: plan.append([181,"마법 폭딜 대응"])
+  plan.append_array([[196,"공격력과 체력"],[195,"암살용 물리 관통"],[142,"지속 교전 흡혈"],[179,"마무리 및 회복"],[198,"진입 생존력"]])
+ elif u.hero in [2,6,7]:
+  if magic>=2: plan.append([149,"마법 피해 대비"])
+  if assassins>=1: plan.append([147,"물리 공격 대응"])
+  if sustain>=2: plan.append([189,"적 회복 감소"])
+  if tanks>=2 and u.hero in [0,7]: plan.append([167,"전열 광역 타격"])
+  for id in super.recommended73(u.hero): plan.append([id,"전열 유지력 강화"])
+ elif u.hero in [5,11]:
+  if assassins>=1: plan.append([169,"아군 폭딜 보호"])
+  if magic>=2: plan.append([190,"상태 이상 해제"])
+  plan.append_array([[150,"아군 광역 회복"],[171,"교전 이동 속도"],[203,"아군 보조 강화"],[170,"마나·마법 저항"],[160,"스킬 가속"]])
+ else:
+  if shields>=2: plan.append([177,"상대 보호막 대응"])
+  if tanks>=2: plan.append([176,"높은 방어력 대응"])
+  if magic>=2: plan.append([181,"마법 피해 대비"])
+  for id in super.recommended73(u.hero): plan.append([id,"물리 폭딜 핵심"])
+ for id in [142,181,188,196,198,201,202,203,215]:
+  if item_spec(id)[5] in ([0,3] if u.hero in [0,1,4,7,8,10] else ([1,5] if u.hero in [3,5,9,11] else [2])): plan.append([id,"역할에 맞는 완성 장비"])
+ var rows=[]
+ var seen=[]
+ var has_boot=false
+ for held in inv(u):
+  if held>=0 and item_spec(held)[5]==4 and held!=109: has_boot=true
+ for entry in plan:
+  var id=int(entry[0])
+  if id in seen or id in inv(u): continue
+  if item_spec(id)[5]==4: continue
+  seen.append(id); rows.append(entry)
+  if rows.size()>=3: break
+ return rows
