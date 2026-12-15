@@ -457,7 +457,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    elif n.contains("shoulder") or n.contains("clavicle"): limit=deg_to_rad(500.0)
    elif n.contains("hand"): limit=deg_to_rad(1000.0)
    elif n.contains("leg") or n.contains("foot"): limit=deg_to_rad(700.0)
-   var angle=previous.angle_to(local)
+   var angle=2.0*acos(clampf(absf(previous.dot(local)),0.0,1.0))
    var factor=minf(1.0-exp(-dt*(31.0 if kind>=0 else 20.0)),limit*dt/maxf(.00001,angle))
    var filtered=previous.slerp(local,factor).normalized()
    sk.set_bone_pose_rotation(j,filtered)
