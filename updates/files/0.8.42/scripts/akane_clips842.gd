@@ -217,6 +217,7 @@ static func sample(entry:Dictionary,p:float)->Dictionary:
  if anim==null: return {}
  sk.reset_bone_poses()
  player.play(name)
+ player.advance(0.0)
  player.seek(clampf(p,0.0,.9999)*anim.length,true)
  player.pause()
  sk.force_update_all_bone_transforms()
@@ -256,6 +257,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var variant=int(info.get("variant",0))
  var reverse=bool(info.get("reverse",false))
  var entry=select(kind,variant,reverse,moving)
+ if entry.is_empty(): entry=clip(["Sword_Idle","Sword_Idle_Loop","Idle_Loop","Idle"],["swordidle","idleloop"])
  if entry.is_empty(): return false
  var state:Dictionary=m.get("clip842",{})
  var sk:Skeleton3D=m.mesh_skeleton837
@@ -264,10 +266,39 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var base:Transform3D=m.mesh_base837
  var clock=float(state.get("clock",0.0))+dt
  state.clock=clock
+ var previous_kind=int(state.get("kind",-1))
+ var rec:Dictionary=state.get("recovery",{})
+ if kind>=0:
+  rec={}
+  if kind!=4:
+   state.last_attack=entry
+   state.last_phase=p
+ elif previous_kind in [0,1,2,3,5] and state.has("last_attack"):
+  var prev:Dictionary=state.last_attack
+  var recovery=clip([str(prev.name)+"_Rec",str(prev.name)+"_Recovery"])
+  if not recovery.is_empty():
+   rec={"entry":recovery,"t":0.0,"start":0.0}
+  else:
+   rec={"entry":prev,"t":0.0,"start":.76}
+ state.kind=kind
  if kind<0 or kind==4:
   var anim:Animation=entry.bank.player.get_animation(entry.name)
   p=fposmod(clock/maxf(.10,anim.length),1.0)
   if kind==4: p=.25
+ elif kind in [0,2,3,5]:
+  # Attack window uses the main action, and a separate visual recovery
+  # continues after gameplay lock expires without blocking new commands.
+  p=lerpf(.08,.76,clampf(p,0.0,1.0))
+ if not rec.is_empty() and kind<0 and moving<.10:
+  rec.t=float(rec.t)+dt
+  var a:Animation=rec.entry.bank.player.get_animation(rec.entry.name)
+  var duration=clampf(a.length*(1.0-float(rec.start)),.10,.24)
+  if float(rec.t)<duration:
+   entry=rec.entry
+   p=lerpf(float(rec.start),.999,float(rec.t)/duration)
+  else: rec={}
+ elif moving>=.10: rec={}
+ state.recovery=rec
  var src=sample(entry,p)
  if src.is_empty(): return false
  if kind<0 and moving>.10:
