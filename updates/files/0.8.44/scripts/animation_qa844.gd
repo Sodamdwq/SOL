@@ -27,6 +27,7 @@ var clock=0.0
 var stats:Dictionary={}
 var sheets:Array=[]
 var sheet_count=0
+var sheet_frames:Array=[]
 var captured=0
 
 func _ready():
@@ -92,7 +93,7 @@ func build_stage():
  for i in range(4):
   var vp=SubViewport.new()
   vp.size=Vector2i(W,H)
-  vp.world_3d=get_viewport().world_3d
+  vp.world_3d=get_viewport().find_world_3d()
   vp.render_target_update_mode=SubViewport.UPDATE_ALWAYS
   vp.msaa_3d=Viewport.MSAA_2X
   add_child(vp)
@@ -139,7 +140,7 @@ func reset_actor():
 
 func update_cameras():
  var center=actor.position+Vector3(0,1.11,0)
- var offsets=[Vector3(0,.25,6),Vector3(6,.25,0),Vector3(0,.25,-6),Vector3(4.8,6.9,5.8)]
+ var offsets=[Vector3(0,.25,6),Vector3(6,.25,0),Vector3(0,.25,-6),Vector3(0,19,23)]
  for i in range(4):
   cameras[i].position=center+offsets[i]
   cameras[i].look_at(center)
@@ -240,6 +241,14 @@ func record(case_name:String,frame:int,t:float):
  var edge_dot=-2.0
  var tip_speed=-1.0
  var blade_body_gap=-1.0
+ var saya_mouth=Vector3.ZERO
+ var saya_tip=Vector3.ZERO
+ var saya_present=false
+ var saya:Node3D=model.get("mesh_sheath838")
+ if is_instance_valid(saya):
+  saya_present=true
+  saya_mouth=model.body.to_local(saya.to_global(Vector3.ZERO))
+  saya_tip=model.body.to_local(saya.to_global(Vector3(0,0,1.46)))
  var foot_y=[-1.0,-1.0]
  var foot_speed=[-1.0,-1.0]
  var wp:Node3D=model.get("mesh_weapon837")
@@ -284,7 +293,7 @@ func record(case_name:String,frame:int,t:float):
    var diff=p-previous
    foot_speed[j]=Vector2(diff.x,diff.z).length()/STEP
   last_feet[id]=p
- row(metrics,[case_name,frame,num(t),backend,csv_text(clip_name),info.get("kind",-1),num(float(info.get("p",0.0))),num(grip_error),num(edge_dot),num(tip_speed),num(blade_body_gap),num(foot_y[0]),num(foot_y[1]),num(foot_speed[0]),num(foot_speed[1]),num(max_speed),csv_text(max_joint)])
+ row(metrics,[case_name,frame,num(t),backend,csv_text(clip_name),info.get("kind",-1),num(float(info.get("p",0.0))),num(grip_error),num(edge_dot),num(tip_speed),num(blade_body_gap),num(foot_y[0]),num(foot_y[1]),num(foot_speed[0]),num(foot_speed[1]),num(max_speed),csv_text(max_joint),int(saya_present)]+vec(saya_mouth)+vec(saya_tip))
  stats.backends[backend]=int(stats.backends.get(backend,0))+1
  stats.clips[clip_name]=int(stats.clips.get(clip_name,0))+1
  if max_speed>float(stats.max_joint_deg_s):
@@ -317,7 +326,9 @@ func capture(case_name:String,frame:int,key:bool)->bool:
    sheets[i].blit_rect(im,Rect2i(0,0,W,H),Vector2i((sheet_count%4)*W,(sheet_count/4)*H))
  var err=composite.save_png(out_dir+"/frames/"+case_name+"/%04d.png"%frame)
  if err!=OK: return false
- if key: sheet_count+=1
+ if key:
+  sheet_frames.append(frame)
+  sheet_count+=1
  captured+=1
  return true
 
@@ -357,7 +368,7 @@ func run():
   get_tree().quit(2)
   return
  bones.store_line("case,frame,time,bone_index,parent_index,bone,x,y,z,qx,qy,qz,qw,angular_deg_s")
- metrics.store_line("case,frame,time,backend,clip,kind,phase,grip_gap,edge_alignment,tip_speed,blade_clearance_est,left_ankle_y,right_ankle_y,left_ankle_horizontal_speed,right_ankle_horizontal_speed,max_joint_deg_s,max_joint")
+ metrics.store_line("case,frame,time,backend,clip,kind,phase,grip_gap,edge_alignment,tip_speed,blade_clearance_est,left_ankle_y,right_ankle_y,left_ankle_horizontal_speed,right_ankle_horizontal_speed,max_joint_deg_s,max_joint,saya_present,saya_mouth_x,saya_mouth_y,saya_mouth_z,saya_tip_x,saya_tip_y,saya_tip_z")
  for c in cases():
   var case_name:String=c.name
   status.text="Capturing "+case_name+"  |  "+str(captured)+" frames"
@@ -367,6 +378,7 @@ func run():
   sheets=[]
   for i in range(4): sheets.append(Image.create_empty(W*4,H*2,false,Image.FORMAT_RGB8))
   sheet_count=0
+  sheet_frames=[]
   stats={"name":case_name,"frames":count+1,"backends":{},"clips":{},"max_joint_deg_s":0.0,"max_joint":"","max_joint_frame":0,"max_grip_gap":-1.0,"edge_samples":0,"edge_sum":0.0,"edge_wrong_frames":0,"clearance_warning_frames":0}
   # Warm up the actual rendering pipeline from a common stable stance.
   for i in range(24):
@@ -394,6 +406,7 @@ func run():
      return
   for i in range(4):
    sheets[i].save_png(out_dir+"/sheets/"+case_name+"_"+VIEWS[i]+".png")
+  stats.sheet_frames=sheet_frames.duplicate()
   stats.edge_mean=float(stats.edge_sum)/int(stats.edge_samples) if int(stats.edge_samples)>0 else null
   report.cases.append(stats.duplicate(true))
   bones.flush()
