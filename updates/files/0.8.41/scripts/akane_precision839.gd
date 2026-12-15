@@ -341,9 +341,9 @@ static func spin_turn840(kind:int,p:float)->Basis:
 # Sample the actual cutting region (monouchi), not just the tip angle.
 # P(t) = hand(t) + R(t) * blade direction * distance. Its derivative
 # includes hand translation and the ultimate's whole-body rotation.
-static func cutting_point840(keys:Array,p:float,kind:int,reach:float)->Vector3:
+static func cutting_point840(keys:Array,p:float,kind:int,reach:float,weapon_scale:float)->Vector3:
  var v=path840(keys,p)
- return spin_turn840(kind,p)*(grip_path840(v,reach)+dir839(v)*1.16)
+ return spin_turn840(kind,p)*(grip_path840(v,reach)+dir839(v)*(1.16*weapon_scale))
 
 static func secondary840(m:Dictionary,sk:Skeleton3D,kind:int,p:float,moving:float,dt:float):
  var state:Dictionary=m.ik839
@@ -414,12 +414,16 @@ static func apply839(m:Dictionary,weapon:Node3D,dt:float):
  var center=(rshoulder+lshoulder)*.5
  var arm_length=rshoulder.distance_to(body_point839(body,sk,int(mp[10])))+body_point839(body,sk,int(mp[10])).distance_to(body_point839(body,sk,int(mp[11])))
  var reach=clampf(arm_length/.55,.75,1.15)
+ var rinfo:Dictionary=state.right
+ var linfo:Dictionary=state.left
+ var weapon_scale=clampf(float(rinfo.length)/.085,.57,.76)
+ m.weapon_scale841=weapon_scale
  var direction=(turn*dir839(v)).normalized()
  var tangent=turn*Vector3(-1,-.3,0)
  if active:
   var a=maxf(0.0,p-.006)
   var b=minf(1.0,p+.006)
-  tangent=(cutting_point840(keys,b,kind,reach)-cutting_point840(keys,a,kind,reach))/maxf(.001,b-a)
+  tangent=(cutting_point840(keys,b,kind,reach,weapon_scale)-cutting_point840(keys,a,kind,reach,weapon_scale))/maxf(.001,b-a)
  # Derivative of the sampled cutting path is projected perpendicular to the
  # blade axis. Local -X is the modeled sharp edge, not +Y or the flat face.
  var lateral=tangent-direction*tangent.dot(direction)
@@ -434,11 +438,6 @@ static func apply839(m:Dictionary,weapon:Node3D,dt:float):
   edge_axis=prior_edge.rotated(direction,clampf(delta,-dt*roll_speed,dt*roll_speed)).normalized()
  var blade=Basis(edge_axis,direction.cross(edge_axis).normalized(),direction).orthonormalized()
  var palm=center+turn*grip_path840(v,reach)
- var rinfo:Dictionary=state.right
- var linfo:Dictionary=state.left
- # Grip size derived from the imported palm, constrained to human proportions.
- var weapon_scale=clampf(float(rinfo.length)/.085,.57,.76)
- m.weapon_scale841=weapon_scale
  # Keep palm travel continuous when a basic attack interrupts movement.
  var old_palm:Vector3=state.get("palm841",palm)
  palm=old_palm.lerp(palm,1.0-exp(-dt*(34.0 if active else 14.0)))
@@ -470,6 +469,10 @@ static func apply839(m:Dictionary,weapon:Node3D,dt:float):
  state.last_kind=kind
  state.last_blade=blade
  aim_hand839(body,sk,int(mp[11]),int(mp[10]),rinfo,blade,1.0,1.0)
+ # Attach to the actual posed palm frame, including wrist orientation.
+ var posed_hand=sk.get_bone_global_pose(int(mp[11]))
+ var palm_frame=world_basis839(body,sk)*posed_hand.basis.orthonormalized()*rinfo.frame
+ actual_palm=body_point839(body,sk,int(mp[11]))+palm_frame.y.normalized()*float(rinfo.length)
  weapon.transform=Transform3D(blade.scaled(Vector3.ONE*weapon_scale),actual_palm+blade.z*(.09*weapon_scale))
  var support=.0
  if active: support=.88 if kind in [0,1,3,4] else (.48 if kind==5 else .08)
