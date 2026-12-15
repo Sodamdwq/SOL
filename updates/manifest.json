@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.7.6",
+  "version": "0.7.7",
   "updates": [
     {
       "from": "0.2.0",
@@ -995,6 +995,48 @@
           "operation": "download",
           "source": "updates/files/0.7.6/project.godot",
           "sha256": "2e9fb459cea568a0ab51f241beb69a39467e88cc283ac6e1338201c74b16db22"
+        }
+      ]
+    },
+    {
+      "from": "0.7.6",
+      "to": "0.7.7",
+      "files": [
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.7/scripts/shop_v73.gd",
+          "sha256": "e6c4db8da8b4be2127281dcc669e18a85a7f45f7362034df04cfadabcd58a88f"
+        },
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.7/scripts/reforge_v72.gd",
+          "sha256": "8ce84fc7755afcca11ae9dc5aabae7dedfdc846b2dce0fdcc29de321aa008e29"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.7/scripts/arena_v70.gd",
+          "sha256": "0c1783102585f247fc2080042a457a244b3ed5411a72bedf4f9734e33402257d"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.7/scripts/season.gd",
+          "sha256": "0c08d72f9bd0dc6b258a229ec9073640fd807b5b726855cc1eb3ed8fe081b186"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.7/scripts/client_ui.gd",
+          "sha256": "bc7e18bec42320e51e6e29781d1b297a25b9fc158ebb1a451973fe780e949104"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.7.7/project.godot",
+          "sha256": "e703e4a481ea9a8fd8780010a7830eae73a96c6836b3d5011c86e601631af149"
         }
       ]
     }
