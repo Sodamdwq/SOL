@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.33",
+  "version": "0.8.34",
   "updates": [
     {
       "from": "0.2.0",
@@ -2711,6 +2711,54 @@
           "operation": "download",
           "source": "updates/files/0.8.33/scripts/client_ui.gd",
           "sha256": "46d65b915100a5192cca576b4fd109ad653cdfae2a9d5c46c52034f650bbca81"
+        }
+      ]
+    },
+    {
+      "from": "0.8.33",
+      "to": "0.8.34",
+      "files": [
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.34/scripts/akane_v812.gd",
+          "sha256": "2813255fb0d9b06ad9410ba9d7723ce466a94569ec2bbfdea76e1afb0ba6bb92"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.34/scripts/main.gd",
+          "sha256": "9d99b768d075fa530df6fa3684374f125e11eee0fe3b96034c13d7614507f72c"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.34/scripts/data.gd",
+          "sha256": "f3d719e901fe664d03f993c8fdb22a3d1176547500c2fd9864dfd59064d1c6fd"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.34/scripts/presentation_v814.gd",
+          "sha256": "538a7fa31e4c25b37b2b55531319352b8c1b6862eaf9d4e6aece882f088346db"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.34/project.godot",
+          "sha256": "3e2f4d18c966b6d634167d34d8a3ae0b7dbe96651f63e2dd9f40618316da8006"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.34/scripts/season.gd",
+          "sha256": "5285f6ad12d948da250a10be327323011e165fd972a726f6c06a44e644e7142a"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.34/scripts/client_ui.gd",
+          "sha256": "b1866797ff9297d3fcc4b90d9a93f7c95acf7003000712fd07d2bd307f78fe5f"
         }
       ]
     }
