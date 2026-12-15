@@ -24,7 +24,7 @@ const EXTRA73 = [
 ]
 const PAINT_IDS73 = {100:30,101:15,102:9,103:34,104:35,105:30,106:41,107:2,108:37,109:38,110:24,111:31,120:25,121:12,122:24,123:15,124:17,125:40,126:6,127:35,128:3,129:4,130:20,131:5,140:2,141:12,142:25,143:36,144:17,145:27,146:21,147:10,148:9,149:35,150:18,151:12,152:13,153:0,154:0,155:1,156:39,157:14,160:1,161:38,162:23,163:4,164:3,165:8,166:6,167:10,168:16,169:18,170:25,171:29}
 const ITEMS76=[
- [192,"태양날개의 서약",3150,{"ad":48,"crit":.35},"sun76",[172,110],0],
+ [192,"태양날개의 서약",3150,{"ad":39,"crit":.35,"haste":7},"sun76",[172,110],0],
  [193,"빙결의 은궁",2850,{"as":.24,"crit":.35},"frost76",[128,129],3],
  [194,"홍련의 장전총",3050,{"ad":42,"crit":.35},"finish76",[172,110,108],0],
  [195,"밤그림자 독침",2790,{"ad":42,"armor_pen":17},"ambush76",[178,121],0],
@@ -42,6 +42,17 @@ const ITEMS76=[
  [207,"청해의 마도경",2640,{"ap":43,"maxmp":390,"haste":18},"mana76",[124,123],5]
 ]
 const EFFECTS76={
+ "teamheal76":"새벽의 합창: 사용 시 자신과 4.5 거리 내 아군 챔피언을 105 + 주문력 15% 회복. 45초 재사용 대기시간.",
+ "blessing76":"꽃비: QWER 발동 시 가까운 체력 낮은 아군에게 45 + 주문력 12% 보호막. 12초 재사용 대기시간.",
+ "spellblade76":"나비의 궤적: 스킬 발동 후 3초 내 챔피언 대상 기본 공격에 28 + 공격력 10% 추가 물리 피해. 7초 재사용 대기시간.",
+ "shieldbreak76":"망각: 보호막이 있는 챔피언에게 물리 피해 20% 증가. 10초 재사용 대기시간.",
+ "titan76":"용암 핵: 스킬 물리 피해에 최대 체력 1.8% 추가 피해. 6초 재사용 대기시간.",
+ "piercer76":"일식: 3.5 거리 이상 떨어진 적 챔피언에게 물리 피해 적중 시 36 추가 피해. 8초 재사용 대기시간.",
+ "tankhunter76":"관통탄: 방어력 75 이상 적에게 기본 공격 시 34 추가 물리 피해. 5초 재사용 대기시간.",
+ "ward76":"적월 방호: 체력 90% 이상에서 적 챔피언에게 기본 공격 적중 시 60 보호막. 12초 재사용 대기시간.",
+ "antimagic76":"균열: 마법 저항력 60 이상 적에게 마법 피해 적중 시 42 추가 마법 피해. 8초 재사용 대기시간.",
+ "manawell76":"마나 저수지: 적 챔피언 피해 시 잃은 마나 5% + 12 회복. 10초 재사용 대기시간.",
+ "resolve76":"백야의 결의: 기절 상태에서 적 챔피언에게 받는 피해 10% 감소.",
  "sun76":"태양의 불꽃: 챔피언 대상 세 번째 기본 공격에 32 + 추가 공격력 15%의 물리 피해.",
  "frost76":"서리살: 기본 공격 적중 시 적 챔피언을 1.2초 둔화. 대상별 6초 재사용 대기시간.",
  "finish76":"마지막 탄환: 체력 30% 미만 적에게 기본 공격 시 45 + 공격력 15% 추가 물리 피해. 12초 재사용 대기시간.",
@@ -894,36 +905,37 @@ func rebalance76():
  for row in ITEMS76: v71_catalog[row[0]]=row.slice(1)
  var changes={
   140:[{"ad":48,"crit":.35},"crit_amp",3150,[172,110]],
+  173:[{"ad":33,"crit":.35,"haste":10},"spellblade76",2940,[172,122]],
   174:[{"ad":59,"crit":.35},"",3300,[172,110,110]],
   163:[{"ad":21,"as":.34,"crit":.35},"",2840,[128,129,100]],
   175:[{"as":.27,"crit":.35,"speed":.18},"",2820,[128,129]],
-  176:[{"ad":37,"crit":.35,"armor_pen":9},"",3000,[172,121]],
+  176:[{"ad":30,"crit":.35,"armor_pen":9},"tankhunter76",3000,[172,121]],
   182:[{"as":.22,"crit":.35},"chain",2900,[128,129]],
   183:[{"as":.30,"mr":38},"magic_hit",2800,[129,127]],
   184:[{"ad":38,"crit":.35,"haste":15},"",3020,[172,122]],
   164:[{"as":.44,"speed":.15},"",2750,[129,129]],
   151:[{"ad":32,"crit":.35,"armor_pen":14},"wound",3100,[172,121,131]],
   141:[{"ad":32,"as":.21,"lifesteal":.07},"onhit_hp",3100,[120,129]],
-  142:[{"ad":53,"lifesteal":.14},"",3080,[120,110]],
+  142:[{"ad":49,"lifesteal":.12},"ward76",3080,[120,110]],
   188:[{"ad":29,"maxhp":330,"lifesteal":.10},"",2860,[120,125]],
-  167:[{"ad":24,"maxhp":500,"haste":12},"",2860,[125,110]],
-  162:[{"ad":39,"armor_pen":10,"haste":22},"",2780,[121,122]],
-  177:[{"ad":48,"armor_pen":20},"",2900,[178,121]],
+  167:[{"ad":24,"maxhp":460,"haste":10},"titan76",2860,[125,110]],
+  162:[{"ad":37,"armor_pen":10,"haste":16},"piercer76",2780,[121,122]],
+  177:[{"ad":43,"armor_pen":18},"shieldbreak76",2900,[178,121]],
   180:[{"ad":40,"armor_pen":13,"haste":10},"wound",3050,[178,131,108]],
   179:[{"ad":39,"armor_pen":10,"lifesteal":.10},"",3100,[178,120]],
   181:[{"ad":28,"armor_pen":8,"maxhp":245,"haste":10},"",2750,[178,125]],
   145:[{"ap":91},"ap_amp",3390,[111,111]],
   187:[{"ap":69,"magic_pen":15,"haste":17},"",3070,[111,130,108]],
-  157:[{"ap":52,"magic_pen":30},"",2910,[111,130]],
+  157:[{"ap":48,"magic_pen":26},"antimagic76",2910,[111,130]],
   165:[{"ap":62,"magic_pen":10,"maxmp":160},"",2840,[130,124]],
   144:[{"ap":62,"maxmp":360,"haste":12},"luden",2880,[124,123]],
   191:[{"ap":77,"maxmp":210},"",2700,[111,124]],
-  168:[{"maxmp":620,"haste":24},"",2500,[124,106]],
-  150:[{"maxhp":280,"haste":20},"heal",2240,[125,108]],
-  170:[{"ap":30,"maxmp":280,"mr":22},"heal",2280,[124,104]],
+  168:[{"maxmp":550,"haste":21},"manawell76",2500,[124,106]],
+  150:[{"maxhp":230,"haste":16},"teamheal76",2240,[125,108]],
+  170:[{"ap":25,"maxmp":250,"mr":18},"blessing76",2280,[124,104]],
   190:[{"ap":43,"maxhp":130,"haste":6},"heal",2220,[123,102]],
   189:[{"maxhp":380,"armor":31},"",2590,[126,125]],
-  166:[{"maxhp":220,"armor":36,"mr":36},"",2850,[126,127]],
+  166:[{"maxhp":220,"armor":32,"mr":32},"resolve76",2850,[126,127]],
   172:[{"ad":19,"crit":.17},"",1300,[100,107]],
   128:[{"as":.19,"crit":.17},"",1320,[105,107]]
  }
@@ -977,6 +989,11 @@ func damage(id:int,src:int,raw:float,dtype:String):
  var bonus_physical=0.0
  var bonus_magic=0.0
  var before=float(v.hp)
+ if "resolve76" in effects_v and v.stun>0: raw*=.90
+ if "shieldbreak76" in effects_a and dtype=="physical" and v.shield>0 and ready76(a,"shieldbreak",10): raw*=1.2
+ if "piercer76" in effects_a and dtype=="physical" and a.pos.distance_to(v.pos)>=3.5 and ready76(a,"piercer",8): bonus_physical+=36
+ if "titan76" in effects_a and dtype=="physical" and not hit and ready76(a,"titan",6): bonus_physical+=a.maxhp*.018
+ if "antimagic76" in effects_a and dtype=="magic" and v.mr>=60 and ready76(a,"antimagic",8): bonus_magic+=42
  if "allyguard76" in effects_v:
   for ally in units.values():
    if ally.id!=v.id and ally.team==v.team and ally.kind=="hero" and not ally.dead and ally.pos.distance_to(v.pos)<4.0:
@@ -994,6 +1011,13 @@ func damage(id:int,src:int,raw:float,dtype:String):
  if hit:
   var streak=int(a.get("hit76",0))+1
   a.hit76=streak
+  if "spellblade76" in effects_a and a.get("spellblade76_until",0.0)>match_time and ready76(a,"spellblade",7):
+   bonus_physical+=28+a.ad*.10
+   a.spellblade76_until=0.0
+  if "tankhunter76" in effects_a and v.armor>=75 and ready76(a,"tankhunter",5): bonus_physical+=34
+  if "ward76" in effects_a and a.hp>=a.maxhp*.90 and ready76(a,"ward",12):
+   a.shield=maxf(a.shield,60.0)
+   a.shield_time=maxf(a.shield_time,2.0)
   if "sun76" in effects_a and streak%3==0: bonus_physical+=32+maxf(0,a.ad-D.HEROES[a.hero].ad-(a.level-1)*3.8)*.15
   if "quick76" in effects_a and streak%3==0: bonus_magic+=26
   if "frost76" in effects_a and ready76(a,"frost"+str(id),6): v.slow=maxf(v.slow,1.2)
@@ -1015,6 +1039,7 @@ func damage(id:int,src:int,raw:float,dtype:String):
  if not v.dead and bonus_physical>0: super.damage(id,src,bonus_physical,"physical")
  if not v.dead and bonus_magic>0: super.damage(id,src,bonus_magic,"magic")
  if v.hp>=before or a.dead: return
+ if "manawell76" in effects_a and ready76(a,"manawell",10): a.mp=minf(a.maxmp,a.mp+12+(a.maxmp-a.mp)*.05)
  if hit and "rootheal76" in effects_a and int(a.get("hit76",0))%3==0 and ready76(a,"rootheal",5):
   heal(a,20+(a.maxhp-a.hp)*.06)
  if "aid76" in effects_a and ready76(a,"aid",12):
@@ -1039,5 +1064,30 @@ func cast(u:Dictionary,i:int,p:Vector3):
  var before=float(u.cd[i])
  var mana=float(u.mp)
  super.cast(u,i,p)
- if i<4 and u.cd[i]>before and "mana76" in u.get("v71_effects",[]):
-  u.mp=minf(u.maxmp,u.mp+maxf(0,mana-u.mp)*.18)
+ if i<4 and u.cd[i]>before:
+  var ef:Array=u.get("v71_effects",[])
+  if "mana76" in ef: u.mp=minf(u.maxmp,u.mp+maxf(0,mana-u.mp)*.18)
+  if "spellblade76" in ef: u.spellblade76_until=match_time+3.0
+  if "blessing76" in ef:
+   var target=0
+   var ratio=1.0
+   for ally in units.values():
+    if ally.id!=u.id and ally.kind=="hero" and ally.team==u.team and not ally.dead and ally.pos.distance_to(u.pos)<=5.0 and ally.hp/ally.maxhp<ratio:
+     ratio=ally.hp/ally.maxhp
+     target=ally.id
+   if target!=0 and ready76(u,"blessing",12):
+    var ally=units[target]
+    ally.shield=maxf(ally.shield,45+u.ap*.12)
+    ally.shield_time=maxf(ally.shield_time,2.5)
+    effect(ally.pos,.8,Color("a2efb4"),.35)
+
+func item_active(u:Dictionary,i:int):
+ if i<0 or i>=6 or u.dead or u.item_cd[i]>0 or inv(u)[i]<0: return
+ if item_spec(inv(u)[i])[3]=="teamheal76":
+  for ally in units.values():
+   if ally.kind=="hero" and ally.team==u.team and not ally.dead and ally.pos.distance_to(u.pos)<=4.5:
+    heal(ally,105+u.ap*.15)
+  u.item_cd[i]=45.0
+  effect(u.pos,4.5,Color("f6dc82"),.45)
+  return
+ super.item_active(u,i)
