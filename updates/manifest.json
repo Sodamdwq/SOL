@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.29",
+  "version": "0.8.30",
   "updates": [
     {
       "from": "0.2.0",
@@ -2561,6 +2561,36 @@
           "operation": "download",
           "source": "updates/files/0.8.29/scripts/client_ui.gd",
           "sha256": "e90724722d8b4bf56b99426f785b41ad127d502b06a94519e89727485c02cf8d"
+        }
+      ]
+    },
+    {
+      "from": "0.8.29",
+      "to": "0.8.30",
+      "files": [
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.30/scripts/tactics_v83.gd",
+          "sha256": "7620e15a092393f9f7cd564236cf1927f9a9f972cb982d2382f7e1a394425d2d"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.30/project.godot",
+          "sha256": "ca2a22e8980d25040360090e0de96a899e884fcfa18602236847eaf4f9648eda"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.30/scripts/season.gd",
+          "sha256": "20564c9ff0677afe85855daac52873a2abf226562ecdec5f34778fd3a1b836b6"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.30/scripts/client_ui.gd",
+          "sha256": "482bb44ac38aa81b9a620756b8bb2a20804d01abbac738c33cc64c0dbe116457"
         }
       ]
     }
