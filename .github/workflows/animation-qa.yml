@@ -5,7 +5,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'qa/**'
+      - 'qa/candidate.json'
+      - 'qa/*.py'
       - '.github/workflows/animation-qa.yml'
 
 permissions:
@@ -21,11 +22,12 @@ jobs:
     timeout-minutes: 15
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
-      SOL_QA_OUTPUT: ${{ runner.temp }}/sol-qa-output
     steps:
       - uses: actions/checkout@v4
       - name: Prepare output
-        run: mkdir -p "$SOL_QA_OUTPUT"
+        run: |
+          mkdir -p "$RUNNER_TEMP/sol-qa-output"
+          echo "SOL_QA_OUTPUT=$RUNNER_TEMP/sol-qa-output" >> "$GITHUB_ENV"
       - name: Reconstruct verified game project
         run: python3 qa/materialize.py --out "$RUNNER_TEMP/sol-project"
       - name: Install Godot 4.4.1 and virtual display
@@ -52,6 +54,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: sol-animation-qa
-          path: ${{ env.SOL_QA_OUTPUT }}
+          path: ${{ runner.temp }}/sol-qa-output
           retention-days: 3
           if-no-files-found: warn
