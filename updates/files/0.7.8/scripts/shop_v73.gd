@@ -82,6 +82,9 @@ const EFFECTS76={
  "stasis":"사용 시 2초 동안 피해 감소 및 행동 제한. 35초 재사용 대기시간."
 }
 var art76:Texture2D
+var art78:Texture2D
+const ART_IDS78=[100,101,102,103,104,105,106,107,108,109,110,111,120,121,122,123,124,125,126,127,128,129,130,131,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207]
+const OLD_ART78={100:30,101:15,102:40,103:34,104:35,105:56,106:41,107:17,108:37,109:38,110:23,111:31,120:5,121:48,122:24,124:14,125:9,126:6,127:33,128:3,129:4,130:20,131:49,140:2,141:50,142:44,143:53,144:26,145:27,146:21,147:10,148:28,149:8,150:60,151:42,153:1,154:0,155:39,157:57,162:12,163:45,164:11,165:13,166:7,167:25,168:16,169:18,170:58,171:61,172:47,173:43,175:46,178:32,181:51,182:52,183:36,184:54,185:55,187:29,189:59,190:19,191:22}
 var art_items73:Texture2D
 var art_skills73:Texture2D
 var art_spells73:Texture2D
@@ -120,6 +123,7 @@ func _ready():
  art_spells73=load("res://assets/sol73_spells.webp")
  for a in EXTRA73: v71_catalog[a[0]]=a.slice(1)
  load_art76()
+ load_art78()
  super._ready()
  rebalance75()
  rebalance76()
@@ -147,23 +151,38 @@ func tile73(tex:Texture2D,idx:int,cols:int,key:String)->Texture2D:
   cache73[key]=t
  return cache73[key]
 
+func load_art78():
+ # Read the new high-resolution atlas directly, without requiring an editor import.
+ var im=Image.new()
+ for path in ["res://assets/sol78_items.webp","user://sol78_items.webp"]:
+  if FileAccess.file_exists(path) and im.load(path)==OK and im.get_size()==Vector2i(1280,1152):
+   art78=ImageTexture.create_from_image(im)
+   return
+ var path="res://assets/sol78_items.b64.txt"
+ if FileAccess.file_exists(path):
+  var encoded=FileAccess.get_file_as_string(path).replace("\n","").replace("\r","").strip_edges()
+  if im.load_webp_from_buffer(Marshalls.base64_to_raw(encoded))==OK and im.get_size()==Vector2i(1280,1152):
+   art78=ImageTexture.create_from_image(im)
+
+func crop_item78(tex:Texture2D,idx:int,cols:int,rows:int,key:String)->Texture2D:
+ if tex==null or idx<0 or idx>=cols*rows: return null
+ if not cache73.has(key):
+  var cell=Vector2(float(tex.get_width())/cols,float(tex.get_height())/rows)
+  var t=AtlasTexture.new()
+  t.atlas=tex
+  t.region=Rect2(Vector2(idx%cols,floori(float(idx)/cols))*cell+Vector2.ONE,cell-Vector2(2,2))
+  t.filter_clip=true
+  cache73[key]=t
+ return cache73[key]
+
 func item_art(id:int)->Texture2D:
- if id<0 or art_items73==null: return super.item_art(id)
- var a=item_spec(id)
- if a.is_empty(): return super.item_art(-1)
- if id>=192 and id<208:
-  if art76!=null: return tile73(art76,id-192,4,"item76:%d"%id)
-  var fallback=[2,4,50,44,24,5,36,23,6,34,17,18,3,47,42,15][id-192]
-  return tile73(art_items73,fallback,10,"fallback76:%d"%id)
- var corrections77={105:56,108:20,110:23,120:5,121:48,122:24,123:15,125:40,128:3,129:4,130:20,131:49,140:2,141:50,142:44,143:53,145:27,146:21,147:10,148:9,150:60,151:42,157:57,162:50,165:27,166:7,167:11,168:16,170:25,171:61,173:43,174:44,175:45,176:46,177:48,178:47,179:49,180:50,181:51,182:52,183:53,184:54,186:56,187:57,188:58,189:59,190:60,191:61}
- var idx=corrections77.get(id,PAINT_IDS73.get(id,-1))
- if int(a[5])==4:
-  var boots={109:38,153:0,154:55,155:39,156:39,160:1,161:38,185:55}
-  return tile73(art_items73,boots.get(id,38),10,"boot75:%d"%id)
- if idx<0:
-  var options=[[30,2,5,12,23,24,42,43,44,47,48,50],[31,14,15,16,17,20,26,27,29,57,61],[6,7,8,9,10,32,33,34,35,40,59],[3,4,36,37,45,46,52,53,54],[0,1,38,39,55],[18,19,20,21,25,28,37,40,41,58,60]][int(a[5])]
-  idx=options[id%options.size()]
- return tile73(art_items73,int(idx),10,"i%d"%id)
+ if id<0: return super.item_art(id)
+ var idx=ART_IDS78.find(id)
+ if idx>=0 and art78!=null: return crop_item78(art78,idx,10,9,"full78:%d"%id)
+ if id>=192 and id<208 and art76!=null: return crop_item78(art76,id-192,4,4,"item76:%d"%id)
+ if OLD_ART78.has(id) and art_items73!=null: return crop_item78(art_items73,OLD_ART78[id],10,7,"old78:%d"%id)
+ # Do not reuse another item's picture or reference an empty atlas tile.
+ return super.item_art(id)
 
 func ability_tile(hero:int,slot:int)->Texture2D:
  if art_skills73==null or hero<0 or hero>=12 or slot<0 or slot>=5: return super.ability_tile(hero,slot)
@@ -220,12 +239,13 @@ func item_card73(parent:Node,u:Dictionary,id:int,w:int=72,sz:int=39)->Button:
  var a=item_spec(id); var q=quote_item(u,id)
  var b=button(parent,"",func():shop_click73(id))
  b.icon=null
- b.custom_minimum_size=Vector2(w,sz+39)
+ b.custom_minimum_size=Vector2(w,sz+49)
+ b.clip_contents=true
  # Separate layout from Button's icon/text baseline: exactly centered square art.
  var content=VBoxContainer.new()
  b.add_child(content)
  content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
- content.offset_left=3; content.offset_right=-3; content.offset_top=3; content.offset_bottom=-3
+ content.offset_left=4; content.offset_right=-4; content.offset_top=5; content.offset_bottom=-5
  content.alignment=BoxContainer.ALIGNMENT_CENTER
  content.add_theme_constant_override("separation",1)
  content.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -236,6 +256,7 @@ func item_card73(parent:Node,u:Dictionary,id:int,w:int=72,sz:int=39)->Button:
  picture.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
  picture.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
  picture.size_flags_horizontal=Control.SIZE_SHRINK_CENTER
+ picture.size_flags_vertical=Control.SIZE_SHRINK_CENTER
  picture.mouse_filter=Control.MOUSE_FILTER_IGNORE
  var name_label=Label.new()
  content.add_child(name_label)
@@ -244,12 +265,14 @@ func item_card73(parent:Node,u:Dictionary,id:int,w:int=72,sz:int=39)->Button:
  name_label.clip_text=true
  name_label.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
  name_label.add_theme_font_size_override("font_size",11)
+ name_label.custom_minimum_size.y=16
  name_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
  var price_label=Label.new()
  content.add_child(price_label)
  price_label.text="%d G"%q.price
  price_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
  price_label.add_theme_font_size_override("font_size",11)
+ price_label.custom_minimum_size.y=16
  price_label.add_theme_color_override("font_color",Color("f5d68b") if q.ok and u.gold>=q.price and shop_allowed(u) else Color("b0b9c7"))
  price_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
  b.tooltip_text=item_details(id)+"\n한 번 클릭: 조합 보기 · 더블클릭: 완성품 또는 필요한 하위템 구매"
