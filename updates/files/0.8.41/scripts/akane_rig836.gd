@@ -450,6 +450,8 @@ static func pose836(m:Dictionary,u:Dictionary,t:float,dt:float,death:float=-1.0)
  var blend=1.0-exp(-maxf(.001,dt)*(35.0 if motion_kind>=0 else 17.0))
  sk.set_bone_pose_position(0,sk.get_bone_pose_position(0).lerp(Vector3(0,float(f.lift),0)+f.shift,blend))
  var old_yaw=float(m.get("yaw841",0.0))
+ if motion_kind==3 and int(m.get("yaw_kind841",-1))!=3: old_yaw=wrapf(old_yaw,-PI,PI)
+ m.yaw_kind841=motion_kind
  var target_yaw=float(f.twist)
  # Track a full spin as an unwrapped scalar while maintaining smooth
  # orientation when returning to the common guard.
