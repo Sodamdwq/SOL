@@ -11,26 +11,11 @@ func _draw():
 	for p in [a,b]: draw_circle(p,7,Color("334758"))
 	for rect in game.brush_regions:
 		var p=position_on_map(Vector3(rect.get_center().x,0,rect.get_center().y)); draw_circle(p,2.6,Color("3d775b"))
-	if game.get("fog_tex75")!=null and game.playing and not game.ended:
-		var axis=Vector2(0.70710678,-0.70710678)
-		var angle=axis.angle()
-		var fog_scale=Vector2(s*1.20,s*.30)
-		# Draw interpolated fog over the map's lane, not the surrounding empty UI.
-		var image=game.fog_image75
-		if image!=null:
-			for x in range(0,192,4):
-				var wx=(float(x+2)/192.0-.5)*164.0
-				var width=lerpf(10.3,19.8,clampf((absf(wx)-54.0)/5.0,0,1))
-				for y in range(0,48,4):
-					var wz=(float(y+2)/48.0-.5)*40.0
-					if absf(wz)>width: continue
-					var alpha=image.get_pixel(x+2,y+2).r*.82
-					if alpha<.02: continue
-					var p=position_on_map(Vector3(wx,0,wz))
-					draw_set_transform(p,angle,Vector2.ONE)
-					var cell=Vector2(fog_scale.x*4/192.0+.15,fog_scale.y*4/48.0+.15)
-					draw_rect(Rect2(-cell*.5,cell),Color(.018,.035,.055,alpha))
-					draw_set_transform(Vector2.ZERO)
+	if game.get("map_fog_tex75")!=null and game.playing and not game.ended:
+		draw_set_transform(size*.5,-PI/4.0,Vector2.ONE)
+		var fog_size=Vector2(s*1.20,s*.30)
+		draw_texture_rect(game.map_fog_tex75,Rect2(-fog_size*.5,fog_size),false)
+		draw_set_transform(Vector2.ZERO)
 	for v in game.units.values():
 		if v.dead: continue
 		if game.units.has(game.local_id) and game.has_method("visible_to") and not game.visible_to(v,game.units[game.local_id].team): continue
