@@ -200,7 +200,7 @@ func damage(id:int,src:int,raw:float,dtype:String):
     super.damage(other.id,src,a.ad*.30+a.maxhp*.01,"physical")
 
 func cast(u:Dictionary,i:int,p:Vector3):
- if i<0 or i>=6: return
+ if i<0 or i>=6 or float(u.get("stasis83_until",0.0))>match_time: return
  var before=float(u.cd[i])
  super.cast(u,i,p)
  if i<4 and u.cd[i]>before and "reservoir83" in u.get("v71_effects",[]) and u.mp<u.maxmp*.35 and ready76(u,"reservoir83",18):
@@ -209,6 +209,7 @@ func cast(u:Dictionary,i:int,p:Vector3):
 func item_active(u:Dictionary,i:int):
  if i<0 or i>=6 or u.dead or u.item_cd[i]>0 or inv(u)[i]<0: return
  var ef=item_spec(inv(u)[i])[3]
+ if float(u.get("stasis83_until",0.0))>match_time: return
  if ef=="stasis":
   cancel_attack(u); cancel_skill75(u); pending_casts.erase(u.id)
   u.stasis83_until=match_time+2.0; u.stun=maxf(u.stun,2.0); u.target=0; u.dest=u.pos; u.attack_move=false
@@ -245,6 +246,7 @@ func simulate(dt:float):
  for id in cc:
   if not units.has(id): continue
   var v=units[id]
+  if float(v.get("stasis83_until",0.0))>match_time: continue
   if v.stun>cc[id][0]+.005: v.stun*=.8
   if v.slow>cc[id][1]+.005: v.slow*=.8
  burn_clock83-=dt
