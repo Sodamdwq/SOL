@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.25",
+  "version": "0.8.26",
   "updates": [
     {
       "from": "0.2.0",
@@ -2429,6 +2429,30 @@
           "operation": "download",
           "source": "updates/files/0.8.25/assets/item_icons_fix825_3.json",
           "sha256": "fdbc465f328c21f1b200b249a525b4ba9d72e2c30fdb68565b0af4efcc66627b"
+        }
+      ]
+    },
+    {
+      "from": "0.8.25",
+      "to": "0.8.26",
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.26/project.godot",
+          "sha256": "da6e8c75923d4ec5dcc108bdd24edc453e23c0932ffa4757de015b23c57dea39"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.26/scripts/season.gd",
+          "sha256": "a0ba49d3134e88fc8db2f78a21ba05fa2d57f0fb3840c5f87915dc9b4fe0d75a"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.26/scripts/client_ui.gd",
+          "sha256": "fc7429021a724a96c2d4c0ca1f1fd913b265356d42a5aab8864ba0a95fd7aaa2"
         }
       ]
     }
