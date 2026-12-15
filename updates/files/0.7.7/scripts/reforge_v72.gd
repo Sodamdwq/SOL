@@ -103,10 +103,9 @@ func lane_offset77(x:float)->float:
  for v in units.values():
   if v.kind!="tower" and v.kind!="core": continue
   if v.get("fountain",false): continue
-  if v.dead and v.get("inhibitor",false): continue
   if absf(v.pos.z)>1.2: continue
   var d=absf(x-v.pos.x)
-  var clearance=radius(v)+0.48+0.28
+  var clearance=(maxf(radius(v),1.45) if v.dead else radius(v))+0.48+0.28
   var plateau=clearance+.35
   var lateral=absf(v.pos.z)+clearance+.35
   var strength=1.0-smoothstep(plateau,plateau+3.6,d)
@@ -126,7 +125,7 @@ func move_unit(u:Dictionary,goal:Vector3,dt:float):
  for v in units.values():
   if v.id==u.id or v.dead or v.team!=u.team or v.kind not in MINIONS72: continue
   var ahead=(v.pos.x-u.pos.x)*side
-  if ahead>0 and absf(v.pos.z-lane_offset77(v.pos.x))<1.3:
+  if ahead>0 and absf(v.pos.z)<4.5:
    next_forward=minf(next_forward,v.pos.x*side-1.16)
  next_forward=maxf(forward,next_forward)
  var nx=next_forward*side
@@ -139,7 +138,7 @@ func move_unit(u:Dictionary,goal:Vector3,dt:float):
   # the marching column just to overtake a friendly minion.
   var near_structure=false
   for v in units.values():
-   if v.kind in ["tower","core"] and u.pos.distance_to(v.pos)<radius(v)+radius(u)+.50:
+   if v.kind in ["tower","core"] and u.pos.distance_to(v.pos)<maxf(radius(v),1.45)+radius(u)+.50:
     near_structure=true
     break
   if near_structure:
