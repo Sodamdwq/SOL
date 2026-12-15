@@ -68,7 +68,7 @@ const BALANCE83=[
  [180,2950,{"ad":45,"armor_pen":15,"haste":10},"wound",[178,131,108],0],
  [181,2800,{"ad":32,"armor_pen":9,"maxhp":280,"haste":10},"veil83",[178,125],0],
  [182,2850,{"as":.25,"crit":.25},"chain",[128,129],3],
- [183,2800,{"as":.32,"mr":36},"magic_hit",[129,127],3],
+ [183,2850,{"ad":22,"as":.27,"mr":32},"shockguard83",[129,127],3],
  [184,3100,{"ad":45,"crit":.25,"haste":15},"manaedge83",[172,122],0],
  [185,1200,{"speed":.56,"armor_pen":6},"",[109,100],4],
  [186,1250,{"ad":22,"as":.12,"armor_pen":4},"",[100,105],0],
@@ -115,6 +115,8 @@ const EXTRA_DESC83={
  "sustain83":"핏물: 체력 50% 미만에서 입힌 물리 피해의 5% 추가 회복.",
  "bramble83":"녹수정 가시: 기본 공격을 받으면 공격자에게 3초간 치유 감소를 부여.",
  "cleanse83":"정화의 종: 사용 시 5 거리 내 아군 중 가장 위험한 한 명의 기절·둔화·점화를 제거하고 100 + 주문력 20% 회복. 45초.",
+ "shockguard83":"뇌광 방호: 챔피언에게 마법 피해를 받을 때 75 + 레벨 × 3 보호막, 2초 지속. 15초.",
+ "stasis":"정적: 2초간 모든 피해에 면역, 행동 불가. 90초.",
  "reservoir83":"항성 충전: 최대 마나의 35% 이하에서 스킬 사용 시 마나 50 회복. 18초."
 }
 var bot83_shop_clock=0.0
@@ -154,6 +156,7 @@ func recalc(u:Dictionary,full:bool=false):
 func damage(id:int,src:int,raw:float,dtype:String):
  var a:Dictionary=units.get(src,{})
  var v:Dictionary=units.get(id,{})
+ if not v.is_empty() and float(v.get("stasis83_until",0.0))>match_time: return
  if a.is_empty() or v.is_empty() or a.dead or v.dead or a.team==v.team or raw<=0.0:
   super.damage(id,src,raw,dtype)
   return
@@ -170,6 +173,8 @@ func damage(id:int,src:int,raw:float,dtype:String):
   if "fortress83" in df and match_time-float(v.get("combat_start83",match_time))>=4.0: raw*=.90
   if hit and "plate83" in df: raw*=.92
   if dtype=="magic" and "veil83" in df and ready76(v,"veil83",12): raw*=.75
+  if dtype=="magic" and "shockguard83" in df and ready76(v,"shockguard83",15):
+   v.shield=maxf(v.shield,75+v.level*3.0); v.shield_time=maxf(v.shield_time,2.0)
   if dtype=="magic" and "hexfinish83" in ef and v.hp<v.maxhp*.4: raw*=1.15
   if dtype=="physical" and "giant83" in ef:
    var base_hp=D.HEROES[v.hero].hp+(v.level-1)*79.0
@@ -204,6 +209,11 @@ func cast(u:Dictionary,i:int,p:Vector3):
 func item_active(u:Dictionary,i:int):
  if i<0 or i>=6 or u.dead or u.item_cd[i]>0 or inv(u)[i]<0: return
  var ef=item_spec(inv(u)[i])[3]
+ if ef=="stasis":
+  cancel_attack(u); cancel_skill75(u); pending_casts.erase(u.id)
+  u.stasis83_until=match_time+2.0; u.stun=maxf(u.stun,2.0); u.target=0; u.dest=u.pos; u.attack_move=false
+  u.item_cd[i]=90.0; effect(u.pos,1.2,Color("f5d985"),2.0)
+  return
  if ef not in ["groupward83","teamrush83","cleanse83"]:
   super.item_active(u,i)
   return
@@ -245,7 +255,7 @@ func simulate(dt:float):
    if not units.has(id) or units[id].dead or not units.has(b.src):
     burn83.erase(id)
     continue
-   super.damage(id,b.src,b.damage,"magic")
+   if float(units[id].get("stasis83_until",0.0))<=match_time: super.damage(id,b.src,b.damage,"magic")
    b.left-=1
    if b.left<=0: burn83.erase(id)
  bot83_shop_clock-=dt
@@ -276,7 +286,7 @@ func bot_shop(u:Dictionary):
  for v in units.values():
   if v.kind!="hero" or v.team==u.team: continue
   if v.hero in [3,5,9,11]: magic+=1
-  if v.hero in [2,6,7] or v.maxhp>2200: tank+=1
+  if v.hero in [2,6,7]: tank+=1
  if u.hero in [2,6,0,7] and magic>=3 and not 155 in inv(u): plan[1]=156
  if u.hero in [1,10] and tank==0 and not 176 in inv(u): plan[3]=194
  if u.hero in [3,9] and magic>=3 and not 146 in inv(u): plan[5]=202
@@ -310,7 +320,7 @@ func bot_ready83(u:Dictionary,i:int)->bool:
  return not u.dead and u.cd[i]<=0 and not u.has("cast75") and (i>=4 or (skill_rank(u,i)>0 and u.mp>=D.HEROES[u.hero].cost[i]))
 
 func bot_cast83(u:Dictionary,i:int,p:Vector3)->bool:
- if not bot_ready83(u,i): return false
+ if not bot_ready83(u,i) or float(u.get("stasis83_until",0.0))>match_time: return false
  var before=float(u.cd[i])
  cast(u,i,clamp_pos(p))
  return u.has("cast75") or u.cd[i]>before
@@ -434,7 +444,7 @@ func hero_ai(u:Dictionary):
   bot_shop(u); bot_move83(u,u.pos,"준비")
   return
  if u.stun>0:
-  bot_use_spell83(u,4,u.pos)
+  if float(u.get("stasis83_until",0.0))<=match_time: bot_use_spell83(u,4,u.pos)
   return
  if pending.has(u.id) or pending_casts.has(u.id): return
  if in_base(u):
