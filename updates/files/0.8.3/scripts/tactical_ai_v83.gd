@@ -73,15 +73,15 @@ func context83(u:Dictionary)->Dictionary:
     if d<=6.0 and hp_ratio83(v)<.68: c.hurt_count+=1
     if d<=7.0 and (c.hurt.is_empty() or hp_ratio83(v)<hp_ratio83(c.hurt)): c.hurt=v
    continue
-  if not visible_to(v,u.team): continue
   if v.kind=="hero":
+   if not visible_to(v,u.team): continue
    c.enemies.append(v)
    if d<c.near: c.near=d; c.threat=v
    if d<=11.0:
     c.enemy_power+=strength83(v,d)
     c.enemy_near+=1
    if d<=5.5: c.enemy_count+=1
-  elif v.kind in MINIONS72 and d<=11.0: c.farm.append(v)
+  elif v.kind in MINIONS72 and d<=11.0 and (d<=10.5 or visible_to(v,u.team)): c.farm.append(v)
  if hp_ratio83(u)<.68: c.hurt_count+=1
  return c
 
@@ -176,7 +176,7 @@ func dodge83(u:Dictionary,c:Dictionary,b:Dictionary)->bool:
  for s in shots:
   if s.team==u.team or s.get("target",0)!=0 or u.id in s.get("hit",[]): continue
   var delta:Vector3=u.pos-s.pos
-  if delta.length_squared()>180: continue
+  if delta.length_squared()>110.25: continue
   var dir:Vector3=s.dir
   var ahead=delta.dot(dir)
   if ahead<=0: continue
@@ -347,8 +347,7 @@ func siege83(u:Dictionary,c:Dictionary,b:Dictionary)->bool:
 func hero_ai(u:Dictionary):
  if u.dead or u.has("cast75"): return
  var b=brain83(u)
- if match_time<b.shop: pass
- else:
+ if match_time>=b.shop:
   b.shop=match_time+.7
   if shop_allowed(u): bot_shop(u)
  if match_time<15.0:
@@ -364,7 +363,8 @@ func hero_ai(u:Dictionary):
  var advantage=float(c.ally_power)/maxf(.20,float(c.enemy_power))
  var threshold=.25 if u.hero in TANK83 else .32
  var losing=c.near<7.5 and c.enemy_near>0 and advantage<(.78 if difficulty>=2 else .65)
- var panic=not danger.is_empty() or (c.near<8.0 and ratio<threshold) or (losing and ratio<.68)
+ var overwhelmed=c.near<6.5 and c.enemy_near>c.ally_near+1 and advantage<.58
+ var panic=not danger.is_empty() or (c.near<8.0 and ratio<threshold) or (losing and ratio<.68) or overwhelmed
  var escape=retreat_point83(u,c,danger) if panic or c.near<6 else u.pos
  if panic:
   cancel_attack(u)
@@ -402,7 +402,8 @@ func hero_ai(u:Dictionary):
   if enough and ratio>threshold+.10 and safe and d<10.0 and (u.hero not in SUPPORT83 or c.ally_near>0):
    order83(u,b,"fight",enemy.pos,enemy.id)
    return
- # Protect the frontline, not the enemy fountain. No blind chase.
+ # Protect a threatened nearby allied structure before leaving to siege.
+ if c.near>6.0 and defend83(u,c,b): return
  if c.near>6.0 and siege83(u,c,b): return
  if farm83(u,c,b): return
  var side=1.0 if u.team==0 else -1.0
@@ -419,3 +420,35 @@ func hero_ai(u:Dictionary):
   var t=danger83(u,p)
   p=clamp_pos(t.pos-Vector3(side*(t["range"]+1.2),0,0))
  order83(u,b,"advance",p)
+
+func defend83(u:Dictionary,c:Dictionary,b:Dictionary)->bool:
+ var best={}
+ var value=INF
+ for tower in structures78:
+  if tower.team!=u.team or tower.dead or tower.kind not in ["tower","core"] or tower.get("fountain",false): continue
+  if u.pos.distance_to(tower.pos)>18: continue
+  var pressured=false
+  var intruder={}
+  for enemy in c.enemies:
+   if enemy.pos.distance_to(tower.pos)<7.5:
+    pressured=true
+    if intruder.is_empty() or hp_ratio83(enemy)<hp_ratio83(intruder): intruder=enemy
+  for v in c.farm:
+   if v.pos.distance_to(tower.pos)<6.5: pressured=true
+  if not pressured: continue
+  var d=u.pos.distance_to(tower.pos)
+  if d<value:
+   value=d
+   best={"tower":tower,"intruder":intruder}
+ if best.is_empty(): return false
+ var tower=best.tower
+ var e:Dictionary=best.intruder
+ if not e.is_empty() and u.pos.distance_to(e.pos)<=attack_distance(u,e) and safe_point83(u,u.pos):
+  order83(u,b,"defend",u.pos,e.id)
+  return true
+ var side=1.0 if u.team==0 else -1.0
+ var p=clamp_pos(tower.pos+Vector3(-side*(3.0 if u["range"]>4 else 1.8),0,clampf(u.pos.z,-3.0,3.0)*.35))
+ if not safe_point83(u,p): return false
+ if u.pos.distance_to(p)<1.0: return false
+ order83(u,b,"defend",p)
+ return true
