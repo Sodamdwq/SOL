@@ -1,0 +1,415 @@
+extends "res://scripts/items_v89.gd"
+
+var akane_skill812=false
+var akane_bleeds812:Dictionary={}
+var akane_energy_ui812=false
+
+func akane_stacks812(u:Dictionary,count:int):
+ var capped=clampi(count,0,15)
+ var old=float(u.get("akane_bonus812",0.0))
+ var bonus=float(capped)*(2.0+float(u.level)*.15)
+ u.akane_stacks812=capped
+ u.akane_bonus812=bonus
+ u.ad+=bonus-old
+
+func recalc(u:Dictionary,full:bool=false):
+ var energy=float(u.get("mp",200.0))
+ super.recalc(u,full)
+ if u.kind=="hero" and u.hero==0:
+  u.maxmp=200.0
+  u.mp=200.0 if full else clampf(energy,0.0,200.0)
+  u.akane_bonus812=0.0
+  akane_stacks812(u,int(u.get("akane_stacks812",0)))
+
+func passive_meter(u:Dictionary)->Array:
+ if u.hero==0:
+  var n=int(u.get("akane_stacks812",0))
+  return [float(n),15.0,"닌자의 눈  %d/15  ·  공격력 +%.1f"%[n,float(u.get("akane_bonus812",0.0))]]
+ return super.passive_meter(u)
+
+func skill_cast_time75(hero:int,slot:int)->float:
+ if hero==0: return 0.0
+ return super.skill_cast_time75(hero,slot)
+
+func akane_enemy812(u:Dictionary,v:Dictionary)->bool:
+ return not v.dead and v.team!=u.team and v.kind not in ["tower","core"] and visible_to(v,u.team)
+
+func akane_face812(u:Dictionary,p:Vector3)->Vector3:
+ var dir=p-u.pos
+ dir.y=0.0
+ if dir.length_squared()<.001: dir=Vector3(sin(u.yaw),0,cos(u.yaw))
+ dir=dir.normalized()
+ u.yaw=atan2(dir.x,dir.z)
+ return dir
+
+func akane_ready812(u:Dictionary,i:int)->bool:
+ return not u.dead and u.stun<=0.0 and u.cd[i]<=0.0 and skill_rank(u,i)>0 and u.mp>=D.HEROES[0].cost[i] and float(u.get("stasis83_until",0.0))<=match_time
+
+func akane_target812(u:Dictionary,p:Vector3)->Dictionary:
+ var target:Dictionary={}
+ var distance=1.5
+ for v in units.values():
+  if v.kind!="hero" or not akane_enemy812(u,v): continue
+  var d=v.pos.distance_to(p)
+  if d<distance:
+   target=v; distance=d
+ return target
+
+func cast(u:Dictionary,i:int,p:Vector3):
+ if u.hero!=0 or i<0 or i>=4:
+  super.cast(u,i,p)
+  return
+ if not p.is_finite() or not akane_ready812(u,i): return
+ var target:Dictionary={}
+ var destination=u.pos
+ if i==2:
+  target=akane_target812(u,p)
+  if target.is_empty() or u.pos.distance_to(target.pos)>6.0: return
+  var facing=Vector3(sin(target.yaw),0,cos(target.yaw))
+  var found=false
+  for angle in [0.0,.45,-.45,.9,-.9]:
+   var q=clamp_pos(target.pos-facing.rotated(Vector3.UP,angle)*1.35)
+   if q.distance_to(target.pos)>.8 and not blocked(u,q,u.pos):
+    destination=q; found=true; break
+  if not found: return
+  if u.owner==0 and not unsafe_tower(u,destination).is_empty(): return
+ var rank=skill_rank(u,i)
+ var cd=[maxf(4.0,6.0-.5*(rank-1)),maxf(10.0,16.0-1.5*(rank-1)),maxf(8.0,12.0-(rank-1)),65.0-7.5*(rank-1)][i]
+ var cost=float(D.HEROES[0].cost[i])
+ var start:Vector3=u.pos
+ var dir=akane_face812(u,p) if i!=3 else Vector3(sin(u.yaw),0,cos(u.yaw))
+ cancel_attack(u); pending_casts.erase(u.id)
+ u.mp-=cost
+ u.cd[i]=float(cd)*100.0/(100.0+u.haste)
+ u.attack_anim=.28
+ u.akane_pose814=i
+ u.akane_pose_from814=match_time
+ u.akane_pose_until814=match_time+[.30,.8,.29,.56][i]
+ if "spellblade76" in u.get("v71_effects",[]): u.spellblade76_until=match_time+3.0
+ match i:
+  0:
+   var raw=45.0+25.0*(rank-1)+u.ad*.80
+   akane_skill812=true
+   for v in units.values():
+    if not akane_enemy812(u,v): continue
+    var delta:Vector3=v.pos-start
+    if delta.length()<=4.2 and (delta.length()<.1 or delta.normalized().dot(dir)>=cos(PI*.34)):
+     damage(v.id,u.id,raw,"physical")
+   akane_skill812=false
+   akane_fx_send812(0,start,start+dir*4.2)
+   emit_fx81("slash",start,2)
+  1:
+   u.akane_parry_until812=match_time+.8
+   u.akane_parry_dir812=dir
+   u.akane_parry_rank812=rank
+   akane_fx_send812(1,start,start+dir*1.7)
+   emit_fx81("shield",start,2)
+  2:
+   u.akane_e_reset_until812=0.0
+   u.akane_e_mark812=target.id
+   u.akane_e_mark_until812=match_time+5.0
+   u.akane_e_cd_until812=match_time+float(u.cd[2])
+   u.pos=destination; u.dest=destination; u.target=0; u.attack_move=false; u.moving=false
+   akane_face812(u,target.pos)
+   akane_skill812=true
+   damage(target.id,u.id,40.0+25.0*(rank-1)+u.ad*.65,"physical")
+   akane_skill812=false
+   akane_fx_send812(2,start,destination)
+   emit_fx81("dash",destination,2)
+  3:
+   var stacks=int(u.get("akane_stacks812",0))
+   var raw=100.0+80.0*(rank-1)+u.ad*.9+stacks*(4.0+2.0*(rank-1))
+   var bleed=30.0+20.0*(rank-1)+u.ad*.45
+   akane_skill812=true
+   for v in units.values():
+    if not akane_enemy812(u,v) or v.pos.distance_to(start)>4.8: continue
+    damage(v.id,u.id,raw,"physical")
+    if not v.dead:
+     v.slow=maxf(v.slow,5.0)
+     v.akane_bleed_until814=match_time+5.0
+     var key=str(u.id)+":"+str(v.id)
+     akane_bleeds812[key]={"src":u.id,"target":v.id,"tick":match_time+1.0,"left":5,"raw":bleed/5.0}
+   akane_skill812=false
+   akane_fx_send812(3,start,start)
+   emit_fx81("ult_physical",start,2)
+
+func akane_parry812(v:Dictionary,src:int,raw:float,dtype:String,incoming:Vector3)->bool:
+ if v.kind!="hero" or v.hero!=0 or v.dead or v.get("practice_dummy87",false): return false
+ if float(v.get("akane_parry_until812",0.0))<=match_time or dtype not in ["physical","magic"] or raw<=0.0: return false
+ var a:Dictionary=units.get(src,{})
+ if a.is_empty() or a.team==v.team or a.kind in ["tower","core"]: return false
+ var dir:Vector3=v.get("akane_parry_dir812",Vector3(sin(v.yaw),0,cos(v.yaw)))
+ incoming.y=0.0
+ if incoming.length_squared()<.001 or incoming.normalized().dot(dir)<.30: return false
+ v.akane_parry_until812=0.0
+ var cap=180.0+40.0*float(v.get("akane_parry_rank812",1))+.60*v.ad
+ var before=shots.size()
+ projectile(v,v.pos+dir*8.0,minf(raw*1.5,cap),dtype,0,false,20.0,.30)
+ if shots.size()>before:
+  shots[-1].life=.42
+  shots[-1].structure_ok=false
+  shots[-1].akane_reflected812=true
+ akane_fx_send812(4,v.pos,v.pos+dir*4.0)
+ emit_fx81("heavy",v.pos,2)
+ return true
+
+func damage(id:int,src:int,raw:float,dtype:String):
+ var v:Dictionary=units.get(id,{})
+ var a:Dictionary=units.get(src,{})
+ if not akane_projectile812 and not v.is_empty() and not a.is_empty():
+  if akane_parry812(v,src,raw,dtype,a.pos-v.pos): return
+ var before=0.0 if v.is_empty() else float(v.hp)+float(v.shield)
+ super.damage(id,src,raw,dtype)
+ if a.is_empty() or v.is_empty() or a.kind!="hero" or a.hero!=0 or a.dead or a.team==v.team or v.kind in ["tower","core"]: return
+ if not (akane_skill812 or attack_source or projectile_source or akane_reflected812): return
+ if before-float(v.hp)-float(v.shield)<=.001: return
+ var n=int(a.get("akane_stacks812",0))
+ if v.kind=="hero" or n<5:
+  akane_stacks812(a,n+1)
+  a.akane_decay812=match_time+5.0
+
+func kill(v:Dictionary,src:int):
+ var was_alive=not v.dead
+ super.kill(v,src)
+ if not was_alive or not v.dead: return
+ if v.kind=="hero":
+  if v.hero==0:
+   akane_stacks812(v,0)
+   v.akane_parry_until812=0.0; v.akane_e_mark812=0; v.akane_e_reset_until812=0.0
+  for a in units.values():
+   if a.kind!="hero" or a.hero!=0 or a.dead or a.team==v.team: continue
+   if int(a.get("akane_e_mark812",0))==v.id and float(a.get("akane_e_mark_until812",0.0))>=match_time:
+    a.akane_e_mark812=0
+    a.akane_e_reset_until812=match_time+5.0
+    a.cd[2]=0.0
+    a.mp=minf(a.maxmp,a.mp+20.0)
+
+func respawn(u:Dictionary):
+ super.respawn(u)
+ if u.hero==0:
+  akane_stacks812(u,0)
+  u.akane_parry_until812=0.0; u.akane_e_mark812=0; u.akane_e_reset_until812=0.0
+
+func simulate(dt:float):
+ super.simulate(dt)
+ for u in units.values():
+  if u.kind!="hero" or u.hero!=0 or u.dead: continue
+  var n=int(u.get("akane_stacks812",0))
+  if n>0 and match_time>=float(u.get("akane_decay812",0.0)):
+   akane_stacks812(u,n-1); u.akane_decay812=match_time+.75
+  var reset=float(u.get("akane_e_reset_until812",0.0))
+  if reset>0.0 and match_time>=reset:
+   u.cd[2]=maxf(0.0,float(u.get("akane_e_cd_until812",0.0))-match_time)
+   u.akane_e_reset_until812=0.0
+ for key in akane_bleeds812.keys():
+  var b:Dictionary=akane_bleeds812[key]
+  if not units.has(b.src) or not units.has(b.target) or units[b.target].dead:
+   akane_bleeds812.erase(key)
+   continue
+  if match_time<b.tick: continue
+  super.damage(b.target,b.src,b.raw,"physical")
+  b.left-=1; b.tick+=1.0
+  if b.left<=0: akane_bleeds812.erase(key)
+
+func clear_match():
+ for fx in akane_trails814:
+  if is_instance_valid(fx.node): fx.node.queue_free()
+ akane_trails814.clear()
+ akane_bleeds812.clear()
+ akane_skill812=false
+ super.clear_match()
+
+func bot_fight83(u:Dictionary,e:Dictionary,enemies:Array,advantage:float)->bool:
+ if u.hero==0:
+  var dist=u.pos.distance_to(e.pos)
+  var hp=u.hp/u.maxhp
+  var count=0
+  for v in enemies:
+   if v.pos.distance_to(u.pos)<=4.8: count+=1
+  if dist<6.0 and hp<.68 and (e.attack_anim>.05 or e.has("cast75")) and bot_cast83(u,1,e.pos): return true
+  if dist<=4.8 and (count>=2 or int(u.get("akane_stacks812",0))>=8 or e.hp/e.maxhp<.30) and bot_cast83(u,3,u.pos): return true
+  if dist<=4.2 and bot_cast83(u,0,e.pos): return true
+  if dist<=6.0 and dist>2.1 and hp>.43 and advantage>-.1 and bot_cast83(u,2,e.pos): return true
+ return super.bot_fight83(u,e,enemies,advantage)
+
+func akane_fx_send812(i:int,start:Vector3,end:Vector3):
+ akane_fx812(i,start,end)
+ if hosting: akane_fx812.rpc(i,start,end)
+
+var akane_trails814:Array=[]
+var akane_trail_material814:StandardMaterial3D
+
+func trail_material814()->StandardMaterial3D:
+ if akane_trail_material814==null:
+  akane_trail_material814=StandardMaterial3D.new()
+  akane_trail_material814.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+  akane_trail_material814.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+  akane_trail_material814.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+  akane_trail_material814.cull_mode=BaseMaterial3D.CULL_DISABLED
+  akane_trail_material814.vertex_color_use_as_albedo=true
+  akane_trail_material814.disable_receive_shadows=true
+ return akane_trail_material814
+
+@rpc("authority","call_remote","unreliable")
+func akane_fx812(i:int,start:Vector3,end:Vector3):
+ if i<0 or i>4: return
+ var n=MeshInstance3D.new()
+ var mesh=ImmediateMesh.new()
+ n.mesh=mesh
+ n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ world.add_child(n)
+ n.position=start
+ var duration=float([.32,.80,.30,.57,.42][i])
+ akane_trails814.append({"node":n,"mesh":mesh,"kind":i,"delta":end-start,"age":0.0,"total":duration})
+ draw_trail814(akane_trails814[-1])
+
+func trail_vert814(mesh:ImmediateMesh,p:Vector3,c:Color):
+ mesh.surface_set_color(c)
+ mesh.surface_add_vertex(p)
+
+func trail_quad814(mesh:ImmediateMesh,a:Vector3,b:Vector3,c:Vector3,d:Vector3,ca:Color,cb:Color,cc:Color,cd:Color):
+ trail_vert814(mesh,a,ca); trail_vert814(mesh,b,cb); trail_vert814(mesh,c,cc)
+ trail_vert814(mesh,a,ca); trail_vert814(mesh,c,cc); trail_vert814(mesh,d,cd)
+
+func arc_point814(angle:float,radius:float,y:float)->Vector3:
+ return Vector3(sin(angle)*radius,y,cos(angle)*radius)
+
+func draw_arc814(mesh:ImmediateMesh,facing:float,lo:float,hi:float,radius:float,alpha:float,height:float):
+ var span=maxf(.001,hi-lo)
+ var steps=clampi(ceili(span*15.0),3,96)
+ for j in range(steps):
+  var t0=float(j)/steps
+  var t1=float(j+1)/steps
+  var a=facing+lerpf(lo,hi,t0)
+  var b=facing+lerpf(lo,hi,t1)
+  var fade0=pow(t0,.65)*alpha
+  var fade1=pow(t1,.65)*alpha
+  var w0=radius*.30*pow(sin(PI*clampf(t0,.02,.98)),.55)
+  var w1=radius*.30*pow(sin(PI*clampf(t1,.02,.98)),.55)
+  var y0=height+.20*sin(t0*PI)
+  var y1=height+.20*sin(t1*PI)
+  var red0=Color(.95,.035,.16,.60*fade0)
+  var red1=Color(1.0,.06,.25,.74*fade1)
+  var hot0=Color(1.0,.60,.72,.92*fade0)
+  var hot1=Color(1.0,.82,.86,fade1)
+  var clear=Color(.42,.005,.05,0)
+  trail_quad814(mesh,arc_point814(a,radius-w0,y0-.14),arc_point814(b,radius-w1,y1-.14),arc_point814(b,radius-.09,y1),arc_point814(a,radius-.09,y0),clear,clear,red1,red0)
+  trail_quad814(mesh,arc_point814(a,radius-.10,y0),arc_point814(b,radius-.10,y1),arc_point814(b,radius+.025,y1),arc_point814(a,radius+.025,y0),red0,red1,hot1,hot0)
+  trail_quad814(mesh,arc_point814(a,radius+.025,y0),arc_point814(b,radius+.025,y1),arc_point814(b,radius+.23,y1+.04),arc_point814(a,radius+.23,y0+.04),hot0,hot1,clear,clear)
+ # Short glints move with the cutting edge rather than filling the attack circle.
+ for j in range(7):
+  var f=float(j)/7.0
+  var angle=facing+hi-span*.12*f
+  var tangent=Vector3(cos(angle),0,-sin(angle))
+  var p=arc_point814(angle,radius+.08+.20*f,height+.12+.10*f)
+  var col=Color(1.0,.48+.3*f,.64,alpha*(1.0-f))
+  trail_vert814(mesh,p-tangent*.23,col)
+  trail_vert814(mesh,p+tangent*.08+Vector3.UP*.065,col)
+  trail_vert814(mesh,p+tangent*.48,Color(1.0,.1,.25,0))
+
+func draw_trail814(fx:Dictionary):
+ var mesh:ImmediateMesh=fx.mesh
+ var age=float(fx.age)
+ var life=float(fx.total)
+ var kind=int(fx.kind)
+ var delta:Vector3=fx.delta
+ var facing=atan2(delta.x,delta.z)
+ var phase=clampf(age/life,0.0,1.0)
+ mesh.clear_surfaces()
+ mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES,trail_material814())
+ if kind in [0,1,3]:
+  var radius=4.2 if kind==0 else (1.7 if kind==1 else 4.8)
+  var half=PI*.34 if kind!=3 else PI
+  var travel=.16 if kind==0 else (.13 if kind==1 else .34)
+  var sweep=smoothstep(0.0,travel,age)
+  var hi=lerpf(-half,half,sweep)
+  var lo=maxf(-half,hi-half*1.5)
+  var fade=1.0-smoothstep(travel,life,age)
+  if kind==1:
+   lo=-half
+   fade=maxf(.18,fade)*(.75+.25*sin(age*20.0))
+  elif age>travel:
+   lo=lerpf(lo,hi,smoothstep(travel,life,age))
+  draw_arc814(mesh,facing,lo,hi,radius,fade,.60 if kind!=1 else .85)
+  if kind==3:
+   draw_arc814(mesh,facing+.035,lo,hi,radius*.88,fade*.48,.34)
+ elif kind==2 or kind==4:
+  var dir=delta.normalized()
+  if dir.length_squared()<.01: dir=Vector3.FORWARD
+  var side=Vector3(-dir.z,0,dir.x)
+  var length=maxf(.25,delta.length())
+  var fade=1.0-phase
+  var head=length*smoothstep(0.0,.70,phase)
+  var tail=maxf(0.0,head-length*.8)
+  if kind==2:
+   head=length
+   tail=length*smoothstep(.10,1.0,phase)
+  for j in range(3):
+   var offset=float(j-1)*.16
+   var a=dir*tail+Vector3.UP*(.40+.13*j)+side*offset
+   var b=dir*head+Vector3.UP*(.68+.10*j)+side*offset
+   var width=.18 if j==1 else .08
+   var hot=Color(1.0,.65,.78,fade)
+   var dark=Color(.70,.02,.22,0)
+   trail_quad814(mesh,a-side*width,b-side*width,b+side*width,a+side*width,dark,hot,hot,dark)
+  if kind==2:
+   # Separate short slash at the destination, not a circular teleport flash.
+   for j in range(2):
+    var at=delta+Vector3.UP*(.6+.18*j)
+    var v=side.rotated(Vector3.UP,.5*j)*1.15
+    trail_quad814(mesh,at-v-dir*.08,at+v-dir*.06,at+v+dir*.08,at-v+dir*.06,Color(1,.04,.22,0),Color(1,.5,.68,fade),Color(1,.88,.92,fade),Color(1,.04,.22,0))
+ mesh.surface_end()
+
+func update_akane_trails814(dt:float):
+ for j in range(akane_trails814.size()-1,-1,-1):
+  var fx:Dictionary=akane_trails814[j]
+  fx.age+=dt
+  if fx.age>=fx.total or not is_instance_valid(fx.node):
+   if is_instance_valid(fx.node): fx.node.queue_free()
+   akane_trails814.remove_at(j)
+  else: draw_trail814(fx)
+
+func animate_akane_pose814(dt:float):
+ for u in units.values():
+  if u.kind!="hero" or u.hero!=0 or u.dead or not models.has(u.id) or u.get("practice_dummy87",false): continue
+  var m:Dictionary=models[u.id]
+  if not m.has("arms") or m.arms.size()<2: continue
+  var arm:Node3D=m.arms[1]
+  if not m.has("arm_z814"): m.arm_z814=arm.rotation.z
+  var until=float(u.get("akane_pose_until814",0.0))
+  if until<=match_time:
+   arm.rotation.z=lerpf(arm.rotation.z,float(m.arm_z814),minf(1.0,dt*16.0))
+   continue
+  var started=float(u.get("akane_pose_from814",match_time))
+  var t=clampf((match_time-started)/maxf(.01,until-started),0.0,1.0)
+  var kind=int(u.get("akane_pose814",0))
+  if kind==3:
+   m.body.rotation.y=u.yaw+TAU*smoothstep(0.0,1.0,t)
+   arm.rotation.z=float(m.arm_z814)+1.0*sin(PI*t)
+   arm.rotation.x=-1.4
+  elif kind==1:
+   arm.rotation.x=-1.25
+   arm.rotation.z=float(m.arm_z814)+.75*sin(PI*t)
+  else:
+   var swing=smoothstep(0.0,1.0,t)
+   arm.rotation.z=float(m.arm_z814)+lerpf(-1.05,1.10,swing)*sin(PI*t)
+   arm.rotation.x=-.95-.55*sin(PI*t)
+   m.body.rotation.y=u.yaw+.48*sin(TAU*t)
+
+func _process(dt):
+ super._process(dt)
+ update_akane_trails814(dt)
+ if playing: animate_akane_pose814(dt)
+
+func update_hud():
+ super.update_hud()
+ if not units.has(local_id): return
+ var u=units[local_id]
+ var energy=u.hero==0
+ if energy!=akane_energy_ui812:
+  akane_energy_ui812=energy
+  mp_bar.add_theme_stylebox_override("fill",meter_style(Color("e3bd53") if energy else Color("4a9ee9")))
+ if energy:
+  hud_mp_text.text="기력 %d / 200"%int(u.mp)
+  if float(u.get("akane_e_reset_until812",0.0))>match_time:
+   compact_cooldowns[2].text="재사용"
