@@ -61,14 +61,22 @@ static func install(m:Dictionary,meshes:Array):
   if old_head<0 or old_hips<0: continue
   var skin:Skin=old_skin.duplicate()
   var new_binds=[]
+  var valid_bind=true
   for j in range(4):
    var anchor=head if j<2 else hips
    var orig=old_head if j<2 else old_hips
    new_binds.append(skin.get_bind_count())
    var inverse=sk.get_bone_rest(ids[j]).affine_inverse()*old_skin.get_bind_pose(orig)
+   var old_pose=sk.get_bone_global_pose(anchor)*old_skin.get_bind_pose(orig)
+   var new_pose=sk.get_bone_global_pose(ids[j])*inverse
+   if not old_pose.is_equal_approx(new_pose):
+    valid_bind=false
    if old_skin.get_bind_name(orig)!=StringName():
     skin.add_named_bind(sk.get_bone_name(ids[j]),inverse)
    else: skin.add_bind(ids[j],inverse)
+  if not valid_bind:
+   push_warning("SOL flex: skipped incompatible skin to prevent mesh stretching.")
+   continue
   var replacement=ArrayMesh.new()
   var touched=0
   for si in range(old_mesh.get_surface_count()):
