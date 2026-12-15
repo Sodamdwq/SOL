@@ -65,6 +65,23 @@ static func tube(n:Node3D,a:Vector3,b:Vector3,r:float,mat:Material,sides:int=8):
  var mi=add_mesh(n,mesh,mat,(a+b)*.5)
  mi.quaternion=Quaternion(Vector3.UP,d.normalized())
 
+# Batch by material so the decorated weapon stays cheap to render in a MOBA.
+static func batch838(n:Node3D):
+ var groups={}
+ for c in n.get_children():
+  if not c is MeshInstance3D: continue
+  var mat=c.material_override
+  if not groups.has(mat):
+   var st=SurfaceTool.new()
+   st.begin(Mesh.PRIMITIVE_TRIANGLES)
+   groups[mat]=st
+  for j in range(c.mesh.get_surface_count()):
+   groups[mat].append_from(c.mesh,j,c.transform)
+  n.remove_child(c)
+  c.free()
+ for mat in groups:
+  add_mesh(n,groups[mat].commit(),mat)
+
 static func init838():
  if is_instance_valid(weapon_template): return
  steel=metal(Color("b5c5dc"),.73,.24)
@@ -151,6 +168,8 @@ static func init838():
  tube(n,Vector3(-.082,0,.20),Vector3(-.13,-.035,.30),.017,red)
  tube(n,Vector3(-.13,-.035,.30),Vector3(-.075,-.01,.43),.017,red)
  tube(n,Vector3(-.12,-.035,.30),Vector3(-.18,-.06,.49),.009,red)
+ batch838(weapon_template)
+ batch838(sheath_template)
 
 static func attach838(parent:Node3D,is_sheath:bool)->Node3D:
  init838()
