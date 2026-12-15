@@ -1,6 +1,7 @@
 SOL Animation QA / 0.8.44
 
-Run Start_SOL_QA.bat in the updated project directory, beside project.godot.
+Choose the Animation QA button in the SOL main menu, or run Start_SOL_QA.bat
+in the updated project directory, beside project.godot.
 Keep the capture window open and do not minimize it. The launcher uses the
 same Godot 4.4.1 runtime as SOL and automatically downloads it if necessary.
 
@@ -13,7 +14,9 @@ Inside the archive:
 - frames/: synchronized four-view images, 15 fps (front/side/rear/game)
 - sheets/: eight sampled frames per camera per scenario, arranged left to right
 - metrics.csv: 60 Hz grip gap, cutting-edge alignment, tip speed, approximate
-  blade/body clearance, ankle motion and maximum bone angular speed
+  blade/body clearance, ankle motion, saya mouth/tip in body space and maximum
+  bone angular speed. Missing grip/foot/speed values use -1; unavailable edge
+  alignment uses -2.
 - bones.csv: every rendered skeleton bone, world position, local quaternion,
   angular speed, sampled at 60 Hz
 - godot.log: runtime logs, including download/retarget failures
