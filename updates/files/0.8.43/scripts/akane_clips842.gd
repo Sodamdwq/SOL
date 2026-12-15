@@ -133,7 +133,9 @@ static func import_glb(bytes:PackedByteArray)->bool:
  sk.reset_bone_poses()
  sk.force_update_all_bone_transforms()
  var basis=anatomy(sk,m)
- var bank={"node":n,"sk":sk,"player":player,"map":m,"basis":basis}
+ var hand_l=PREC.hand_info839(n,sk,int(m[8]),int(m[7]))
+ var hand_r=PREC.hand_info839(n,sk,int(m[11]),int(m[10]))
+ var bank={"node":n,"sk":sk,"player":player,"map":m,"basis":basis,"hands":{8:hand_l.frame,11:hand_r.frame}}
  banks.append(bank)
  for name in player.get_animation_list():
   var key=clean(str(name))
@@ -256,7 +258,7 @@ static func sample(entry:Dictionary,p:float)->Dictionary:
  var delta=b.inverse()*(sk.get_bone_global_pose(hip).origin-sk.get_bone_global_rest(hip).origin)
  var extent:Vector3=pts[5]-pts[1]
  var size=maxf(.001,extent.length())
- return {"rest":rest,"poses":poses,"pts":pts,"positions":positions,"delta":delta/size,"length":anim.length}
+ return {"rest":rest,"poses":poses,"pts":pts,"positions":positions,"delta":delta/size,"length":anim.length,"hands":bank.hands}
 
 static func target_map(m:Dictionary)->Dictionary:
  var sk:Skeleton3D=m.mesh_skeleton837
@@ -293,6 +295,26 @@ static func locomotion843(clock:float,move:float)->Dictionary:
   blend_src843(run,ia,1.0-move)
  return run
 
+# Calibrate fixed edge orientation from the original sword swing.
+static func socket_sign843()->float:
+ var entry=regular843("A")
+ if entry.is_empty(): return 1.0
+ var score=0.0
+ for p in [.32,.43,.54,.65]:
+  var a=sample(entry,p-.018)
+  var b=sample(entry,p+.018)
+  if a.is_empty() or b.is_empty(): continue
+  var af:Basis=a.poses[11]*a.hands[11]
+  var bf:Basis=b.poses[11]*b.hands[11]
+  var torso:Vector3=a.pts[5]-a.pts[1]
+  var length=torso.length()*.92
+  var pa:Vector3=a.positions[11]+af.x*length
+  var pb:Vector3=b.positions[11]+bf.x*length
+  var vel=pb-pa
+  var slide=vel-af.x*vel.dot(af.x)
+  if slide.length_squared()>.000001: score+=(-af.z).dot(slide.normalized())*slide.length()
+ return -1.0 if score<0.0 else 1.0
+
 static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  if banks.is_empty(): return false
  var info:Dictionary=m.get("motion839",{})
@@ -314,6 +336,13 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   mp=target_map(m)
   state.map=mp
  if not complete(mp): return false
+ if not state.has("hand_right"):
+  state.hand_right=PREC.hand_info839(body,sk,int(mp[11]),int(mp[10]))
+  state.hand_left=PREC.hand_info839(body,sk,int(mp[8]),int(mp[7]))
+  var left_rest=PREC.rest_point839(body,sk,int(mp[12]))
+  var right_rest=PREC.rest_point839(body,sk,int(mp[15]))
+  state.sheath_side=signf(left_rest.x-right_rest.x)
+  state.edge_sign=socket_sign843()
  var clock=float(state.get("clock",0.0))+dt
  state.clock=clock
  var entry=select(kind,variant,reverse,moving)
@@ -409,6 +438,11 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   var delta_b:Basis=src.poses[i]*src.rest[i].inverse()
   var correction:Basis=corr.get(i,Basis.IDENTITY)
   var target=conv*delta_b*correction*conv.inverse()*sk.get_bone_global_rest(j).basis.orthonormalized()
+  if i in [8,11] and src.hands.has(i):
+   var hand_data:Dictionary=state.hand_right if i==11 else state.hand_left
+   var palm_axes:Basis=hand_data.frame
+   var source_axes:Basis=src.hands[i]
+   target=conv*src.poses[i]*source_axes*palm_axes.inverse()
   var q=target.orthonormalized().get_rotation_quaternion()
   if snapshot.has(i):
    var old:Quaternion=snapshot[i]
@@ -418,17 +452,11 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  m.clip842=state
  # Persistent right-hand socket, anatomically aligned using the finger
  # roots. Blade points toward the index, grip lies across the palm.
- if not state.has("hand_right"):
-  state.hand_right=PREC.hand_info839(body,sk,int(mp[11]),int(mp[10]))
-  state.hand_left=PREC.hand_info839(body,sk,int(mp[8]),int(mp[7]))
-  var left_rest=PREC.rest_point839(body,sk,int(mp[12]))
-  var right_rest=PREC.rest_point839(body,sk,int(mp[15]))
-  state.sheath_side=signf(left_rest.x-right_rest.x)
  var right:Dictionary=state.hand_right
  var hand=sk.get_bone_global_pose(int(mp[11]))
  var frame=PREC.world_basis839(body,sk)*hand.basis.orthonormalized()*right.frame
  var z=frame.x.normalized()
- var x=frame.z.normalized()
+ var x=frame.z.normalized()*float(state.edge_sign)
  var y=z.cross(x).normalized()
  var blade=Basis(x,y,z).orthonormalized()
  var size_weapon=clampf(float(right.length)/.085,.57,.76)
@@ -455,7 +483,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  hand=sk.get_bone_global_pose(int(mp[11]))
  frame=PREC.world_basis839(body,sk)*hand.basis.orthonormalized()*right.frame
  z=frame.x.normalized()
- x=frame.z.normalized()
+ x=frame.z.normalized()*float(state.edge_sign)
  blade=Basis(x,z.cross(x).normalized(),z).orthonormalized()
  palm=PREC.body_point839(body,sk,int(mp[11]))+frame.y.normalized()*float(right.length)
  weapon.transform=Transform3D(blade.scaled(Vector3.ONE*size_weapon),palm+blade.z*(.09*size_weapon))
