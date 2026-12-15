@@ -183,7 +183,7 @@ func move_unit(u:Dictionary,goal:Vector3,dt:float):
  var desired=goal
  if not engaged:
   # Restore the lane gradually; don't make every unit queue behind one ally.
-  desired=Vector3(old.x+side*6.0,0,0.0)
+  desired=Vector3(minf(old.x*side+6.0,69.0)*side,0,0.0)
   for v in structures78:
    if absf(v.pos.z)>2.8 or v.get("fountain",false): continue
    var ahead=(v.pos.x-old.x)*side
