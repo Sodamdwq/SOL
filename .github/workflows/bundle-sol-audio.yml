@@ -16,6 +16,11 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Install audio validation tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          ffprobe -version
       - name: Fetch and validate CC0 audio
         run: python3 tools/bundle_sol_audio81.py
       - name: Publish verified audio
