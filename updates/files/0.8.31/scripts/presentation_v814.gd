@@ -1,0 +1,232 @@
+extends "res://scripts/akane_v812.gd"
+
+# Actual artwork and combat-state HUD. No icon is baked with text, frame or stack number.
+var state_row814:HBoxContainer
+var buffs_row814:HBoxContainer
+var debuffs_row814:HBoxContainer
+var states814:Dictionary={}
+var state_separator814:VSeparator
+
+func ability_tile(hero:int,slot:int)->Texture2D:
+ if hero==0 and slot>=0 and slot<=4:
+  var key=["status_eye","akane_q","akane_w","akane_e","akane_r"][slot]
+  var art=painted_art814(key)
+  if art!=null: return art
+ return super.ability_tile(hero,slot)
+
+func ability_icon(hero:int,i:int)->Texture2D:
+ if hero==0 and i>=0 and i<4:
+  var art=painted_art814(["akane_q","akane_w","akane_e","akane_r"][i])
+  if art!=null: return art
+ return super.ability_icon(hero,i)
+
+func build_ui():
+ super.build_ui()
+ var compact:Control=hp_bar.get_parent().get_parent().get_parent()
+ compact.offset_left=-285; compact.offset_right=285
+ compact.offset_top=-140; compact.offset_bottom=-6
+ for b in skill_buttons:
+  b.custom_minimum_size=Vector2(45,45)
+  b.add_theme_constant_override("icon_max_width",41)
+ for b in item_buttons:
+  b.custom_minimum_size=Vector2(34,34)
+  b.add_theme_constant_override("icon_max_width",30)
+ hud_hp_text.add_theme_font_size_override("font_size",12)
+ hud_mp_text.add_theme_font_size_override("font_size",12)
+ hp_bar.custom_minimum_size.y=17
+ mp_bar.custom_minimum_size.y=15
+ hud_passive.custom_minimum_size.y=7
+ state_row814=HBoxContainer.new()
+ hud.add_child(state_row814)
+ state_row814.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+ state_row814.offset_left=-325; state_row814.offset_right=325
+ state_row814.offset_top=-187; state_row814.offset_bottom=-144
+ state_row814.alignment=BoxContainer.ALIGNMENT_CENTER
+ state_row814.add_theme_constant_override("separation",7)
+ state_row814.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ buffs_row814=HBoxContainer.new(); state_row814.add_child(buffs_row814)
+ buffs_row814.add_theme_constant_override("separation",3)
+ buffs_row814.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ state_separator814=VSeparator.new(); state_row814.add_child(state_separator814)
+ debuffs_row814=HBoxContainer.new(); state_row814.add_child(debuffs_row814)
+ debuffs_row814.add_theme_constant_override("separation",3)
+ debuffs_row814.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ state_row814.hide()
+ # Dialogs always stay above the status strip.
+ for p in [score,shop,pause_panel,result_panel]:
+  hud.move_child(p,hud.get_child_count()-1)
+
+func state_art814(key:String)->Texture2D:
+ var art=painted_art814("status_"+key)
+ if art!=null: return art
+ return spell_icon(2)
+
+func state_label814(parent:Control,top:bool)->Label:
+ var l=Label.new(); parent.add_child(l)
+ l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+ l.offset_left=1; l.offset_right=-2
+ l.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT if top else HORIZONTAL_ALIGNMENT_CENTER
+ l.vertical_alignment=VERTICAL_ALIGNMENT_TOP if top else VERTICAL_ALIGNMENT_BOTTOM
+ l.add_theme_font_size_override("font_size",12 if top else 10)
+ l.add_theme_color_override("font_color",Color.WHITE)
+ l.add_theme_color_override("font_outline_color",Color("07090e"))
+ l.add_theme_constant_override("outline_size",5)
+ l.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ return l
+
+func state_slot814(key:String,art:String,bad:bool)->Dictionary:
+ if states814.has(key): return states814[key]
+ var shell=PanelContainer.new()
+ var row=debuffs_row814 if bad else buffs_row814
+ row.add_child(shell)
+ shell.custom_minimum_size=Vector2(36,38)
+ shell.mouse_filter=Control.MOUSE_FILTER_PASS
+ var style=hud_style(Color(.03,.05,.075,.94),Color("c45c68") if bad else Color("73a8c3"),3)
+ style.set_content_margin_all(2)
+ shell.add_theme_stylebox_override("panel",style)
+ var icon=TextureRect.new(); shell.add_child(icon)
+ icon.custom_minimum_size=Vector2(32,32)
+ icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+ icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+ icon.texture=state_art814(art)
+ icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ var stack=state_label814(icon,true)
+ var remaining=state_label814(icon,false)
+ var slot={"shell":shell,"stack":stack,"remaining":remaining}
+ states814[key]=slot
+ return slot
+
+func show_state814(active:Dictionary,key:String,art:String,name:String,detail:String,bad:bool,remaining:float,count:String=""):
+ if remaining<=0.0 and count.is_empty(): return
+ var s=state_slot814(key,art,bad)
+ active[key]=true
+ s.shell.show()
+ s.stack.text=count
+ s.remaining.text=("%.1f" % remaining if remaining<2.0 else str(ceili(remaining))+"초") if remaining>0.0 else ""
+ s.shell.tooltip_text=name+"\n"+detail+("\n남은 시간: %.1f초"%remaining if remaining>0.0 else "")
+
+func refresh_states814(u:Dictionary):
+ if not is_instance_valid(state_row814): return
+ if u.dead or shop.visible or score.visible or pause_panel.visible:
+  state_row814.hide()
+  return
+ var active={}
+ if u.hero==0:
+  show_state814(active,"akane_parry","shield","무심","전방 첫 공격 방어 · 완벽한 패링 보호막",false,float(u.get("akane_parry_until812",0.0))-match_time)
+  show_state814(active,"akane_q2","attack","혈월참" if akane_q_power831(u) else "월영참 역베기","강화 피해 · 넓은 범위 · 방어력 25% 무시" if akane_q_power831(u) else "2차 베기 가능 · 적중 회복",false,float(u.get("akane_q_until820",0.0))-match_time)
+  show_state814(active,"akane_reset","haste","잔영보 강화","무료 재돌진 · 피해 40% 증가 · 기절 없음",false,float(u.get("akane_e_free820",0.0))-match_time)
+  show_state814(active,"akane_awake","attack","혈월 각성","공격 속도 증가 · 기력 회복 50% 증가 · 강화 조건 완화",false,float(u.get("akane_awake_until820",0.0))-match_time)
+ elif u.hero in [1,4,5,8,11]:
+  var cap=4 if u.hero==1 else 3
+  var count=int(u.stack)%cap
+  show_state814(active,"passive","attack","패시브",D.PASSIVES[u.hero],false,0.0,str(count)+"/"+str(cap))
+ if u.shield>0:
+  show_state814(active,"shield","shield","보호막","남은 보호막 %.0f"%u.shield,false,float(u.shield_time),str(ceili(u.shield)))
+ show_state814(active,"buff","haste","이동 속도 증가","이동 가속 효과",false,float(u.buff))
+ show_state814(active,"guard","shield","피해 감소","받는 피해 감소",false,float(u.guard))
+ show_state814(active,"fortify","shield","방어 강화","방어력 증가",false,float(u.fortify))
+ show_state814(active,"reflect","shield","반사","받은 피해 일부 반사",false,float(u.reflect_spell))
+ show_state814(active,"heal","lifesteal","물약 회복","체력 지속 회복",false,float(u.get("pot_heal89",0.0)))
+ show_state814(active,"mana","energy","자원 회복","마나 지속 회복",false,float(u.get("pot_mana89",0.0)))
+ show_state814(active,"spellblade","attack","주문 검","다음 기본 공격 강화",false,float(u.get("spellblade76_until",0.0))-match_time)
+ show_state814(active,"stasis","shield","정적","행동 불가 · 피해 면역",false,float(u.get("stasis83_until",0.0))-match_time)
+ if "charged89" in u.get("v71_effects",[]):
+  var charge=int(u.get("charge89",0.0))
+  show_state814(active,"charge","energy","폭풍 충전","100 충전 시 강화 평타",false,0.0,str(charge))
+ if "phantom821" in u.get("v71_effects",[]):
+  show_state814(active,"phantom821","haste","분광 연격","공격 속도 중첩",false,maxf(0.0,float(u.get("phantom_until821",0.0))-match_time),str(int(u.get("phantom_stack821",0)) if float(u.get("phantom_until821",0.0))>match_time else 0)+"/4")
+ if "glory821" in u.get("v71_effects",[]): show_state814(active,"glory821","attack","흑왕의 위엄","영구 추가 공격력",false,0.0,"+"+str(int(u.get("glory_count821",0))))
+ if "heart821" in u.get("v71_effects",[]): show_state814(active,"heart821","shield","심장석 성장","영구 추가 체력",false,0.0,"+"+str(int(u.get("heart_growth821",0))))
+ if "focus821" in u.get("v71_effects",[]): show_state814(active,"focus821","attack","용맹","스킬 피해 증가",false,float(u.get("focus_until821",0.0))-match_time,str(int(u.get("focus_stack821",0)) if float(u.get("focus_until821",0.0))>match_time else 0)+"/4")
+ show_state814(active,"tide822","haste","청해의 축복","공격 속도 증가",false,float(u.get("tide_until822",0.0))-match_time)
+ show_state814(active,"ultdrive821","haste","천둥 가동","공격 속도와 이동 속도 증가",false,float(u.get("ultdrive_until821",0.0))-match_time)
+ show_state814(active,"shieldcut821","wound","보호막 감소","보호막 획득량 감소",true,float(u.get("shieldcut_until821",0.0))-match_time)
+ show_state814(active,"carve821","armor_down","방어력 파쇄","방어력 감소",true,float(u.get("carve_until821",0.0))-match_time,str(int(u.get("carve_stack821",0)) if float(u.get("carve_until821",0.0))>match_time else "") )
+ show_state814(active,"mshred821","armor_down","마법 저항력 약화","마법 저항력 감소",true,float(u.get("mshred_until821",0.0))-match_time,str(int(u.get("mshred_stack821",0)) if float(u.get("mshred_until821",0.0))>match_time else ""))
+ show_state814(active,"ignite","bleed","점화","지속 피해 및 회복 감소",true,float(u.ignite))
+ show_state814(active,"exhaust","armor_down","탈진","가하는 피해 감소",true,float(u.exhaust))
+ show_state814(active,"stun","stun","기절","행동 불가",true,float(u.stun))
+ show_state814(active,"slow","slow","둔화","이동 속도 감소",true,float(u.slow))
+ show_state814(active,"wound","wound","치유 감소","받는 회복 감소",true,float(u.get("wound71",0.0))-match_time)
+ show_state814(active,"bloodmark","bleed","혈월의 낙인","각성한 아카네의 평타에 추가 피해",true,float(u.get("akane_mark_until820",0.0))-match_time)
+ show_state814(active,"shadowmark","armor_down","잔영보 표식","사망 시 아카네의 E 초기화",true,float(u.get("akane_e_until820",0.0))-match_time)
+ show_state814(active,"akane_bleed831","bleed","잔영보 출혈","0.5초 간격으로 물리 피해",true,float(u.get("akane_bleed_until831",0.0))-match_time)
+ for key in states814:
+  if not active.has(key): states814[key].shell.hide()
+ var has_buff=false
+ var has_debuff=false
+ for child in buffs_row814.get_children():
+  if child.visible: has_buff=true
+ for child in debuffs_row814.get_children():
+  if child.visible: has_debuff=true
+ buffs_row814.visible=has_buff
+ debuffs_row814.visible=has_debuff
+ state_separator814.visible=has_buff and has_debuff
+ state_row814.visible=has_buff or has_debuff
+
+func update_hud():
+ super.update_hud()
+ if not units.has(local_id): return
+ var u=units[local_id]
+ for b in skill_buttons: b.add_theme_constant_override("icon_max_width",41)
+ for b in item_buttons: b.add_theme_constant_override("icon_max_width",30)
+ refresh_states814(u)
+
+func make_model(u:Dictionary)->Dictionary:
+ var m=super.make_model(u)
+ if u.kind!="hero" or not m.has("status_icons"): return m
+ var keys=["bleed","armor_down","shield","stun","haste","shield","slow"]
+ for i in range(m.status_icons.size()):
+  if i>=keys.size(): break
+  var n:Sprite3D=m.status_icons[i]
+  n.texture=state_art814(keys[i])
+  n.pixel_size=.0038
+ if m.has("wound71_icon"):
+  m.wound71_icon.texture=state_art814("wound")
+  m.wound71_icon.pixel_size=.0038
+ var bleed=Sprite3D.new()
+ m.status_row.add_child(bleed)
+ bleed.texture=state_art814("bleed")
+ bleed.pixel_size=.0038
+ bleed.no_depth_test=true
+ bleed.render_priority=110
+ bleed.hide()
+ m.bleed814=bleed
+ if u.hero==0 and not u.get("practice_dummy87",false):
+  var aura=V.ring(m.node,Vector3(0,.16,0),1.0,Color("ff355d"),.055)
+  aura.hide()
+  m.akane_aura820=aura
+  var focus=V.ring(m.node,Vector3(0,.32,0),.76,Color("ffc6de"),.035)
+  focus.hide()
+  m.akane_focus820=focus
+ return m
+
+func update_unit_bars(m:Dictionary,u:Dictionary):
+ super.update_unit_bars(m,u)
+ if not m.has("bleed814"): return
+ var icons:Array=m.status_icons.duplicate()
+ if m.has("wound71_icon"): icons.append(m.wound71_icon)
+ m.bleed814.visible=float(u.get("akane_mark_until820",0.0))>match_time or float(u.get("akane_e_until820",0.0))>match_time or float(u.get("akane_bleed_until831",0.0))>match_time
+ if m.has("akane_aura820"):
+  m.akane_aura820.visible=not u.dead and akane_awake820(u)
+  m.akane_aura820.scale=Vector3.ONE*(1.0+.08*sin(match_time*8.0))
+  m.akane_focus820.visible=not u.dead and (akane_q_power831(u) or float(u.get("akane_e_free820",0.0))>match_time)
+ icons.append(m.bleed814)
+ var count=0
+ for n in icons:
+  if n.visible: count+=1
+ var j=0
+ for n in icons:
+  if n.visible:
+   n.position.x=(float(j)-float(count-1)*.5)*.38
+   j+=1
+ if u.hero==0 and m.has("resource"):
+  var mat:StandardMaterial3D=m.resource.material_override
+  if mat.albedo_color!=Color("e3bd53"):
+   var copy=mat.duplicate()
+   copy.albedo_color=Color("e3bd53")
+   m.resource.material_override=copy
+
+func clear_match():
+ if is_instance_valid(state_row814): state_row814.hide()
+ super.clear_match()
