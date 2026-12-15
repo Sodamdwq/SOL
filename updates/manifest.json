@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.26",
+  "version": "0.8.27",
   "updates": [
     {
       "from": "0.2.0",
@@ -2453,6 +2453,48 @@
           "operation": "download",
           "source": "updates/files/0.8.26/scripts/client_ui.gd",
           "sha256": "fc7429021a724a96c2d4c0ca1f1fd913b265356d42a5aab8864ba0a95fd7aaa2"
+        }
+      ]
+    },
+    {
+      "from": "0.8.26",
+      "to": "0.8.27",
+      "files": [
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.27/scripts/reforge_v72.gd",
+          "sha256": "c7497078f99fced810e75cf0eba3606fbeb24e810ebfd256807319ad23fa543b"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.27/scripts/tactics_v83.gd",
+          "sha256": "8334fb77f0cade338493e928eb5893aee7632cc72e60d47b8a5b1ddae655521b"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.27/scripts/upgrade.gd",
+          "sha256": "24bfa9ea9cd1c09fd55e8aee1c6d7ffbd8073594a4a99776b50891fee466fd7f"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.27/project.godot",
+          "sha256": "72be987ecd08fe2e4d68dd29cd49b60924963ae98c16b11d6e1d09fbc7e1aa9f"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.27/scripts/season.gd",
+          "sha256": "a99cf7a2e9ecf5b3e7c7b83815fa189f55d91656b428ea9f8fe230c26b6ff878"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.27/scripts/client_ui.gd",
+          "sha256": "0198ef95b4968db8bddc872fd0ca79892463bb6205cba11afe79766f57af5833"
         }
       ]
     }
