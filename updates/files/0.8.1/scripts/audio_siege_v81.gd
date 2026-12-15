@@ -296,6 +296,14 @@ func basic_attack(u:Dictionary,v:Dictionary):
  emit_fx81(key,p,level)
  if u.kind=="hero" and u["range"]<=3.0: emit_fx81("impact",v.pos,1)
 
+func damage(id:int,src:int,raw:float,dtype:String):
+ var v=units.get(id,{})
+ var a=units.get(src,{})
+ var before=float(v.get("hp",0.0))+float(v.get("shield",0.0))
+ super.damage(id,src,raw,dtype)
+ if projectile_source and not v.is_empty() and not a.is_empty() and a.kind=="hero" and before>float(v.hp)+float(v.shield):
+  emit_fx81("impact" if dtype=="physical" else "arcane",v.pos,1)
+
 func cast(u:Dictionary,i:int,p:Vector3):
  if i<0 or i>=6: return
  var before=float(u.cd[i])
