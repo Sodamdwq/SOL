@@ -49,6 +49,7 @@ var fog_mat75:ShaderMaterial
 var fog_tex75:ImageTexture
 var fog_old75:ImageTexture
 var fog_image75:Image
+var map_fog_tex75:ImageTexture
 var fog_tick75=0.0
 var fog_blend75=1.0
 const FOG_W75=192
@@ -595,6 +596,11 @@ func rebalance75():
     elif variant==1: a[2]={"maxhp":85+80*tier,"haste":5+5*tier}
     elif variant==2: a[2]={"ap":12+11*tier,"mr":8+7*tier}
     else: a[2]={"maxmp":90+65*tier,"haste":5+5*tier}
+  var family=int(a[5])
+  var low=[[100,100,108,100],[101,106,101,108],[103,103,104,102],[105,105,105,105],[],[106,102,101,106]][family][variant]
+  var mid=[[110,121,122,120],[111,124,130,123],[126,126,127,125],[128,129,129,129],[],[124,125,127,124]][family][variant]
+  var extra=[[100,108,100,102],[101,101,101,101],[103,102,104,102],[107,105,100,108],[],[101,108,104,108]][family][variant]
+  a[4]=[low] if tier==0 else ([low,extra] if tier==1 else ([mid,low] if tier==2 else [mid,low,extra]))
   v71_catalog[id]=a
  # Prevent buying components for more than their finished recipe's total price.
  for pass_i in range(4):
@@ -677,6 +683,16 @@ func update_fog75(dt:float):
      var a=smoothstep(r-1.6,r+1.6,sqrt(dx*dx+dz*dz))
      if a<im.get_pixel(x,y).r: im.set_pixel(x,y,Color(a,a,a,1))
   fog_image75=im
+  var mapim=Image.create(FOG_W75,FOG_H75,false,Image.FORMAT_RGBA8)
+  for x in range(FOG_W75):
+   var wx=(float(x+.5)/FOG_W75-.5)*164.0
+   var width=lerpf(10.3,19.8,clampf((absf(wx)-54.0)/5.0,0,1))
+   for y in range(FOG_H75):
+    var wz=(float(y+.5)/FOG_H75-.5)*40.0
+    var a=im.get_pixel(x,y).r*.82*(1.0-smoothstep(width-.2,width+.2,absf(wz)))
+    mapim.set_pixel(x,y,Color(.018,.035,.055,a))
+  if map_fog_tex75==null: map_fog_tex75=ImageTexture.create_from_image(mapim)
+  else: map_fog_tex75.update(mapim)
   if fog_tex75==null:
    fog_tex75=ImageTexture.create_from_image(im)
    fog_old75=ImageTexture.create_from_image(im)
@@ -786,8 +802,9 @@ func update_match_ui75(dt:float):
   cast_text75.text="%s  %.1f초"%[D.HEROES[me.hero].skills[a.i],maxf(0,a.end-match_time)]
  for i in range(4):
   var seconds=skill_cast_time75(me.hero,i)
-  var tip=D.HEROES[me.hero].skills[i]+"\n"+D.HEROES[me.hero].desc[i]+"\n"+("시전 %.2f초"%seconds if seconds>0 else "즉시 시전")
-  skill_buttons[i].tooltip_text=tip
+  var suffix="\n시전 시간: "+("%.2f초"%seconds if seconds>0 else "즉시")
+  var tip=skill_buttons[i].tooltip_text.split("\n시전 시간:")[0]
+  skill_buttons[i].tooltip_text=tip+suffix
 
 func map_command75(p:Vector3,right:bool):
  if not playing or ended or shop.visible or pause_panel.visible or bind_panel.visible or score.visible: return
@@ -803,6 +820,7 @@ func clear_match():
  fog_image75=null
  fog_tex75=null
  fog_old75=null
+ map_fog_tex75=null
  if is_instance_valid(fog_node75): fog_node75.hide()
  if is_instance_valid(respawn_panel75): respawn_panel75.hide()
  if is_instance_valid(cast_bar75): cast_bar75.hide()
