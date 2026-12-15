@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.46",
+  "version": "0.8.47",
   "updates": [
     {
       "from": "0.2.0",
@@ -3311,6 +3311,54 @@
           "operation": "download",
           "source": "updates/files/0.8.46/scripts/client_ui.gd",
           "sha256": "6a7fc0a3f5aba863f18fd48dcc2c8f7bd723d7ea3c1d71da60cf4c41b1fc7cb8"
+        }
+      ]
+    },
+    {
+      "from": "0.8.46",
+      "to": "0.8.47",
+      "files": [
+        {
+          "path": "scripts/akane_choreography846.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.47/scripts/akane_choreography846.gd",
+          "sha256": "b37e9175b21a02757ce6e0dbf0d36974b2e5b6e2f7513e106ac31c5a9ebcfb85"
+        },
+        {
+          "path": "scripts/akane_flex845.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.47/scripts/akane_flex845.gd",
+          "sha256": "1de46cf2edf965a9bcb74536534f090adb5341fe1865e76664f6e808b55d7c61"
+        },
+        {
+          "path": "scripts/animation_qa844.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.47/scripts/animation_qa844.gd",
+          "sha256": "a6ab7bcb934db46e4311d8aaddfabf51df4db8cc712d46cfa20304d4495babaa"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.47/project.godot",
+          "sha256": "b9adace71dfb3ace610214b9afca0c0a7df0c05287e5ea4bfea39224d844fa10"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.47/scripts/season.gd",
+          "sha256": "eff41aae3e691a9f60e3493e3e22b4ef802f3ef48293b306260b645c22c98611"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.47/scripts/client_ui.gd",
+          "sha256": "41b3130595a03986a25a86d6f115beabb0f0c0c920bda67946f546160f8f5e8c"
+        },
+        {
+          "path": "Animation_QA_README.txt",
+          "operation": "download",
+          "source": "updates/files/0.8.47/Animation_QA_README.txt",
+          "sha256": "d480ec75a75f41b67aeeaadbdd06d49c1d0301d0eb92a522c567be98f057f180"
         }
       ]
     }
