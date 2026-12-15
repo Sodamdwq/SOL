@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.1",
+  "version": "0.8.2",
   "updates": [
     {
       "from": "0.2.0",
@@ -1181,6 +1181,60 @@
           "operation": "download",
           "source": "updates/files/0.8.1/scripts/client_ui.gd",
           "sha256": "7fba52d165951a8f7de655f4849d9a1d3fd3d487489fc88be1fa693cf24a15e9"
+        }
+      ]
+    },
+    {
+      "from": "0.8.1",
+      "to": "0.8.2",
+      "files": [
+        {
+          "path": "assets/audio81/menu.mp3",
+          "operation": "download",
+          "source": "updates/files/0.8.2/assets/audio81/menu.mp3",
+          "sha256": "add1de5eae0771c4ce5b3782a6eae9c01f321d32446421691426587000e50cdc"
+        },
+        {
+          "path": "assets/audio81/battle.ogg",
+          "operation": "download",
+          "source": "updates/files/0.8.2/assets/audio81/battle.ogg",
+          "sha256": "fbe7e37515e0e17a0c3b46df7c5c2977cd1b607e70d6f9494b09f1795a3ae4d3"
+        },
+        {
+          "path": "assets/audio81/swing.zip",
+          "operation": "download",
+          "source": "updates/files/0.8.2/assets/audio81/swing.zip",
+          "sha256": "93bece96e2cd8a76d6de2364832bf56ace123637f680dd4085d471d823a91974"
+        },
+        {
+          "path": "assets/audio81/clash.zip",
+          "operation": "download",
+          "source": "updates/files/0.8.2/assets/audio81/clash.zip",
+          "sha256": "c220b35cac6d1f224fe15f88dd4756ff3b468ce71043bc93fbb8a459f8bafe3e"
+        },
+        {
+          "path": "assets/audio81/rpg.zip",
+          "operation": "download",
+          "source": "updates/files/0.8.2/assets/audio81/rpg.zip",
+          "sha256": "ed1ef53415a3224bc8d377bcccd79deadbf085b136b9ec28bcb598b9a9001a63"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.2/project.godot",
+          "sha256": "b9ebd4be415d4a9d53e1bf41ae44bd9164d773d23a7ceb6b75b4d01beb0c7b92"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.2/scripts/season.gd",
+          "sha256": "dddf8d838596ea1935c3b844d7f455dd1d8bd721025071889b8dfeaf4b6ef01a"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.2/scripts/client_ui.gd",
+          "sha256": "2f5b9e37815b80bb5f0ef9718ddb1664acf7619601d954a96eff5e1a5268408a"
         }
       ]
     }
