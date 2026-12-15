@@ -276,7 +276,10 @@ static func apply839(m:Dictionary,weapon:Node3D,dt:float):
  var kind=int(info.get("kind",-1))
  var p=clampf(float(info.get("p",0.0)),0,1)
  var moving=float(info.get("move",0.0))
- if bool(info.get("dead",false)): return
+ if bool(info.get("dead",false)):
+  state.erase("last_blade")
+  for f in state.feet: f.erase("anchor")
+  return
  var variant=int(info.get("variant",0))
  var reverse=bool(info.get("reverse",false))
  var active=kind>=0
@@ -293,6 +296,18 @@ static func apply839(m:Dictionary,weapon:Node3D,dt:float):
  else:
   v.y+=sin(float(info.get("t",0.0))*2.4)*1.7
  var blade=sword_basis839(dir839(v),tangent)
+ # Roll the cutting edge continuously rather than flipping the wrist 180
+ # degrees when the blade changes direction during the windup or recovery.
+ if state.has("last_blade"):
+  var last:Basis=state.last_blade
+  var old_edge=last.x-blade.z*last.x.dot(blade.z)
+  if old_edge.length_squared()>.000001:
+   old_edge=old_edge.normalized()
+   var roll=old_edge.signed_angle_to(blade.x,blade.z)
+   var amount=1.0-exp(-dt*(42.0 if active else 18.0))
+   var x=old_edge.rotated(blade.z,roll*amount).normalized()
+   blade=Basis(x,blade.z.cross(x).normalized(),blade.z)
+ state.last_blade=blade
  # Account for the ultimate's root turn; aim is always in the same space
  # as the rendered character and the hit direction.
  var turn:Basis=m.rig836.get_bone_global_pose(0).basis.orthonormalized()
@@ -300,7 +315,8 @@ static func apply839(m:Dictionary,weapon:Node3D,dt:float):
  var rshoulder=body_point839(body,sk,int(mp[9]))
  var lshoulder=body_point839(body,sk,int(mp[6]))
  var center=(rshoulder+lshoulder)*.5
- var reach_scale=clampf(rshoulder.distance_to(body_point839(body,sk,int(mp[11])))/.55,.75,1.15)
+ var arm_length=rshoulder.distance_to(body_point839(body,sk,int(mp[10])))+body_point839(body,sk,int(mp[10])).distance_to(body_point839(body,sk,int(mp[11])))
+ var reach_scale=clampf(arm_length/.55,.75,1.15)
  var az=deg_to_rad(v.x)
  var local_grip=Vector3(sin(az)*.24*reach_scale,(v.z-1.22)*reach_scale,v.w*reach_scale)
  var palm=center+turn*local_grip
