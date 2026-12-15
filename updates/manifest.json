@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.8",
+  "version": "0.8.9",
   "updates": [
     {
       "from": "0.2.0",
@@ -1487,6 +1487,66 @@
           "operation": "download",
           "source": "updates/files/0.8.8/scripts/season.gd",
           "sha256": "361185fb2db2d6c49cceeb9468394868ece50867664e3260860bdab81e2f9b9b"
+        }
+      ]
+    },
+    {
+      "from": "0.8.8",
+      "to": "0.8.9",
+      "files": [
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.9/scripts/shop_v73.gd",
+          "sha256": "94e1b313b4eedcf743b2b780b4c3d0d9b750a7ced4a9943604262f6b75ad9b59"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.9/scripts/tactics_v83.gd",
+          "sha256": "22a6dc45de6c6a4eeacbacb846d48d341710c678c66e56c1e93f92638e9e94f3"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.9/scripts/aram_v71.gd",
+          "sha256": "5e095646d7180d2f2743595d1ca94dace37a895bab7c26a748eedffa8d5eaf00"
+        },
+        {
+          "path": "Main.tscn",
+          "operation": "download",
+          "source": "updates/files/0.8.9/Main.tscn",
+          "sha256": "e0ef2abb7474163f694dfe79075ca11b92b31d2e4ad327f1cabb038eb46050a6"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.9/project.godot",
+          "sha256": "87b672e55496f6751a8db13ba0fcd56da9d39281da88011d9d4ead10c59153e3"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.9/scripts/season.gd",
+          "sha256": "514b3ab8f1793f0a374620c54fc4e6fd794aadfaf2515df3dd5305869083c7df"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.9/scripts/client_ui.gd",
+          "sha256": "a22049b03544e0298ef6b67e65acf12e053b9f7165705181546f7c253eb0508d"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.9/scripts/items_v89.gd",
+          "sha256": "f015bcd962831189ab21c935fd45de7007f6b8f8645ff41b04a14a3f6a07afe6"
+        },
+        {
+          "path": "assets/item_icons_v89.json",
+          "operation": "download",
+          "source": "updates/files/0.8.9/assets/item_icons_v89.json",
+          "sha256": "8fea7f21da7c0bab25a69120569f0b6debad765a4ebaa59158da026a18554e14"
         }
       ]
     }
