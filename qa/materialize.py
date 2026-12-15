@@ -29,11 +29,25 @@ def main():
     repo, dest = args.repo.resolve(), args.out.resolve()
     manifest = json.loads((repo / "updates/manifest.json").read_text(encoding="utf-8-sig"))
     latest = {}
-    last = None
-    for update in manifest["updates"]:
-        if last is not None and update["from"] != last:
-            raise ValueError(f"Broken update chain at {update['from']}")
-        last = update["to"]
+    # The 0.6.1 full snapshot has alternate incoming edges from 0.5.0
+    # and 0.6.0. Traverse backward from the target to its full snapshot,
+    # accepting only complete identical alternate snapshots.
+    updates = manifest["updates"]
+    version = manifest["version"]
+    chain = []
+    seen = set()
+    while version not in seen:
+        seen.add(version)
+        choices = [u for u in updates if u["to"] == version]
+        if not choices:
+            break
+        if len(choices) > 1 and any(u["files"] != choices[0]["files"] for u in choices[1:]):
+            raise ValueError(f"Ambiguous update path to {version}")
+        u = choices[0]
+        chain.append(u)
+        version = u["from"]
+    last = manifest["version"]
+    for update in reversed(chain):
         for f in update["files"]:
             latest[f["path"]] = f
     if last != manifest["version"]:
