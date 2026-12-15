@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.7.8",
+  "version": "0.7.9",
   "updates": [
     {
       "from": "0.2.0",
@@ -1073,6 +1073,36 @@
           "operation": "download",
           "source": "updates/files/0.7.8/project.godot",
           "sha256": "ce2e4398b9b08d042c995c61a9e3fc027050356ae99e98b04ae42743acf35367"
+        }
+      ]
+    },
+    {
+      "from": "0.7.8",
+      "to": "0.7.9",
+      "files": [
+        {
+          "path": "assets/sol78_items.webp",
+          "operation": "download",
+          "source": "updates/files/0.7.9/assets/sol78_items.webp",
+          "sha256": "5aa9893a4c3e01ec6c25c87524fc42c24b81b5601af0cfb753490c844d806400"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.7.9/project.godot",
+          "sha256": "cf6989f798292a15f7ca2bc9e0d217cca48f20f8fd3b21a2e8d02b4a4ff0d597"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.9/scripts/season.gd",
+          "sha256": "1254246797ff6b9060d4fafbbe1f279c3ffd6efafc89de5dd74341689b047414"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.9/scripts/client_ui.gd",
+          "sha256": "b15544cb3cc9cf757973110d2c2a70c19cbf71cc129c1cecb1e99632ded39aaa"
         }
       ]
     }
