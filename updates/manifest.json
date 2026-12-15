@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.7.3",
+  "version": "0.7.4",
   "updates": [
     {
       "from": "0.2.0",
@@ -851,6 +851,60 @@
           "operation": "download",
           "source": "updates/files/0.7.3/scripts/shop_v73.gd.uid",
           "sha256": "176e0361fadb657a4d7faa1c71a5233afeeeb6a6817a569a89e50befe2efdcd2"
+        }
+      ]
+    },
+    {
+      "from": "0.7.3",
+      "to": "0.7.4",
+      "files": [
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.4/scripts/shop_v73.gd",
+          "sha256": "aeb1e86020115c83d62d44374847ededb353538d62db93fc9aa4483acff14788"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.4/scripts/data.gd",
+          "sha256": "7f04af161a66bb818d356b4fda04253335370c4e3688978338214f7e800ddb95"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.4/scripts/main.gd",
+          "sha256": "055e3c1acea94bf4ba187b366153dec7eefca89370074cf6c31cb2d9eb8460ca"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.4/scripts/upgrade.gd",
+          "sha256": "74807593e984f6279a3821bb8cb547726e3393c7c75cb9a94e24b7c2f7184b10"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.4/scripts/season.gd",
+          "sha256": "58744920cfeb42f01362790dc1bf356be6789542c118eb11e9fcbab0dd54a54d"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.4/scripts/client_ui.gd",
+          "sha256": "3885968a94321bdd1c5113a2233a2dcc200d58f06df39a30c62eb6a64b518091"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.7.4/scripts/arena_v70.gd",
+          "sha256": "867480070d408ff22b95393e607f97b970d8a05fa764934760d63922ef175db6"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.7.4/project.godot",
+          "sha256": "6dfa7e6e2a257841f4c4d4eef0d6b7d733ac0265a3eab918c377068f43996df6"
         }
       ]
     }
