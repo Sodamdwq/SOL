@@ -281,7 +281,7 @@ def bake(path):
     cen=palm+zz*gap*.5*(1. if carrier==9 else -1.)
     return cen,np.stack([xx,yy,zz],axis=-1)
    pa,ga=fk(qa,H0,start[92]);pb,gb=fk(qb,H1,end[92]);ca,ba=grip_geometry(pa,ga,start[93]);cb,bb=grip_geometry(pb,gb,0.)
-   count=33 if name in ['6','7','8'] else 25
+   count=49 if name in ['6','7','8'] else 43
    rec=[start.tolist()];prior=qa.copy()
    for j in range(1,count-1):
     u=j/(count-1);v=u*u*(3-2*u)
@@ -289,14 +289,14 @@ def bake(path):
     hh=Slerp([0,1],R.from_matrix(np.stack([H0,H1])))([v]).as_matrix()[0]
     height=(1-v)*start[92]+v*end[92]
     pp,gg=fk(qq,hh,height)
-    signed_release=float(start[93])*(1-smooth(.26,.86,u))
+    signed_release=float(start[93])*(1-smooth(.30,.94,u))
     release=abs(signed_release);free_side=28 if start[93]<0 else 9
     lateral=unit(pp[7]-pp[26]);front=unit(np.cross(lateral,np.array([0.,1.,0.])))
     if np.dot(front,cb-(pb[7]+pb[26])*.5)<0:front=-front
     rest_support={9:pp[7]+lateral*.13+front*.23+np.array([0.,-.19,0.]),28:pp[26]-lateral*.13+front*.23+np.array([0.,-.19,0.])}
     # Hold edge direction during follow-through, then return along a
     # single spatial arc. The arm geometry is baked into local keys.
-    turn_t=np.clip((u-.10)/.90,0,1);turn_t=turn_t*turn_t*(3-2*turn_t)
+    turn_t=smooth(.12,.96,u)
     blade=Slerp([0,1],R.from_matrix(np.stack([ba,bb])))([turn_t]).as_matrix()[0]
     xx,yy,zz=blade.T
     cen=(1-v)*ca+v*cb
@@ -322,18 +322,34 @@ def bake(path):
      y=unit(wrist-E);target_z=gg[lo,:,2];lz=L[:,:,2];angle=np.arctan2(np.sum(np.cross(lz,target_z)*y,axis=-1),np.sum(lz*target_z,axis=-1));L=R.from_rotvec(y*np.clip(angle,-.95,.95)[:,None]).as_matrix()@L
      target=np.broadcast_to(handg[wr],L.shape)
      if wr==free_side and release>0:
-      neutral_width=unit(np.cross(y,np.array([0.,1.,0.])))
+      # Preserve the preceding palm's lateral axis instead of rebuilding
+      # it from world-up (which can reverse when the forearm goes vertical).
+      previous_palm=L@R.from_quat(prior[wr]).as_matrix()@hand[wr][0]
+      neutral_width=project(previous_palm[:,:,0],y)
       neutral=np.stack([neutral_width,y,np.cross(neutral_width,y)],axis=-1)@hand[wr][0].T
       h0=quat(target);h1=quat(neutral);h1=np.where(np.sum(h0*h1,axis=-1,keepdims=True)<0,-h1,h1)
       target=R.from_quat(unit(h0*(1-release)+h1*release)).as_matrix()
      cand=np.stack([quat(gg[cl].T@U),quat(np.swapaxes(U,-2,-1)@L),quat(np.swapaxes(L,-2,-1)@target)],axis=1)
      wristangle=np.arccos(np.clip(y@longs[wr],-1,1))
-     score=6*angle2(cand,prior[[up,lo,wr]]).sum(1)+1.8*angle2(cand,qq[[up,lo,wr]]).sum(1)+(1-release if wr==free_side else 1.)*(5*wristangle**2+12*np.maximum(0,wristangle-.70)**2)
+     score=11*angle2(cand,prior[[up,lo,wr]]).sum(1)+2.4*angle2(cand,qq[[up,lo,wr]]).sum(1)+(1-release if wr==free_side else 1.)*(5*wristangle**2+12*np.maximum(0,wristangle-.70)**2)
      qq[[up,lo,wr]]=cand[np.argmin(score)]
     prior=qq.copy()
     holder=hh@Hbase.T@R.from_euler('y',-2.6,degrees=True).as_matrix()
     rec.append(np.round(np.r_[qq[bones].ravel(),quat(holder),height,signed_release],5).tolist())
    rec.append(end.tolist())
+   # Smooth free-arm keys in local rotation space, preserving the exact
+   # endpoints and the gripping arm. Use a tapered window so fingers and
+   # palm converge to the contact pose before fully closing.
+   if abs(start[93])>.01:
+    rows=np.array(rec);released=[7,8,9] if start[93]>0 else [26,27,28]
+    window=np.sin(np.pi*np.linspace(0,1,len(rows)))**1.5
+    for bone in released:
+     bi=bones.index(bone)*4;v=rows[:,bi:bi+4].copy()
+     for k in range(1,len(v)):
+      if np.dot(v[k-1],v[k])<0:v[k]*=-1
+     filtered=unit(gaussian_filter1d(v,1.35,axis=0,mode='nearest'))
+     rows[:,bi:bi+4]=unit(v*(1-window[:,None])+filtered*window[:,None])
+    rows[0]=start;rows[-1]=end;rec=np.round(rows,5).tolist()
    result['clips']['return'+name]=rec
   if N>1:
    before=np.degrees(np.sqrt(angle2(q[ix][1:,[7,8,9,26,27,28]],q[ix][:-1,[7,8,9,26,27,28]])))*60
