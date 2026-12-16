@@ -38,9 +38,9 @@ static func keys846(action:int)->Array:
  var guard=[0.,.28,-.38,.19,44.,-24.,-7.,4.,.085,0.]
  var finish=[1.,.28,-.38,.19,44.,-24.,-7.,4.,.085,0.]
  match action:
-  0: return [guard,[.16,.25,-.13,.13,82.,52.,-12.,-11.,.055,-.02],[.31,.21,-.08,.27,65.,38.,-4.,-5.,.045,.02],[.60,-.10,-.36,.40,-45.,-20.,15.,20.,.035,.15],[.78,-.14,-.43,.22,-67.,-38.,17.,13.,.045,.13],finish]
-  1: return [guard,[.17,-.12,-.43,.18,-75.,-38.,13.,12.,.052,.01],[.31,-.09,-.33,.30,-48.,-25.,7.,4.,.045,.05],[.61,.28,-.10,.40,58.,36.,-13.,-20.,.02,.14],[.78,.27,-.10,.20,76.,48.,-15.,-12.,.026,.11],finish]
-  2: return [guard,[.18,.26,-.26,.08,95.,4.,-15.,-13.,.055,.0],[.34,.23,-.23,.25,65.,3.,-7.,-6.,.045,.04],[.61,-.17,-.25,.42,-57.,2.,18.,20.,.03,.15],[.79,-.17,-.30,.17,-81.,-10.,20.,12.,.04,.11],finish]
+  0: return [guard,[.12,.27,-.22,.07,71.,31.,-10.,-13.,.075,-.015],[.26,.25,-.075,.18,76.,52.,-16.,-23.,.10,.03],[.40,.19,-.11,.34,46.,28.,-1.,-4.,.065,.09],[.57,-.12,-.32,.42,-38.,-16.,17.,24.,.04,.18],[.73,-.19,-.41,.26,-65.,-36.,20.,18.,.055,.17],[.88,-.02,-.42,.19,-18.,-31.,5.,9.,.08,.08],finish]
+  1: return [guard,[.14,-.15,-.41,.17,-66.,-40.,13.,16.,.10,.01],[.29,-.18,-.34,.24,-57.,-29.,18.,23.,.12,.045],[.43,-.05,-.24,.39,-25.,-10.,5.,6.,.075,.10],[.60,.26,-.09,.39,53.,40.,-15.,-24.,.035,.16],[.75,.30,-.13,.25,70.,48.,-18.,-17.,.05,.13],[.88,.29,-.28,.16,54.,9.,-10.,-2.,.07,.055],finish]
+  2: return [guard,[.14,.31,-.27,.06,88.,-4.,-17.,-20.,.095,.0],[.30,.28,-.22,.20,69.,8.,-19.,-25.,.12,.045],[.44,.13,-.20,.40,30.,12.,-2.,2.,.07,.12],[.61,-.19,-.25,.43,-52.,4.,20.,27.,.045,.19],[.76,-.23,-.31,.22,-77.,-12.,24.,18.,.065,.15],[.90,-.04,-.39,.18,-20.,-20.,4.,6.,.08,.055],finish]
   3: return [guard,[.14,.25,-.08,.14,88.,64.,-16.,-15.,.06,0.],[.29,.17,-.04,.29,57.,44.,-5.,-7.,.045,.06],[.62,-.15,-.38,.45,-49.,-27.,22.,22.,.025,.22],[.79,-.17,-.44,.23,-70.,-40.,17.,15.,.045,.17],finish]
   4: return [guard,[.14,-.15,-.43,.16,-85.,-42.,16.,12.,.06,0.],[.29,-.12,-.33,.29,-57.,-26.,8.,7.,.05,.06],[.62,.30,-.09,.44,65.,39.,-21.,-21.,.025,.22],[.79,.29,-.10,.24,80.,52.,-17.,-14.,.04,.17],finish]
   5: return [guard,[.18,.05,-.13,.35,11.,66.,-6.,-5.,.07,.08],[.42,.04,-.14,.37,7.,62.,-4.,-3.,.065,.08],[.76,.06,-.14,.34,13.,60.,-3.,-2.,.055,.06],finish]
@@ -174,7 +174,8 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   a[6]=lerpf(-7.,9.0*sin(gait),walk)
   a[7]=lerpf(4.,-12.0*sin(gait),walk)
  var prev:Array=state.get("key",a)
- var smooth=1.0-exp(-dt*(55.0 if active else 16.0))
+ # Blend the authored path through the previous attack pose, not the bind pose.
+ var smooth=1.0-exp(-dt*(35.0 if active else 12.0))
  for i in range(1,10): a[i]=lerpf(float(prev[i]),float(a[i]),smooth)
  state.key=a.duplicate()
  var fall=move_toward(float(state.fall),1.0 if dead else 0.0,dt*1.7)
@@ -184,8 +185,8 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  state.turn=turn
  var rotate=Basis(Vector3.UP,turn)*Basis(Vector3.RIGHT,-fall*1.43)
  var weight=sin(PI*clampf(p,0.0,1.0)) if active else 0.0
- var thrust=float(a[9])*.68 if active else 0.0
- var drop=float(a[8])+weight*.085
+ var thrust=float(a[9])*.50 if active else 0.0
+ var drop=float(a[8])+weight*.045
  var rest:Dictionary=state.rest
  var pivot:Vector3=rest[1]
  var shift=Vector3(side*.045*sin(gait)*walk+side*float(a[6])*.003*weight,.0-drop-fall*.97,.11*walk+thrust-fall*.18)
@@ -199,8 +200,8 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  sk.force_update_all_bone_transforms()
  var waist=float(a[6])*side*1.25
  var chest=float(a[7])*side*1.18
- var lean=20.0*walk+weight*(12.0 if int(state.action) in [6,7] else 7.0)
- var tilt=side*float(a[6])*.29*weight
+ var lean=17.0*walk+weight*(14.0 if int(state.action) in [6,7] else 10.0)
+ var tilt=side*float(a[6])*.38*weight
  rotation846(body,sk,int(mp[1]),Vector3(lean*.42,waist,3.0*sin(gait)*walk+tilt))
  rotation846(body,sk,int(mp[2]),Vector3(lean*.25,chest*.32,-2.0*sin(gait)*walk-tilt*.35))
  if mp.has(29): rotation846(body,sk,int(mp[29]),Vector3(lean*.20,chest*.34,-tilt*.25))
@@ -228,24 +229,30 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   foot.z+=s*.17*(1.0-walk)+forward
   foot.y+=lift
   var pitch=lerpf(-.16,.37,cyc/contact)*walk if stance else lerpf(.37,-.20,swing_p)*walk
-  var fight=active and (not recovery or walk<.15) and int(state.action)!=9
+  # Place the lead foot before the cut; the supporting foot stays grounded.
+  var fight=active and int(state.action)!=9
+  var combat_blend=1.0-smoothstep(.08,.78,walk) if recovery else 1.0
+  var planted=false
   if fight:
-   var advance=float(a[9])*1.95
+   var advance=float(a[9])*1.55
    var lead=0 if int(state.action) in [0,2,3,6,8] else 1
-   var step_w=smoothstep(.07,.30,p)*(1.0-smoothstep(.82,1.0,p))
-   var combat_z=rest[ids[2]].z+(.22+advance if j==lead else -.20-advance*.22)
+   var step_w=smoothstep(.06,.32,p)*(1.0-smoothstep(.76,1.0,p))*combat_blend
+   var combat_z=rest[ids[2]].z+(.15+advance if j==lead else -.15-advance*.15)
    foot.z=lerpf(foot.z,combat_z,step_w)
-   foot.x+=s*.07*step_w
-   if j==lead: foot.y+=sin(PI*clampf((p-.07)/.25,0.0,1.0))*.17
-   elif p>.36: pitch+=.20*sin(PI*clampf((p-.36)/.46,0.0,1.0))
+   foot.x+=s*.045*step_w
+   if j==lead:
+    foot.y+=sin(PI*clampf((p-.06)/.26,0.0,1.0))*.12*combat_blend
+    foot.y+=sin(PI*clampf((p-.76)/.24,0.0,1.0))*.09*combat_blend
+   elif p>.36: pitch+=.13*sin(PI*clampf((p-.36)/.40,0.0,1.0))*combat_blend
+   planted=int(state.action) in [0,1,2,3,4] and walk<.18 and (p<.76 if j!=lead else p>=.32 and p<.76)
   var anchors:Dictionary=state.foot_anchors
   var last_stance:Dictionary=state.get("last_stance847",{})
-  var can_lock=walk>.22 and stance and not fight and speed<10.0 and not dead
+  var can_lock=((walk>.22 and stance and (not fight or (recovery and combat_blend<.35))) or planted) and speed<10.0 and not dead
   if can_lock:
    if not bool(last_stance.get(j,false)) or not anchors.has(j):
     anchors[j]=body.to_global(foot)
    var anchored=body.to_local(anchors[j])
-   if anchored.distance_to(foot)<.48: foot=anchored
+   if anchored.distance_to(foot)<(.34 if planted else .48): foot=anchored
    else: anchors[j]=body.to_global(foot)
   else: anchors.erase(j)
   last_stance[j]=can_lock
@@ -312,7 +319,10 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  P.set_global_basis839(sk,int(mp[11]),desired_hand)
  var free=ls+rotate*Vector3(-side*.15,-.40,.07)
  free+=rotate*Vector3(-side*.04*sin(gait)*walk,.12*walk+.08*sin(gait)*walk,.24*sin(gait)*walk)
- if active: free+=rotate*Vector3(-side*.12*weight,.13*weight,-.20*weight)
+ if active:
+  # Off-hand counterbalances the cutting arm rather than mirroring its sweep.
+  var counter=sin(PI*clampf(p,0.0,1.0))
+  free+=rotate*Vector3(-side*(.08+.06*counter)*weight,.09*counter,-.17*weight+float(a[7])*.003)
  var support=0.0
  if kind==1 or kind==4 or kind==3: support=.75
  elif active: support=.18*sin(PI*p)
