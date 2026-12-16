@@ -138,7 +138,7 @@ static func bounds837(body:Node3D,meshes:Array)->Dictionary:
 # One continuous weighted textile mesh from shoulder to wrist or hip to
 # ankle. The elbow and knee rings blend adjacent bones instead of
 # displaying disconnected rigid cylinders through bent joints.
-static func limb_mesh891(body:Node3D,sk:Skeleton3D,ids:Array,leg:bool)->MeshInstance3D:
+static func limb_mesh891(body:Node3D,sk:Skeleton3D,ids:Array,leg:bool,bare_shoulder:bool=false)->MeshInstance3D:
  var a=rest_point837(body,sk,int(ids[0]))
  var b=rest_point837(body,sk,int(ids[1]))
  var c=rest_point837(body,sk,int(ids[2]))
@@ -148,7 +148,7 @@ static func limb_mesh891(body:Node3D,sk:Skeleton3D,ids:Array,leg:bool)->MeshInst
  if mid.length_squared()<.001: mid=u
  var l1=a.distance_to(b)
  var l2=b.distance_to(c)
- var upper= .091 if leg else .066
+ var upper= .096 if leg else .068
  var joint= .060 if leg else .048
  var end= .056 if leg else .043
  var rows=[
@@ -181,6 +181,9 @@ static func limb_mesh891(body:Node3D,sk:Skeleton3D,ids:Array,leg:bool)->MeshInst
   for i in range(count):
    var ang=TAU*i/count
    var p=center+across*cos(ang)*float(row[2])+depth*sin(ang)*float(row[2])*.92
+   var tint=Color("24212d")
+   if bare_shoulder and center.distance_to(a)<l1*.26: tint=Color("e6bfae")
+   st.set_color(tint)
    st.set_bones(PackedInt32Array([int(ids[0]),int(ids[1]),0,0]))
    st.set_weights(PackedFloat32Array([1.0-w,w,0.0,0.0]))
    st.add_vertex(to_skeleton*p)
@@ -191,10 +194,11 @@ static func limb_mesh891(body:Node3D,sk:Skeleton3D,ids:Array,leg:bool)->MeshInst
    for ix in [p,q,p+count,q,q+count,p+count]: st.add_index(ix)
  st.generate_normals()
  var mi=MeshInstance3D.new()
- mi.name="ContinuousLeg891" if leg else "ContinuousSleeve891"
+ mi.name=("ContinuousLeg891_" if leg else "ContinuousSleeve891_")+str(ids[0])
  mi.mesh=st.commit()
  var mat=StandardMaterial3D.new()
- mat.albedo_color=Color("292b36")
+ mat.albedo_color=Color.WHITE
+ mat.vertex_color_use_as_albedo=true
  mat.roughness=.86
  mat.cull_mode=BaseMaterial3D.CULL_DISABLED
  mi.set_surface_override_material(0,mat)
@@ -268,8 +272,8 @@ static func classic_model885(body:Node3D,sk:Skeleton3D,source:Skeleton3D,mapping
     sz.y=clampf(hip.distance_to(chest)/.45,.80,1.22)
    elif i==5:
     # Face sits slightly in front of the neck, not behind the collar.
-    pos+=Vector3(0,.015,.035)
-    sz=Vector3(.84,.88,.90)
+    pos+=Vector3(0,.012,.025)
+    sz=Vector3(.92,.83,.92)
    elif i==4:
     pos+=Vector3(0,0,.012)
     sz=Vector3(.82,.96,.84)
@@ -280,7 +284,7 @@ static func classic_model885(body:Node3D,sk:Skeleton3D,source:Skeleton3D,mapping
    id=int(mapping.get(parent,mapping[1]))
    var rest_old=source.get_bone_global_rest(i).origin
    pos=(head if parent==5 else hip)+(rest_old-(old_head if parent==5 else old_hip))*base_scale
-   if i==18: pos=head+Vector3(0,.275,-.118)
+   if i==18: pos=head+Vector3(0,.319,-.106)
    elif i in [21,22]:
     var side=-1.0 if i==21 else 1.0
     pos=hip+Vector3(side*hip_width*.52,-.04,-.095)
@@ -312,7 +316,7 @@ static func classic_model885(body:Node3D,sk:Skeleton3D,source:Skeleton3D,mapping
  for chain_ids in [[6,7,8],[9,10,11],[12,13,14],[15,16,17]]:
   var ids=[]
   for i in chain_ids: ids.append(int(mapping[i]))
-  extra_meshes.append(limb_mesh891(body,sk,ids,int(chain_ids[0])>=12))
+  extra_meshes.append(limb_mesh891(body,sk,ids,int(chain_ids[0])>=12,int(chain_ids[0])==9))
  return extra_meshes
 
 static func install837(m:Dictionary)->bool:
