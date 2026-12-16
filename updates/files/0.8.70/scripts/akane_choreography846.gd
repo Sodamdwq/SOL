@@ -1,0 +1,245 @@
+extends RefCounted
+# Akane original FK clip playback. No runtime limb IK, target projection,
+# elbow plane selection, or hand/foot constraints. All joint rotations
+# are fixed animation keyframes produced by the offline clip authoring tool.
+const P=preload("res://scripts/akane_precision839.gd")
+const DATA_PATH="res://assets/akane_fk875.json"
+const LABELS=["akane_cut_down","akane_cut_up","akane_cut_cross","akane_q","akane_q_reverse","akane_guard","akane_dash","akane_dash_reverse","akane_whirl","akane_focus"]
+static var library870:Dictionary={}
+
+static func cleanup846():
+ for path in ["user://sol_ual1_cc0.glb","user://sol_ual2_cc0.zip"]:
+  if FileAccess.file_exists(path): DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+static func read_library870()->Dictionary:
+ if not library870.is_empty(): return library870
+ if not FileAccess.file_exists(DATA_PATH):
+  push_error("SOL FK animation asset missing: "+DATA_PATH)
+  return {}
+ var parsed=JSON.parse_string(FileAccess.get_file_as_string(DATA_PATH))
+ if not parsed is Dictionary: return {}
+ var raw:Dictionary=parsed
+ if int(raw.get("version",0))!=1: return {}
+ var names:Array=raw.get("bones",[])
+ var clips:Dictionary=raw.get("clips",{})
+ if names.size()!=22: return {}
+ for key in ["idle","walk","run","death","0","1","2","3","4","5","6","7","8","9","return0","return1","return2","return3","return4","return5","return6","return7","return8","return9"]:
+  if not clips.has(key) or clips[key].is_empty(): return {}
+  for row in clips[key]:
+   if row.size()!=93: return {}
+ library870=raw
+ return library870
+
+static func initialize(m:Dictionary)->Dictionary:
+ var lib=read_library870()
+ if lib.is_empty(): return {}
+ var sk:Skeleton3D=m.mesh_skeleton837
+ var body:Node3D=m.body
+ var holder:Node3D=m.mesh837
+ holder.transform=m.mesh_base837
+ sk.reset_bone_poses()
+ sk.force_update_all_bone_transforms()
+ var ids=[]
+ for n in lib.bones:
+  var idx=sk.find_bone(str(n))
+  if idx<0: return {}
+  ids.append(idx)
+ var names={1:"Hips",2:"Spine",29:"Spine1",3:"Spine2",4:"Neck",5:"Head",25:"LeftShoulder",6:"LeftArm",7:"LeftForeArm",8:"LeftHand",26:"RightShoulder",9:"RightArm",10:"RightForeArm",11:"RightHand",12:"LeftUpLeg",13:"LeftLeg",14:"LeftFoot",27:"LeftToeBase",15:"RightUpLeg",16:"RightLeg",17:"RightFoot",28:"RightToeBase"}
+ var mp={}
+ for key in names: mp[key]=sk.find_bone(names[key])
+ var right=P.hand_info839(body,sk,int(mp[11]),int(mp[10]))
+ var left=P.hand_info839(body,sk,int(mp[8]),int(mp[7]))
+ var pivot=P.rest_point839(body,sk,int(mp[1]))
+ var side=signf(P.rest_point839(body,sk,int(mp[9])).x-P.rest_point839(body,sk,int(mp[6])).x)
+ var state={"map":mp,"ids870":ids,"hand_right":right,"hand_left":left,"pivot870":pivot,"side":side,"action":-1,"kind":-1,"phase":1.0,"game_p":0.0,"move":0.0,"gait870":0.0,"death870":0.0,"last_root870":body.global_position,"recovery870":0.0,"motion_revision":"0.8.70: raised full-body strikes and authored FK recoveries","name":"akane_guard_idle","grip_front853":-.045,"grip_rear853":-.235}
+ print("SOL Akane motion loaded: ",state.motion_revision)
+ return state
+
+static func action846(kind:int,variant:int,reverse:bool)->int:
+ match kind:
+  0: return 4 if reverse else 3
+  1: return 5
+  2: return 7 if reverse else 6
+  3: return 8
+  4: return 9
+  5: return posmod(variant,3)
+ return -1
+
+static func q870(row:Array,i:int)->Quaternion:
+ return Quaternion(float(row[i]),float(row[i+1]),float(row[i+2]),float(row[i+3])).normalized()
+
+static func sample870(clip:String,p:float)->Dictionary:
+ var frames:Array=library870.clips[clip]
+ var v=clampf(p,0.0,1.0)*float(frames.size()-1)
+ var a=mini(frames.size()-1,int(floor(v)))
+ var b=mini(frames.size()-1,a+1)
+ var u=v-float(a)
+ var x:Array=frames[a]
+ var y:Array=frames[b]
+ var rotations=[]
+ for i in range(22): rotations.append(q870(x,i*4).slerp(q870(y,i*4),u).normalized())
+ return {"q":rotations,"holder":q870(x,88).slerp(q870(y,88),u).normalized(),"height":lerpf(float(x[92]),float(y[92]),u)}
+
+static func blend870(a:Dictionary,b:Dictionary,t:float)->Dictionary:
+ var out=[]
+ for i in range(22):
+  var qa:Quaternion=a.q[i]
+  var qb:Quaternion=b.q[i]
+  out.append(qa.slerp(qb,t).normalized())
+ var ha:Quaternion=a.holder
+ var hb:Quaternion=b.holder
+ return {"q":out,"holder":ha.slerp(hb,t).normalized(),"height":lerpf(float(a.height),float(b.height),t)}
+
+static func locomotion870(state:Dictionary,info:Dictionary,body:Node3D,dt:float)->Dictionary:
+ var now=body.global_position
+ var old:Vector3=state.last_root870
+ state.last_root870=now
+ var delta=now-old
+ var speed=Vector2(delta.x,delta.z).length()/dt
+ if speed>24.0: speed=0.0
+ var pace=lerpf(float(state.get("speed870",0.0)),speed,1.0-exp(-dt*15.0))
+ state.speed870=pace
+ var moving=clampf(float(info.get("move",0.0)),0.0,1.0)
+ var old_move=float(state.move)
+ var weight=lerpf(old_move,moving,1.0-exp(-dt*(26.0 if moving>old_move else 15.0)))
+ if moving>.05 and old_move<.05:
+  state.gait870=.54
+  weight=maxf(weight,.20*moving)
+ state.move=weight
+ var run=smoothstep(2.65,5.15,pace)
+ var ref_speed=lerpf(2.15,5.8,run)
+ var cadence=lerpf(1.30435,2.4,run)*clampf(maxf(.10,pace)/ref_speed,.32,1.45)
+ state.gait870=fposmod(float(state.gait870)+dt*cadence*maxf(weight,.80*moving),1.0)
+ var gait=float(state.gait870)
+ var walk_pose=sample870("walk",gait)
+ var run_pose=sample870("run",gait)
+ var locomotion=blend870(walk_pose,run_pose,run)
+ state.gait_name870="akane_run" if run>.5 else "akane_walk"
+ return blend870(sample870("idle",0.0),locomotion,smoothstep(.015,.96,weight))
+
+static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
+ var sk:Skeleton3D=m.mesh_skeleton837
+ var body:Node3D=m.body
+ var holder:Node3D=m.mesh837
+ var base:Transform3D=m.mesh_base837
+ var state:Dictionary=m.get("authored846",{})
+ if state.is_empty(): state=initialize(m)
+ if state.is_empty(): return false
+ dt=clampf(dt,.001,.05)
+ var info:Dictionary=m.get("motion839",{})
+ var dead=bool(info.get("dead",false))
+ var kind=int(info.get("kind",-1))
+ var action=action846(kind,int(info.get("variant",0)),bool(info.get("reverse",false)))
+ var phase=clampf(float(info.get("p",0.0)),0.0,1.0)
+ var last:Dictionary=state.get("last_pose870",sample870("idle",0.0))
+ var target=locomotion870(state,info,body,dt)
+ var old_action=int(state.action)
+ var old_kind=int(state.kind)
+ var new_action=action>=0 and (old_kind!=kind or old_action!=action or phase+.12<float(state.game_p))
+ var recovering=false
+ if dead:
+  if not bool(state.get("was_dead870",false)):
+   state.death_entry870=last
+   state.death870=0.0
+  state.death870=minf(1.0,float(state.death870)+dt/.95)
+  var fall=float(state.death870)
+  target=sample870("death",fall)
+  target=blend870(state.death_entry870,target,smoothstep(0.0,.16,fall))
+  state.name="akane_fall"
+  state.phase=fall
+  state.recovery870=0.0
+ elif action>=0:
+  if new_action:
+   state.entry870=last
+   state.recovery870=0.0
+  target=sample870(str(action),phase)
+  var entry:Dictionary=state.get("entry870",last)
+  target=blend870(entry,target,smoothstep(0.0,.30,phase))
+  state.name=LABELS[action]
+  state.phase=phase
+ elif old_action>=0:
+  state.recovery_entry870=last
+  state.recovery_duration870=.38 if old_action in [0,1] else (.53 if old_action in [6,7,8] else .44)
+  state.recovery_complete875=float(state.game_p)>.80
+  state.recovery870=float(state.recovery_duration870)
+  state.recovery_action870=old_action
+  recovering=true
+ elif float(state.recovery870)>0.0:
+  state.recovery870=maxf(0.0,float(state.recovery870)-dt)
+  recovering=float(state.recovery870)>0.0
+ if recovering and not dead:
+  var u=1.0-float(state.recovery870)/maxf(.01,float(state.recovery_duration870))
+  var recover_from:Dictionary=state.recovery_entry870
+  # A transition between explicit joint poses, never a wrist target.
+  if bool(state.get("recovery_complete875",false)):
+   var authored_return=sample870("return"+str(int(state.recovery_action870)),u)
+   authored_return=blend870(recover_from,authored_return,smoothstep(0.0,.14,u))
+   target=blend870(authored_return,target,smoothstep(.80,1.0,u)*smoothstep(.05,.8,float(state.move)))
+  else:
+   target=blend870(recover_from,target,smoothstep(.05,1.0,u))
+  state.name="recovery:"+LABELS[int(state.recovery_action870)]
+  state.phase=1.0
+ elif not dead and action<0:
+  state.name=str(state.gait_name870) if float(state.move)>.08 else "akane_guard_idle"
+  state.phase=1.0
+ state.was_dead870=dead
+ state.kind=kind
+ state.action=action
+ state.game_p=phase
+ state.last_pose870=target
+ # All body, shoulder, elbow, wrist, hip, knee, ankle and toe keys are FK.
+ var pivot:Vector3=state.pivot870
+ var orient=Basis(target.holder)
+ var offset=Vector3(0.0,float(target.height)-pivot.y,0.0)
+ if dead:
+  var collapse=smoothstep(.30,.90,float(state.death870))
+  offset+=Vector3(float(state.side)*.32*collapse,0.0,.11*collapse)
+ holder.transform=Transform3D(orient*base.basis,pivot+orient*(base.origin-pivot)+offset)
+ var ids:Array=state.ids870
+ for i in range(ids.size()): sk.set_bone_pose_rotation(int(ids[i]),target.q[i])
+ var right:Dictionary=state.hand_right
+ var left:Dictionary=state.hand_left
+ var release=smoothstep(.42,.85,float(state.death870)) if dead else 0.0
+ P.grip839(sk,right,lerpf(.91,.15,release))
+ P.grip839(sk,left,lerpf(.91,.15,release))
+ sk.force_update_all_bone_transforms()
+ # Sword is a rigid attachment to the right palm, not an IK goal. Its
+ # other grip is authored into the left arm's clip. No bone is adjusted
+ # in response to the weapon.
+ var mp:Dictionary=state.map
+ var rh=int(mp[11])
+ var lh=int(mp[8])
+ var conv=P.world_basis839(body,sk)
+ var rframe=conv*sk.get_bone_global_pose(rh).basis.orthonormalized()*right.frame
+ var lframe=conv*sk.get_bone_global_pose(lh).basis.orthonormalized()*left.frame
+ # Fixed local sword transform corresponding to the authored diagonal grip.
+ var c35=cos(deg_to_rad(35.0))
+ var s35=sin(deg_to_rad(35.0))
+ var c25=cos(deg_to_rad(25.0))
+ var s25=sin(deg_to_rad(25.0))
+ var blade_z=c35*rframe.x+s35*rframe.y
+ var radial=c35*rframe.y-s35*rframe.x
+ var blade_x=-c25*radial+s25*rframe.z
+ var blade_y=-s25*radial-c25*rframe.z
+ var blade=Basis(blade_x,blade_y,blade_z).orthonormalized()
+ var palm_r=P.body_point839(body,sk,rh)+rframe.y*float(right.length)
+ var palm_l=P.body_point839(body,sk,lh)+lframe.y*float(left.length)
+ var scale_weapon=clampf(float(right.length)/.085,.57,.73)
+ m.weapon_scale841=scale_weapon
+ var origin=palm_r+blade.z*(.045*scale_weapon)
+ if release>0.0:
+  var ground=Vector3(float(state.side)*.60,.045,.34)
+  var fallen=Basis(Vector3.UP,deg_to_rad(88.0*float(state.side)))
+  blade=Basis(blade.get_rotation_quaternion().slerp(fallen.get_rotation_quaternion(),release))
+  origin=origin.lerp(ground,release)
+ weapon.transform=Transform3D(blade.scaled(Vector3.ONE*scale_weapon),origin)
+ state.blade=blade
+ state.blade_frame857=blade
+ state.tip847=body.to_global(origin+blade.z*1.565*scale_weapon)
+ state.grip_error852=maxf(palm_r.distance_to(origin-blade.z*.045*scale_weapon),palm_l.distance_to(origin-blade.z*.235*scale_weapon))
+ state.support=1.0-release
+ state.grip=.91
+ state.off=.91
+ state.backend870="FK_KEYFRAMES"
+ m.authored846=state
+ return true
