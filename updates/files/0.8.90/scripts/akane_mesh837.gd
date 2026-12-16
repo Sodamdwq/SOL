@@ -180,15 +180,21 @@ static func classic_model885(body:Node3D,sk:Skeleton3D,source:Skeleton3D,mapping
      elif i in [6,9,7,10]: thickness=.81
      sz=Vector3(thickness,clampf(d.length()/maxf(.01,old_length),.45,1.6),thickness)
    elif i in [8,11]:
+    # Align the sculpted fingers with the actual hand's rest palm frame.
+    # The local +Z side is the inside of the palm (the curled fingers).
     var previous=int(mapping[i-1])
-    var d=pos-rest_point837(body,sk,previous)
-    if d.length_squared()>.000001: orient=Basis(Quaternion(Vector3.DOWN,d.normalized()))
+    var palm=PRECISION839.hand_info839(body,sk,id,previous)
+    var rest_frame=PRECISION839.world_basis839(body,sk)*sk.get_bone_global_rest(id).basis.orthonormalized()*palm.frame
+    orient=Basis(rest_frame.x,-rest_frame.y,-rest_frame.z).orthonormalized()
+    var hand_size=clampf(float(palm.length)/.075,.70,.95)
+    sz=Vector3(hand_size,hand_size,hand_size)
    elif i in [1,2,3]:
     # Fit torso widths to the actual shoulder span instead of treating
     # narrow hip spacing as the width of every section.
     var shoulders=rest_point837(body,sk,int(mapping[6])).distance_to(rest_point837(body,sk,int(mapping[9])))
     sz.x=lerpf(width_scale,clampf(shoulders/.56,.76,1.18),.75 if i==3 else .25)
-    sz.y=clampf(hip.distance_to(chest)/.45,.7,1.2)
+    # Keep torso pieces overlapping when spine bones differ in length.
+    sz.y=clampf(hip.distance_to(chest)/.45,.80,1.22)
    elif i==5:
     # Face sits slightly in front of the neck, not behind the collar.
     pos+=Vector3(0,.015,.035)
@@ -203,7 +209,7 @@ static func classic_model885(body:Node3D,sk:Skeleton3D,source:Skeleton3D,mapping
    id=int(mapping.get(parent,mapping[1]))
    var rest_old=source.get_bone_global_rest(i).origin
    pos=(head if parent==5 else hip)+(rest_old-(old_head if parent==5 else old_hip))*base_scale
-   if i==18: pos=head+Vector3(0,.259,-.128)
+   if i==18: pos=head+Vector3(0,.275,-.118)
    elif i in [21,22]:
     var side=-1.0 if i==21 else 1.0
     pos=hip+Vector3(side*hip_width*.52,-.04,-.095)
