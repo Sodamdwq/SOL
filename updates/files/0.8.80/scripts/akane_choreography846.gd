@@ -242,7 +242,7 @@ static func skill880(body:Node3D,sk:Skeleton3D,state:Dictionary,action:int,p:flo
   # Horizontal overhead guard: blade length across head; broad face
   # (local Y) receives the blow, rather than the cutting edge.
   var guard_dir=P.normalized839(side+up*.045,side)
-  var guard_palm=head-side*span*.64+up*span*.30+front*span*.39
+  var guard_palm=head-side*span*.53+up*span*.43+front*span*.31
   var strike=smoothstep(.10,.60,counter) if counter>=0.0 else 0.0
   var recoil=sin(PI*clampf(counter/.22,0.0,1.0)) if counter>=0.0 else 0.0
   dir=P.normalized839(guard_dir.rotated(up,(-1.0 if side.x>0.0 else 1.0)*deg_to_rad(100.0)*strike).lerp(front-up*.32,strike*.65),front)
@@ -467,6 +467,8 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   blade=new_skill.blade
   origin=new_skill.origin
   signed_free=1.0-float(new_skill.support)
+  free_left=signed_free
+  free_right=0.0
   state.name="akane_guard" if skill_action==5 else ("akane_dash" if skill_action==6 else "akane_dash_reverse")
  if release>0.0:
   var ground=Vector3(float(state.side)*.60,.045,.34)
