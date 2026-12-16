@@ -1,37 +1,37 @@
 {
   "enabled": true,
-  "from": "0.8.70",
-  "to": "0.8.71",
+  "from": "0.8.71",
+  "to": "0.8.72",
   "files": [
     {
       "path": "scripts/akane_choreography846.gd",
       "operation": "download",
-      "source": "updates/files/0.8.71/scripts/akane_choreography846.gd",
-      "sha256": "0f3769a0404dbd7d689748c4c9a08de8ff1abb1de5935213826af1f00ed7b5c4"
+      "source": "updates/files/0.8.72/scripts/akane_choreography846.gd",
+      "sha256": "524585e6464389e67e54635e908363f06d9d53767bc55f4bf5c2383be0cd9f3a"
     },
     {
-      "path": "assets/akane_fk877.json",
+      "path": "assets/akane_fk879.json",
       "operation": "download",
-      "source": "updates/files/0.8.71/assets/akane_fk877.json",
-      "sha256": "fcdf741c804b1b1e6bca3e31589ef4e25ccf9c4dc0f1d620d92f2264ea7708ea"
+      "source": "updates/files/0.8.72/assets/akane_fk879.json",
+      "sha256": "a1a60005a2097a23f2957f5c8f805420ab142561fb994478308658d81404566e"
     },
     {
       "path": "project.godot",
       "operation": "download",
-      "source": "updates/files/0.8.71/project.godot",
-      "sha256": "fbd66558e81152efcb3699c18f297de09ffd94cc702b0fa4c4cfce72b39a2acb"
+      "source": "updates/files/0.8.72/project.godot",
+      "sha256": "c2525b39d63c6536326282d8101f36c18db697585e1d7c26d6f0dd0763f5a04b"
     },
     {
       "path": "scripts/season.gd",
       "operation": "download",
-      "source": "updates/files/0.8.71/scripts/season.gd",
-      "sha256": "cb33e1a21141368ee1fcea44053e6d003694e0f2536d60cb23400248cab16536"
+      "source": "updates/files/0.8.72/scripts/season.gd",
+      "sha256": "9d041f482164f739a90b745d264d3f6859de0cb26020962c2df791aa3928b19d"
     },
     {
       "path": "scripts/client_ui.gd",
       "operation": "download",
-      "source": "updates/files/0.8.71/scripts/client_ui.gd",
-      "sha256": "da452f859f194cc2eff8ebd2c41f620bffb923bbf6cb03b8d20ee64269369aa4"
+      "source": "updates/files/0.8.72/scripts/client_ui.gd",
+      "sha256": "28950dda980464f2410b869faf0cfe93fd9e0bc1f4dec4f8398f583cd35716c6"
     }
   ]
 }
