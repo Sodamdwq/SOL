@@ -33,7 +33,8 @@ jobs:
       - name: Install Godot 4.4.1 and virtual display
         shell: bash
         run: |
-          sudo apt-get update -qq
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo apt-get update -qq -o Acquire::Retries=3
           sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0 unzip
           curl -fL --retry 3 --connect-timeout 15 'https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip' -o "$RUNNER_TEMP/godot.zip"
           unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
@@ -42,6 +43,7 @@ jobs:
       - name: Import project and check scripts
         run: |
           "$GODOT" --headless --path "$RUNNER_TEMP/sol-project" --editor --import --quit --log-file "$SOL_QA_OUTPUT/import.log"
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$SOL_QA_OUTPUT/import.log"; then exit 1; fi
       - name: Render four-camera animation QA
         shell: bash
         run: |
