@@ -1,37 +1,43 @@
 {
   "enabled": true,
-  "from": "0.8.67",
-  "to": "0.8.69",
+  "from": "0.8.69",
+  "to": "0.8.70",
   "files": [
     {
       "path": "scripts/akane_choreography846.gd",
       "operation": "download",
-      "source": "updates/files/0.8.69/scripts/akane_choreography846.gd",
-      "sha256": "acc84ec649f9d5752bd888f1d2658d5ec0de1785907c6bf0185faa202d3eb9e4"
+      "source": "updates/files/0.8.70/scripts/akane_choreography846.gd",
+      "sha256": "7e6aa0438c4d69bf6a21134a82a26988f2b70bee3691b921ccd28647342fa48a"
     },
     {
-      "path": "assets/akane_fk873.json",
+      "path": "scripts/akane_rig836.gd",
       "operation": "download",
-      "source": "updates/files/0.8.69/assets/akane_fk873.json",
-      "sha256": "c874e6e2c633d693d7260ff7de9e828af1eee9e45d44ed5fbbeea1d7a5c03a02"
+      "source": "updates/files/0.8.70/scripts/akane_rig836.gd",
+      "sha256": "0137ac4fa6340a9b53054fc8e14adfabe154febda74a01b9d76d2122322f8768"
+    },
+    {
+      "path": "assets/akane_fk875.json",
+      "operation": "download",
+      "source": "updates/files/0.8.70/assets/akane_fk875.json",
+      "sha256": "f838dc4040d5e1bf757fb4a688be203abc2342235404ca44b00052d1112d4c7a"
     },
     {
       "path": "project.godot",
       "operation": "download",
-      "source": "updates/files/0.8.69/project.godot",
-      "sha256": "2e27ee83e28c7ee5d2947a14cb14cb16e71b1308d347cd75260742262e218bec"
+      "source": "updates/files/0.8.70/project.godot",
+      "sha256": "5c42c635ef569dfe9a712cf42e123b2f94a2533afb33160e50076d14b18a2c66"
     },
     {
       "path": "scripts/season.gd",
       "operation": "download",
-      "source": "updates/files/0.8.69/scripts/season.gd",
-      "sha256": "580b59daceb879ceaa172037a7b7f99726669c93998c0e369b0761daffa8d794"
+      "source": "updates/files/0.8.70/scripts/season.gd",
+      "sha256": "815f0dc8a70428400e2933bcdfb7e1888c179d2556d2a417198ee9189680e3d3"
     },
     {
       "path": "scripts/client_ui.gd",
       "operation": "download",
-      "source": "updates/files/0.8.69/scripts/client_ui.gd",
-      "sha256": "330701af9da3f27645961b93ec6e53e90a6daddcbfefb0bfa5e4ebd27a14f38f"
+      "source": "updates/files/0.8.70/scripts/client_ui.gd",
+      "sha256": "e43326e7f26c9b8f2cc8e845b1cdaa74af8a83c8496316be4cf1896cef5221e8"
     }
   ]
 }
