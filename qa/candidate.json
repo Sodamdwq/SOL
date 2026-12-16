@@ -1,37 +1,37 @@
 {
   "enabled": true,
-  "from": "0.8.72",
-  "to": "0.8.73",
+  "from": "0.8.73",
+  "to": "0.8.74",
   "files": [
     {
       "path": "scripts/akane_choreography846.gd",
       "operation": "download",
-      "source": "updates/files/0.8.73/scripts/akane_choreography846.gd",
-      "sha256": "5c787b452b983fc597fd8c22f190eaa65eb05ce2131e61ada21ce06cb47d1861"
+      "source": "updates/files/0.8.74/scripts/akane_choreography846.gd",
+      "sha256": "cc5e6859851e9861989370a2697ab667b4865ae7a92e3f01fa6f9eadbad57bd3"
     },
     {
-      "path": "assets/akane_fk881.json",
+      "path": "assets/akane_fk883.json",
       "operation": "download",
-      "source": "updates/files/0.8.73/assets/akane_fk881.json",
-      "sha256": "1d0afd5c35667ab87a40ca9f499af6159750bf21ff433a62ffba10770e90ff1c"
+      "source": "updates/files/0.8.74/assets/akane_fk883.json",
+      "sha256": "9a5690d027385679ef541a552dad3febe9a1b8ffe938d8bb3fda7d5591d16b33"
     },
     {
       "path": "project.godot",
       "operation": "download",
-      "source": "updates/files/0.8.73/project.godot",
-      "sha256": "7133a55e85ef98d11895845f6f88725ed3eb63b22adb6fa674622b93151da251"
+      "source": "updates/files/0.8.74/project.godot",
+      "sha256": "682a353b80708e00b8df61892eb95015d47aa6fa2df8950e3e8978730de884f0"
     },
     {
       "path": "scripts/season.gd",
       "operation": "download",
-      "source": "updates/files/0.8.73/scripts/season.gd",
-      "sha256": "ffaad8dda46496113b37f3ba5cc25bc3a356102dc86b4ba7e649b4a98989965a"
+      "source": "updates/files/0.8.74/scripts/season.gd",
+      "sha256": "4e8e22869bdbce1ce65c238210f117a5b18fc2ea313fa20770d3ceab7f74da43"
     },
     {
       "path": "scripts/client_ui.gd",
       "operation": "download",
-      "source": "updates/files/0.8.73/scripts/client_ui.gd",
-      "sha256": "67577fabb972d9e8a3c6dd0618ef770f78e72029e3c85e23bdd3e3ef05703dd6"
+      "source": "updates/files/0.8.74/scripts/client_ui.gd",
+      "sha256": "d958f79568d230bb8d4fb5b7c365db318d5460f13f8439867ae24babc8d61746"
     }
   ]
 }
