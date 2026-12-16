@@ -102,6 +102,55 @@ static func foot846(body:Node3D,sk:Skeleton3D,mp:Dictionary,ids:Array,target:Vec
  if mp.has(ids[3]):
   rotation846(body,sk,int(mp[ids[3]]),Vector3(-rad_to_deg(pitch)*.60,0,0))
 
+# First-cut prototype: manually authored whole-body key poses.
+# Vectors in anatomical coordinates: +X sword-side, +Y up, +Z forward.
+# Columns: time, pelvis Euler, chest Euler, head Euler, R upper/fore,
+# L upper/fore, L thigh/shin, R thigh/shin, blade, pelvis translation.
+# FK segment directions are independent key poses, not IK wrist goals.
+static func first_keys848()->Array:
+ var guard=[0.,Vector3(2,-7,0),Vector3(1,9,0),Vector3(-2,-2,0),Vector3(.22,-.92,.32),Vector3(.09,-.48,.87),Vector3(-.21,-.94,.22),Vector3(-.06,-.38,.92),Vector3(-.06,-.98,.17),Vector3(.02,-.99,-.12),Vector3(.06,-.98,-.15),Vector3(-.02,-.98,-.17),Vector3(.83,-.52,.20),Vector3(0,-.035,0)]
+ var finish=[1.,Vector3(2,-7,0),Vector3(1,9,0),Vector3(-2,-2,0),Vector3(.22,-.92,.32),Vector3(.09,-.48,.87),Vector3(-.21,-.94,.22),Vector3(-.06,-.38,.92),Vector3(-.06,-.98,.17),Vector3(.02,-.99,-.12),Vector3(.06,-.98,-.15),Vector3(-.02,-.98,-.17),Vector3(.83,-.52,.20),Vector3(0,-.035,0)]
+ return [guard,
+  [.12,Vector3(4,-15,2),Vector3(1,-13,2),Vector3(-3,27,-2),Vector3(.49,-.72,-.35),Vector3(.64,.16,.72),Vector3(-.31,-.84,.43),Vector3(.12,-.30,.94),Vector3(-.07,-.89,.44),Vector3(.04,-.95,-.30),Vector3(.06,-.97,-.19),Vector3(-.02,-.97,-.20),Vector3(.96,-.12,-.25),Vector3(.025,-.055,-.025)],
+  [.28,Vector3(4,-28,3),Vector3(-2,-25,3),Vector3(-2,48,-3),Vector3(.72,.32,-.62),Vector3(.09,.83,.55),Vector3(-.38,-.73,.57),Vector3(.08,-.18,.98),Vector3(-.07,-.85,.52),Vector3(.03,-.98,-.18),Vector3(.05,-.98,-.12),Vector3(-.02,-.97,-.21),Vector3(.54,.48,-.69),Vector3(.04,-.075,-.035)],
+  [.39,Vector3(8,-4,-1),Vector3(4,-15,1),Vector3(-5,17,0),Vector3(.53,.21,.82),Vector3(.25,.13,.96),Vector3(-.45,-.76,-.38),Vector3(-.26,-.68,.69),Vector3(-.05,-.86,.50),Vector3(.02,-.98,-.19),Vector3(.06,-.96,-.25),Vector3(-.01,-.94,-.33),Vector3(.73,.56,.39),Vector3(.005,-.065,.045)],
+  [.49,Vector3(9,22,-3),Vector3(6,21,-2),Vector3(-7,-38,3),Vector3(-.19,-.12,.97),Vector3(-.23,-.14,.96),Vector3(-.72,-.46,-.51),Vector3(-.49,-.50,-.70),Vector3(-.04,-.90,.43),Vector3(.01,-.99,-.09),Vector3(.06,-.92,-.39),Vector3(-.02,-.96,-.26),Vector3(-.35,-.34,.87),Vector3(-.045,-.045,.10)],
+  [.64,Vector3(5,34,-2),Vector3(6,31,-2),Vector3(-5,-51,3),Vector3(-.71,-.37,.60),Vector3(-.76,-.42,.47),Vector3(-.67,-.58,-.47),Vector3(-.43,-.62,-.65),Vector3(-.06,-.93,.36),Vector3(.02,-.99,-.07),Vector3(.05,-.91,-.41),Vector3(-.01,-.96,-.26),Vector3(-.88,-.47,.06),Vector3(-.065,-.05,.11)],
+  [.80,Vector3(3,30,0),Vector3(2,23,-1),Vector3(-3,-46,1),Vector3(-.55,-.63,.55),Vector3(-.72,-.48,.49),Vector3(-.48,-.85,-.21),Vector3(-.28,-.76,.58),Vector3(-.06,-.95,.30),Vector3(.02,-.99,-.08),Vector3(.05,-.93,-.36),Vector3(-.02,-.97,-.21),Vector3(-.87,-.46,-.18),Vector3(-.045,-.045,.075)],
+  [.92,Vector3(3,8,0),Vector3(1,7,0),Vector3(-2,-12,0),Vector3(.03,-.96,.24),Vector3(-.30,-.48,.82),Vector3(-.23,-.94,.22),Vector3(-.09,-.48,.86),Vector3(-.06,-.98,.19),Vector3(.02,-.99,-.10),Vector3(.06,-.97,-.19),Vector3(-.02,-.98,-.15),Vector3(.41,-.82,.39),Vector3(-.012,-.035,.025)],finish]
+
+static func first_sample848(t:float)->Array:
+ var keys=first_keys848()
+ t=clampf(t,0.0,1.0)
+ for j in range(1,keys.size()):
+  var a:Array=keys[j-1]
+  var b:Array=keys[j]
+  if t>float(b[0]): continue
+  var u=clampf((t-float(a[0]))/maxf(.001,float(b[0])-float(a[0])),0.0,1.0)
+  # Ease at the loaded pose and recovery, keep the actual strike moving.
+  if j==1 or j==2 or j>=6: u=smoothstep(0.0,1.0,u)
+  var out=[t]
+  for k in range(1,a.size()):
+   var av:Vector3=a[k]
+   var bv:Vector3=b[k]
+   out.append(av.lerp(bv,u))
+  return out
+ return keys[-1]
+
+static func anatomical848(v:Vector3,side:float)->Vector3:
+ return Vector3(v.x*side,v.y,v.z)
+
+static func fk_segment848(body:Node3D,sk:Skeleton3D,bone:int,child:int,target:Vector3):
+ var current=sk.get_bone_global_pose(child).origin-sk.get_bone_global_pose(bone).origin
+ var desired=P.world_basis839(body,sk).inverse()*target
+ P.swing839(sk,bone,current,desired,1.0)
+
+static func first_arm848(body:Node3D,sk:Skeleton3D,mp:Dictionary,pose:Array,side:float,right:bool):
+ var ids=[9,10,11] if right else [6,7,8]
+ var k=4 if right else 6
+ fk_segment848(body,sk,int(mp[ids[0]]),int(mp[ids[1]]),anatomical848(pose[k],side))
+ fk_segment848(body,sk,int(mp[ids[1]]),int(mp[ids[2]]),anatomical848(pose[k+1],side))
+
 static func action846(kind:int,variant:int,reverse:bool)->int:
  match kind:
   0: return 4 if reverse else 3
@@ -152,6 +201,8 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var p=float(state.phase)
  var active=int(state.action)>=0 and not dead
  var side:float=state.side
+ var first=active and int(state.action)==0
+ var first_pose:Array=first_sample848(p) if first else []
  var clock=float(state.clock)+dt
  state.clock=clock
  state.move=lerpf(float(state.move),moving,1.0-exp(-dt*14.0))
@@ -199,6 +250,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var rest:Dictionary=state.rest
  var pivot:Vector3=rest[1]
  var shift=Vector3(side*.008*sin(gait)*walk+side*float(a[6])*.0014*weight,-drop-fall*.97,.035*walk+thrust-fall*.18)
+ if first: shift=anatomical848(first_pose[13],side)
  # Rotate around the anatomical pelvis, rather than around the imported
  # mesh origin. Avoid the body orbiting its own feet during R.
  holder.transform=Transform3D(rotate*base.basis,pivot+rotate*(base.origin-pivot)+shift)
@@ -222,6 +274,21 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    var shoulder_yaw=side*float(a[7])*.22 if id==26 else -side*float(a[7])*.10
    var raise=clampf(float(a[2]),-.25,.45)*12.0 if id==26 and active else 0.0
    rotation846(body,sk,int(mp[id]),Vector3(0,shoulder_yaw,raise*side))
+ if first:
+  # Explicit body key poses replace the generic sine/weapon-driven torso.
+  var h:Vector3=anatomical848(first_pose[1],side)
+  var t:Vector3=anatomical848(first_pose[2],side)
+  var n:Vector3=anatomical848(first_pose[3],side)
+  # X is pitch (unchanged by anatomical mirroring); yaw/roll are mirrored.
+  h=Vector3(first_pose[1].x,float(first_pose[1].y)*side,float(first_pose[1].z)*side)
+  t=Vector3(first_pose[2].x,float(first_pose[2].y)*side,float(first_pose[2].z)*side)
+  n=Vector3(first_pose[3].x,float(first_pose[3].y)*side,float(first_pose[3].z)*side)
+  rotation846(body,sk,int(mp[1]),h)
+  rotation846(body,sk,int(mp[2]),t*.40)
+  if mp.has(29): rotation846(body,sk,int(mp[29]),t*.30)
+  rotation846(body,sk,int(mp[3]),t*.30)
+  if mp.has(4): rotation846(body,sk,int(mp[4]),n*.35)
+  rotation846(body,sk,int(mp[5]),n*.65)
  sk.force_update_all_bone_transforms()
  # Long, light running steps with phase-continuous support and swing.
  # Real speed sets stride. Ground contacts are locked for their stance,
@@ -279,7 +346,27 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    if not can_lock: foot=previous_foot.lerp(foot,1.0-exp(-dt*(44.0 if fight else 30.0)))
    foot_targets[j]=foot
    state.foot_targets847=foot_targets
-   foot846(body,sk,mp,ids,foot,pitch,s*.13)
+   if first:
+    var k=8+2*j
+    fk_segment848(body,sk,int(mp[ids[0]]),int(mp[ids[1]]),anatomical848(first_pose[k],side))
+    fk_segment848(body,sk,int(mp[ids[1]]),int(mp[ids[2]]),anatomical848(first_pose[k+1],side))
+    var fk_foot=P.body_point839(body,sk,int(mp[ids[2]]))
+    # IK is a contact correction on top of the leg pose, not its generator.
+    var corrected=fk_foot
+    if planted:
+     corrected.y=foot.y
+     corrected.x=lerpf(fk_foot.x,foot.x,.45)
+     corrected.z=lerpf(fk_foot.z,foot.z,.45)
+    elif fk_foot.y<rest[ids[2]].y-.01:
+     corrected.y=rest[ids[2]].y-.01
+    if corrected.distance_to(fk_foot)>.001:
+     P.limb839(body,sk,int(mp[ids[0]]),int(mp[ids[1]]),int(mp[ids[2]]),corrected,P.body_point839(body,sk,int(mp[ids[1]])),1.0)
+    var foot_conv=P.world_basis839(body,sk)
+    var foot_rest=sk.get_bone_global_rest(int(mp[ids[2]])).basis.orthonormalized()
+    var foot_rot=foot_conv.inverse()*Basis.from_euler(Vector3(pitch,s*.10,0))*foot_conv
+    P.set_global_basis839(sk,int(mp[ids[2]]),foot_rot*foot_rest)
+   else:
+    foot846(body,sk,mp,ids,foot,pitch,s*.13)
  # Shoulder-led IK: the authored wrist travels through a broad arc.
  # Reach is scaled to the real imported humerus + forearm, not a guessed chest offset.
  var right:Dictionary=state.hand_right
@@ -295,11 +382,15 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var stroke=smoothstep(.24,.44,p)*(1.0-smoothstep(.73,.92,p)) if is_cut else 0.0
  # Keep the elbow beneath the cutting plane; let it open during extension.
  var pole=rs+rotate*Vector3(side*.48,-.70,.16-.32*stroke)*arm_length
- P.limb839(body,sk,int(mp[9]),int(mp[10]),int(mp[11]),wrist,pole,1.0)
+ if first:
+  first_arm848(body,sk,mp,first_pose,side,true)
+ else:
+  P.limb839(body,sk,int(mp[9]),int(mp[10]),int(mp[11]),wrist,pole,1.0)
  var actual_wrist=P.body_point839(body,sk,int(mp[11]))
  var elbow=P.body_point839(body,sk,int(mp[10]))
  var forearm=P.normalized839(actual_wrist-elbow,Vector3.DOWN)
  var direction=(rotate*direction846(a,side)).normalized()
+ if first: direction=anatomical848(first_pose[12],side).normalized()
  # The blade cannot demand an impossible wrist bend. Preserve the grip
  # transverse axis while keeping the hand long axis close to the forearm.
  var dot=direction.dot(forearm)
@@ -311,7 +402,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var natural_edge=direction.cross(palm_long).normalized()
  var edge=natural_edge
  var tangent=rotate*Vector3(-side,-.2,0)
- if is_cut:
+ if is_cut and not first:
   var aa=sample846(keys,maxf(0.0,p-.012))
   var bb=sample846(keys,minf(1.0,p+.012))
   tangent=rotate*((grip846(bb,side)-grip846(aa,side))*arm_length+(direction846(bb,side)-direction846(aa,side))*1.25*scale_weapon)
@@ -345,7 +436,10 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var real_palm=actual+frame.y.normalized()*float(right.length)
  var support_palm=real_palm-direction*(.16*scale_weapon)
  var left_wrist=free.lerp(support_palm-Vector3.DOWN*float(left.length),support)
- P.limb839(body,sk,int(mp[6]),int(mp[7]),int(mp[8]),left_wrist,ls+rotate*Vector3(-side*.29,-.40,-.06),1.0)
+ if first:
+  first_arm848(body,sk,mp,first_pose,side,false)
+ else:
+  P.limb839(body,sk,int(mp[6]),int(mp[7]),int(mp[8]),left_wrist,ls+rotate*Vector3(-side*.29,-.40,-.06),1.0)
  # Free hand follows its forearm instead of reverting to bind-pose T-hand.
  var lw=P.body_point839(body,sk,int(mp[8]))
  var le=P.body_point839(body,sk,int(mp[7]))
@@ -366,7 +460,9 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   elif id in [8,11]: max_rate=780.0
   elif id in [12,13,14,15,16,17,27,28]: max_rate=850.0
   var limit=deg_to_rad(max_rate)
-  var w=minf(1.0-exp(-dt*(56.0 if id in [6,7,9,10] else 36.0)),limit*dt/maxf(.00001,angle))
+  var response=56.0 if id in [6,7,9,10] else 36.0
+  if first and id in [1,2,3,29,6,7,9,10]: response=75.0
+  var w=minf(1.0-exp(-dt*response),limit*dt/maxf(.00001,angle))
   sk.set_bone_pose_rotation(i,old.slerp(q,w).normalized())
  sk.force_update_all_bone_transforms()
  hand=sk.get_bone_global_pose(int(mp[11]))
