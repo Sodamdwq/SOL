@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.95",
+  "version": "0.8.96",
   "updates": [
     {
       "from": "0.2.0",
@@ -4961,6 +4961,36 @@
           "operation": "download",
           "source": "updates/files/0.8.95/project.godot",
           "sha256": "06505df14eeca951e2d3766bb50e97da697db665a079b9ac907d4c3080cd37dc"
+        }
+      ]
+    },
+    {
+      "from": "0.8.95",
+      "to": "0.8.96",
+      "files": [
+        {
+          "path": "scripts/akane_choreography846.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.96/scripts/akane_choreography846.gd",
+          "sha256": "10203c3c7fb70027c36e9cc662d56345559e7a3cadff9fd2ecfab5fb06190502"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.96/scripts/client_ui.gd",
+          "sha256": "f1501d67959722ee8598ccd3496f7116aa8ab17e5d89be03718d79a6ace0ad37"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.8.96/scripts/season.gd",
+          "sha256": "6c715a0aa7e36c23298c79fe72336450af6e2088016314a21f338ef52c657f68"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.8.96/project.godot",
+          "sha256": "3e56c530de416469425ab3a44f5a817a4b9579435e2e8160490283039d8c1454"
         }
       ]
     }
