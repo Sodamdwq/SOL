@@ -146,7 +146,16 @@ static func anatomical_arm875(sk:Skeleton3D,body:Node3D,upper:int,lower:int,wris
  var goal=s+axis*reach
  var pole=s+(side*.9-up*.40+front*.25)*span
  var old_hand:Basis=sk.get_bone_global_pose(wrist).basis.orthonormalized()
- P.limb839(body,sk,upper,lower,wrist,body.to_local(sk.to_global(goal)),body.to_local(sk.to_global(pole)),1.0)
+ # Solve the actual two-bone triangle at the required reach, without the
+ # older generic solver's .992 reach clamp (which cannot reach 170 degrees).
+ var bend=pole-s-axis*(pole-s).dot(axis)
+ bend=P.normalized839(bend,side)
+ var along=(a*a+reach*reach-b*b)/(2.0*reach)
+ var elbow=s+axis*along+bend*sqrt(maxf(0.0,a*a-along*along))
+ P.swing839(sk,upper,e-s,elbow-s,1.0)
+ e=sk.get_bone_global_pose(lower).origin
+ w=sk.get_bone_global_pose(wrist).origin
+ P.swing839(sk,lower,w-e,goal-e,1.0)
  # Preserve the authored sword orientation when possible, but cap actual
  # palm-to-forearm deflection to avoid a visibly broken wrist.
  var lower_dir=P.normalized839(sk.get_bone_global_pose(wrist).origin-sk.get_bone_global_pose(lower).origin,axis)
@@ -168,7 +177,9 @@ static func anatomy875(sk:Skeleton3D,body:Node3D,state:Dictionary,extend:float,f
  var front=P.normalized839(left.cross(up),Vector3.FORWARD)
  # Establish the front from the actor's body space, not the current wrist.
  var conv=P.world_basis839(body,sk)
- if (conv*front).dot(Vector3.BACK)<0.0: front=-front
+ if not state.has("front_sign875"):
+  state.front_sign875=1.0 if (conv*front).dot(Vector3.BACK)>=0.0 else -1.0
+ front*=float(state.front_sign875)
  var left_hand:Dictionary=state.hand_left
  var right_hand:Dictionary=state.hand_right
  anatomical_arm875(sk,body,int(mp[6]),int(mp[7]),int(mp[8]),left_hand,left,front,up,extend if carrier_left else 0.0,0.0 if carrier_left else free)
