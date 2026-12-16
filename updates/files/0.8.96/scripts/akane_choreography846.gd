@@ -237,8 +237,9 @@ static func grip_candidates896(body:Node3D,sk:Skeleton3D,state:Dictionary,blade:
  # Evaluate a deterministic set of contacts around the elliptical handle.
  # A socket has a real outside surface, and the fingers curl into it.
  # Choose a wrist that belongs to this shoulder and not the other arm.
- for j in range(24):
-  var theta=TAU*j/24.0
+ var count=16 if neutral else 24
+ for j in range(count):
+  var theta=TAU*float(j)/float(count)
   var radial=(blade.x*cos(theta)+blade.y*sin(theta)).normalized()
   var inward=-radial
   var long=sign_palm*inward.cross(axis).normalized()
