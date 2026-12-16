@@ -1,31 +1,43 @@
 {
-  "enabled": false,
-  "from": "0.8.74",
-  "to": "0.8.75",
+  "enabled": true,
+  "from": "0.8.79",
+  "to": "0.8.80",
   "files": [
     {
       "path": "scripts/akane_choreography846.gd",
       "operation": "download",
-      "source": "updates/files/0.8.75/scripts/akane_choreography846.gd",
-      "sha256": "108366975ad309f0cb9157b0a4c1965b1bdaae143ee10fca1d5080068b2149be"
+      "source": "updates/files/0.8.80/scripts/akane_choreography846.gd",
+      "sha256": "f6d1d8ecce95710b3b1f31f8dcd1f65c081c59d8bc390342aee3feb91e49fc8d"
+    },
+    {
+      "path": "scripts/akane_rig836.gd",
+      "operation": "download",
+      "source": "updates/files/0.8.80/scripts/akane_rig836.gd",
+      "sha256": "908b33521ddef6365ede3a26f4ab65cc7d86a698940ff2d132b6a7480f864e45"
+    },
+    {
+      "path": "scripts/animation_qa844.gd",
+      "operation": "download",
+      "source": "updates/files/0.8.80/scripts/animation_qa844.gd",
+      "sha256": "6e885bae8e6a25df8a387b59dea42f556b3007c54ae2581462ab3fbc08a10aa3"
     },
     {
       "path": "project.godot",
       "operation": "download",
-      "source": "updates/files/0.8.75/project.godot",
-      "sha256": "1235c509cea8f4edd984cc31d2172747472c3bf7ff9916d39837bc6f51ef2879"
+      "source": "updates/files/0.8.80/project.godot",
+      "sha256": "64e8783e3e4c7d2fcfe2700a0f9ff5c03abfd87b59830c94893ed83f5e8d2a5b"
     },
     {
       "path": "scripts/season.gd",
       "operation": "download",
-      "source": "updates/files/0.8.75/scripts/season.gd",
-      "sha256": "bdfc398d367d58e3f67821e16c5bc93d5634016622fb1f24094216a20d593edc"
+      "source": "updates/files/0.8.80/scripts/season.gd",
+      "sha256": "8a2be2a646964e9e7402c3c52a7018ff844296f31c958a21f6f87e714c42342c"
     },
     {
       "path": "scripts/client_ui.gd",
       "operation": "download",
-      "source": "updates/files/0.8.75/scripts/client_ui.gd",
-      "sha256": "7faf2d6db64404ad641636d7b8f99987c0240a70b70be15a415ae36ee1842d69"
+      "source": "updates/files/0.8.80/scripts/client_ui.gd",
+      "sha256": "e5d0af809ec2de330372cf74e15e9ceefe3f707cd7722c1233e3f1eaab1e5abf"
     }
   ]
 }
