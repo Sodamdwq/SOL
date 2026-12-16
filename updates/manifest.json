@@ -3399,7 +3399,7 @@
         {
           "path": "scripts/animation_qa844.gd",
           "operation": "download",
-          "source": "qa/variants/round14/animation_qa844.gd",
+          "source": "updates/files/0.8.48/scripts/animation_qa844.gd",
           "sha256": "7765fab65577b55c381ec882874c26c15d88936a5f79f6d4f1094da7f19340c1"
         }
       ]
