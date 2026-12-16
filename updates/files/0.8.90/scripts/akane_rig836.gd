@@ -503,8 +503,8 @@ static func quality_geometry886(h:Array):
    var x=(j-1.5)*.022
    var finger=V.box(hand,Vector3(x,-.077,.028),Vector3(.019,.042,.023),dark)
    finger.rotation.x=-.22
-  var thumb=V.box(hand,Vector3(-side*.045,-.036,.030),Vector3(.026,.057,.028),leather)
-  thumb.rotation.z=-side*.26
+  var thumb=V.box(hand,Vector3(.045,-.036,.030),Vector3(.026,.057,.028),leather)
+  thumb.rotation.z=-.26
  # Slim, connected trousers and boots. No separate knee balls.
  for i in [12,15]:
   var thigh:Node3D=h[i]
