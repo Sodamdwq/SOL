@@ -296,8 +296,8 @@ static func panel886(n:Node3D,rows:Array,tint:Color,lining:Color)->void:
 # Classic 0.8.87: cohesive faceted armor and fitted textile surfaces.
 # Face markings follow the surface rather than floating as spheres.
 const FACE887=[
- [-.062,.026,.027,.090],[-.054,.065,.051,.077],[-.037,.106,.082,.054],
- [-.010,.127,.111,.038],[.035,.146,.135,.020],[.081,.161,.148,.015],
+ [-.052,.028,.031,.082],[-.043,.067,.056,.069],[-.023,.108,.086,.047],
+ [.009,.131,.116,.031],[.046,.149,.137,.019],[.081,.161,.148,.015],
  [.127,.168,.154,.014],[.166,.169,.153,.008],[.225,.172,.150,0],
  [.282,.159,.132,0],[.333,.118,.106,0],[.366,.062,.057,0],[.382,.003,.004,0]
 ]
@@ -306,7 +306,7 @@ const FACE887=[
 static func face_relief890(x:float,y:float)->float:
  var nose=.020*exp(-pow(x/.025,2.0)-pow((y-.103)/.048,2.0))
  var tip=.008*exp(-pow(x/.029,2.0)-pow((y-.083)/.021,2.0))
- var lips=.005*exp(-pow(x/.047,2.0)-pow((y-.015)/.018,2.0))
+ var lips=.005*exp(-pow(x/.047,2.0)-pow((y-.048)/.018,2.0))
  return nose+tip+lips
 
 static func face_mesh890(n:Node3D,c:Color):
@@ -331,7 +331,7 @@ static func face_mesh890(n:Node3D,c:Color):
    var e=b+count
    for ix in [a,b,d,b,e,d]: st.add_index(ix)
  var bottom=rows*count
- st.add_vertex(Vector3(0,-.064,.090))
+ st.add_vertex(Vector3(0,-.054,.082))
  st.add_vertex(Vector3(0,.383,0))
  for j in range(count):
   var k=(j+1)%count
@@ -375,8 +375,8 @@ static func face_patch887(n:Node3D,points:Array,c:Color,offset:float=.0025):
  mi.material_override=mat
 
 static func eye887(n:Node3D,side:float):
- var x=side*.071
- var y=.172
+ var x=side*.073
+ var y=.179
  # Almond outline with angular corners, then iris and highlights.
  var outline=[Vector2(x-side*.049,y-.004),Vector2(x-side*.029,y+.015),Vector2(x+side*.014,y+.019),Vector2(x+side*.047,y+.008),Vector2(x+side*.025,y-.014),Vector2(x-side*.022,y-.014)]
  face_patch887(n,outline,Color("3a2b39"),.003)
@@ -387,13 +387,13 @@ static func eye887(n:Node3D,side:float):
   var pts=[]
   var cx=x-side*.003 if j<2 else x-side*.009
   var cy=y if j<2 else y+.006
-  var rx=[.017,.007,.004][j]
-  var ry=[.016,.012,.004][j]
+  var rx=[.019,.008,.004][j]
+  var ry=[.017,.013,.004][j]
   for i in range(16):
    var a=TAU*i/16.0
    pts.append(Vector2(cx+cos(a)*rx,cy+sin(a)*ry))
-  face_patch887(n,pts,[Color("a74055"),Color("2a202b"),Color("fff7ec")][j],.007+.0015*j)
- face_patch887(n,[Vector2(x-.046,y+.051),Vector2(x-.014,y+.059),Vector2(x+.022,y+.057),Vector2(x+.047,y+.049),Vector2(x+.020,y+.052),Vector2(x-.013,y+.054)],Color("787183"),.003)
+  face_patch887(n,pts,[Color("b8404b"),Color("321a27"),Color("fff7ec")][j],.007+.0015*j)
+ face_patch887(n,[Vector2(x-.046,y+.051),Vector2(x-.014,y+.059),Vector2(x+.022,y+.057),Vector2(x+.047,y+.049),Vector2(x+.020,y+.052),Vector2(x-.013,y+.054)],Color("9991a4"),.003)
 
 # Beveled polygon plate: flat quadrilateral/triangular faces, not an
 # ellipsoid. The front outline is expressed in local XYZ bone space.
@@ -425,17 +425,17 @@ static func plate887(n:Node3D,outline:Array,tint:Color,edge:Color,depth:float=.0
  ri.material_override=rm
 
 static func quality_geometry886(h:Array):
- var cloth=Color("272732")
+ var cloth=Color("24212d")
  var dark=Color("191b24")
  var leather=Color("24212b")
- var red=Color("a82d43")
- var red_dark=Color("702238")
+ var red=Color("c52e47")
+ var red_dark=Color("85213a")
  var metal=Color("444754")
  var edge=Color("757785")
- var brass=Color("b8a17a")
+ var brass=Color("c4a274")
  var pale=Color("e6bfae")
- var hair=Color("cbd0df")
- var hair_dark=Color("a0a9c0")
+ var hair=Color("ded9e8")
+ var hair_dark=Color("aaa3be")
  var pelvis:Node3D=h[1]
  loft886(pelvis,[[-.16,.162,.127],[-.09,.203,.157],[.035,.211,.164],[.125,.178,.137],[.19,.162,.131]],cloth,24)
  loft886(pelvis,[[.019,.211,.168],[.069,.220,.177],[.112,.211,.169],[.154,.189,.153]],red_dark,24)
@@ -446,13 +446,18 @@ static func quality_geometry886(h:Array):
  var waist:Node3D=h[2]
  loft886(waist,[[-.15,.178,.140],[-.055,.170,.135],[.035,.158,.128],[.14,.176,.14],[.26,.213,.15],[.30,.218,.15]],cloth,24)
  var chest:Node3D=h[3]
- loft886(chest,[[-.19,.194,.142],[-.10,.210,.154],[.02,.227,.171],[.105,.219,.157],[.165,.180,.126],[.218,.111,.095],[.255,.084,.079]],cloth,28)
- # Two flat folding lapels with one coherent edge line.
- panel886(chest,[[-.089,.225,.105,.044],[-.085,.145,.158,.046],[-.027,.055,.181,.046],[.080,-.14,.159,.038]],red,red_dark)
- panel886(chest,[[.087,.225,.105,.031],[.080,.145,.160,.031],[.027,.055,.186,.030],[-.077,-.14,.163,.028]],Color("a6a3a6"),dark)
- # Crossed wrap seam continues to the obi, not ornamental random plates.
- panel886(waist,[[.10,.23,.145,.021],[.055,.11,.140,.025],[-.033,.02,.137,.026],[-.10,-.10,.145,.024]],red_dark,red)
- loft886(chest,[[.18,.108,.096],[.246,.105,.091]],dark,20)
+ loft886(chest,[[-.19,.194,.142],[-.10,.210,.154],[.02,.227,.171],[.105,.219,.157],[.165,.180,.126],[.218,.111,.095],[.255,.084,.079]],pale,32)
+ loft886(chest,[[-.19,.199,.147],[-.10,.215,.159],[.02,.231,.176],[.076,.226,.164],[.097,.215,.155]],cloth,32)
+ # Asymmetric neck wrap: covered sword-arm shoulder and exposed opposite
+ # shoulder. The portrait shows a black off-shoulder sleeve with red trim.
+ panel886(chest,[[-.093,.223,.107,.043],[-.113,.155,.149,.067],[-.097,.080,.174,.082],[-.020,-.13,.168,.076]],cloth,red_dark)
+ panel886(chest,[[-.061,.224,.116,.017],[-.055,.157,.166,.019],[.012,.080,.187,.019],[.072,-.13,.171,.018]],red,red_dark)
+ panel886(chest,[[.15,.100,.119,.043],[.104,.079,.161,.059],[.045,.026,.180,.054],[-.025,-.14,.161,.051]],cloth,red)
+ loft886(chest,[[.209,.098,.089],[.254,.099,.090]],dark,24)
+ loft886(chest,[[.233,.101,.092],[.245,.101,.092]],brass,24,.35,.55)
+ plate887(chest,[Vector3(-.027,.212,.100),Vector3(.027,.212,.100),Vector3(.019,.245,.095),Vector3(-.019,.245,.095)],brass,red_dark,.009)
+ # Fine red wrap seam runs into the obi.
+ panel886(waist,[[.088,.23,.145,.015],[.052,.11,.140,.018],[-.027,.02,.137,.019],[-.10,-.10,.145,.018]],red_dark,red)
  loft886(h[4],[[-.11,.085,.080],[.010,.073,.069],[.095,.072,.072],[.158,.087,.084]],pale,24)
  var head:Node3D=h[5]
  face_mesh890(head,pale)
@@ -462,36 +467,51 @@ static func quality_geometry886(h:Array):
   eye887(head,side)
  # Small nose ridge and mouth are shallow face-conforming facets.
  # Nose is sculpted into the face; the lower lip lies above the chin.
- face_patch887(head,[Vector2(-.027,.015),Vector2(-.010,.019),Vector2(0,.017),Vector2(.010,.019),Vector2(.027,.015),Vector2(.010,.012),Vector2(-.010,.012)],Color("9d626a"),.0028)
- face_patch887(head,[Vector2(-.016,.009),Vector2(0,.005),Vector2(.016,.009),Vector2(0,.011)],Color("dba795"),.0027)
+ face_patch887(head,[Vector2(-.026,.048),Vector2(-.010,.052),Vector2(0,.050),Vector2(.010,.052),Vector2(.026,.048),Vector2(.010,.045),Vector2(-.010,.045)],Color("9d626a"),.0028)
+ face_patch887(head,[Vector2(-.016,.042),Vector2(0,.038),Vector2(.016,.042),Vector2(0,.044)],Color("dba795"),.0027)
  # A continuous sculpted cap rather than a stack of bright spheres.
- loft886(head,[[.205,.168,.142,-.018],[.255,.184,.163,-.023],[.303,.170,.148,-.024],[.352,.121,.105,-.024],[.389,.046,.05,-.020],[.398,.002,.003,-.018]],hair,32)
+ loft886(head,[[.198,.173,.145,-.024],[.255,.184,.164,-.028],[.303,.173,.153,-.028],[.352,.125,.110,-.027],[.389,.052,.052,-.026],[.402,.002,.003,-.022]],hair,36)
  for j in range(7):
   var x=(j-3)*.042
-  var tip=Vector3(x+.035,.228+.030*absf(x)/.13+.018*cos(j*.9),.144-absf(x)*.16)
-  lock886(head,Vector3(x*.60-.036,.365,.031),Vector3(x*.85-.025,.350,.103),Vector3(x+.024,.286,.169),tip,.038,.013,hair if j%3!=0 else Color("bac3d6"),15,7)
+  var tip=Vector3(x+.037,.200+.047*absf(x)/.13+.023*cos(j*.90),.160-absf(x)*.22)
+  lock886(head,Vector3(x*.62-.043,.378,.021),Vector3(x*.88-.030,.365,.119),Vector3(x+.024,.291,.184),tip,.043,.012,hair if j%3!=0 else Color("c6bfd5"),17,8)
  for side in [-1,1]:
   for j in range(3):
    var z=-.025-j*.043
-   lock886(head,Vector3(side*(.112+j*.014),.327,z),Vector3(side*.182,.25,z+.014),Vector3(side*.180,.105,z+.016),Vector3(side*(.155+j*.01),-.006-j*.023,z-.02),.039,.025,hair if j!=2 else hair_dark,16,8)
+   lock886(head,Vector3(side*(.112+j*.014),.327,z),Vector3(side*.182,.25,z+.014),Vector3(side*.180,.105,z+.016),Vector3(side*(.148+j*.012),-.056-j*.037,z-.02),.039,.025,hair if j!=2 else hair_dark,16,8)
   lock886(head,Vector3(side*.05,.362,-.06),Vector3(side*.11,.28,-.15),Vector3(side*.143,.14,-.176),Vector3(side*.13,.049,-.128),.068,.035,hair_dark,16,10)
- # One continuous swept ponytail, independent of the side locks.
+ # Portrait silhouette: high, long silver ponytail, red silk bow and
+ # dark floral hairpin. Hair is swept back in multiple flat-tapered locks.
  var pony:Node3D=h[18]
- loft886(pony,[[-.026,.060,.057],[.017,.075,.066],[.054,.057,.051]],red_dark,12)
- for j in range(6):
-  var x=(j-2.5)*.028
-  lock886(pony,Vector3(x*.8,.014,-.025),Vector3(x*1.5,.008,-.20),Vector3(x*1.32,-.22,-.27),Vector3(x*.29,-.55,-.18),.045,.031,hair if j%3!=0 else hair_dark,24,8)
+ loft886(pony,[[-.035,.065,.061],[.008,.080,.070],[.048,.058,.052]],red_dark,16)
+ for j in range(9):
+  var x=(j-4)*.024
+  var spread=x*1.80
+  lock886(pony,Vector3(x*.55,.014,-.014),Vector3(spread,.04,-.19),Vector3(spread*1.09,-.31,-.40),Vector3(x*.61,-.74-absf(x)*.45,-.26),.040,.025,hair if j%3!=0 else hair_dark,28,9)
+ # Folded ribbon loops and two long pointed ends.
+ for side in [-1,1]:
+  panel886(pony,[[side*.02,.026,.054,.018],[side*.092,.067,.058,.041],[side*.161,.078,.043,.042],[side*.189,.032,.028,.012]],red,red_dark)
+  panel886(pony,[[side*.03,.015,.060,.018],[side*.065,-.071,.045,.024],[side*.095,-.189,.008,.024],[side*.162,-.326,-.063,.004]],red,red_dark)
+ # Small layered red blossom at the side of the tie, with a gold center.
+ for j in range(5):
+  var angle=TAU*j/5.0
+  var c=Vector3(-.056,.039,.087)
+  var d=Vector3(cos(angle),sin(angle),0)
+  var t=Vector3(-d.y,d.x,0)
+  plate887(pony,[c+d*.012+t*.009,c+d*.054+t*.020,c+d*.070,c+d*.054-t*.020,c+d*.012-t*.009],red,red_dark,.005)
+ plate887(pony,[Vector3(-.068,.030,.098),Vector3(-.043,.030,.098),Vector3(-.043,.047,.098),Vector3(-.068,.047,.098)],brass,red_dark,.004)
  # Fitted continuous sleeves and forearms, with beveled armor faces.
  for i in [6,9]:
   var side=-1.0 if i==6 else 1.0
   var upper:Node3D=h[i]
-  # Asymmetric lightweight shoulder armor; opposite sleeve is plain cloth.
+  # Black sleeve with crimson seam on the covered arm; low sleeve edge
+  # starts below the uncovered shoulder on the opposite arm.
   if i==6:
-   for j in range(3):
-    var y=.038-j*.046
-    plate887(upper,[Vector3(-.091,y+.041,.059),Vector3(.068,y+.040,.065),Vector3(.088,y-.018,.076),Vector3(.049,y-.041,.082),Vector3(-.061,y-.041,.081),Vector3(-.100,y-.014,.065)],red_dark if j==0 else metal,red_dark,.014)
+   plate887(upper,[Vector3(-.068,.034,.074),Vector3(.063,.034,.074),Vector3(.075,-.030,.079),Vector3(.053,-.060,.079),Vector3(-.059,-.060,.079),Vector3(-.078,-.026,.075)],cloth,red_dark,.008)
   else:
-   loft886(upper,[[-.16,.084,.080],[-.135,.086,.083]],red_dark,20)
+   loft886(upper,[[-.116,.083,.079],[-.094,.086,.081]],red,24)
+   # tiny embroidered diamond on the black sleeve, matching portrait.
+   plate887(upper,[Vector3(0,-.144,.080),Vector3(.023,-.174,.078),Vector3(0,-.204,.078),Vector3(-.023,-.174,.078)],red,red_dark,.003)
   var fore:Node3D=h[i+1]
   plate887(fore,[Vector3(-.055,-.247,.062),Vector3(.055,-.247,.062),Vector3(.075,-.067,.072),Vector3(.039,-.023,.074),Vector3(-.039,-.023,.074),Vector3(-.075,-.067,.072)],metal,edge,.016)
   plate887(fore,[Vector3(-.056,-.248,.075),Vector3(.056,-.248,.075),Vector3(.058,-.220,.078),Vector3(-.058,-.220,.078)],red_dark,brass,.007)
