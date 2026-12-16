@@ -154,12 +154,12 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    state.recovery870=0.0
   target=sample870(str(action),phase)
   var entry:Dictionary=state.get("entry870",last)
-  target=blend870(entry,target,smoothstep(0.0,.30,phase))
+  target=blend870(entry,target,smoothstep(0.0,.36,phase))
   state.name=LABELS[action]
   state.phase=phase
  elif old_action>=0:
   state.recovery_entry870=last
-  state.recovery_duration870=.38 if old_action in [0,1] else (.53 if old_action in [6,7,8] else .44)
+  state.recovery_duration870=.58 if old_action in [0,1] else (.73 if old_action in [6,7,8] else .65)
   state.recovery_complete875=float(state.game_p)>.80
   state.recovery870=float(state.recovery_duration870)
   state.recovery_action870=old_action
@@ -173,7 +173,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   # A transition between explicit joint poses, never a wrist target.
   if bool(state.get("recovery_complete875",false)):
    var authored_return=sample870("return"+str(int(state.recovery_action870)),u)
-   authored_return=blend870(recover_from,authored_return,smoothstep(0.0,.14,u))
+   authored_return=blend870(recover_from,authored_return,smoothstep(0.0,.27,u))
    target=blend870(authored_return,target,smoothstep(.80,1.0,u)*smoothstep(.05,.8,float(state.move)))
   else:
    target=blend870(recover_from,target,smoothstep(.05,1.0,u))
@@ -203,8 +203,12 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var signed_free=clampf(float(target.free),-1.0,1.0)
  var free_left=maxf(0.0,signed_free)
  var free_right=maxf(0.0,-signed_free)
- P.grip839(sk,right,lerpf(lerpf(.91,.20,free_right),.15,release))
- P.grip839(sk,left,lerpf(lerpf(.91,.20,free_left),.15,release))
+ # Approach the handle with an open palm; close only near the contact
+ # key, over a finite interval. Preserve a firm grip in the carrying hand.
+ var open_right=smoothstep(.015,.46,free_right)
+ var open_left=smoothstep(.015,.46,free_left)
+ P.grip839(sk,right,lerpf(lerpf(.91,.15,open_right),.15,release))
+ P.grip839(sk,left,lerpf(lerpf(.91,.15,open_left),.15,release))
  sk.force_update_all_bone_transforms()
  # Sword is a rigid attachment to the right palm, not an IK goal. Its
  # other grip is authored into the left arm's clip. No bone is adjusted
@@ -238,7 +242,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var ly=s25*lrad-c25*lframe.z
  var left_blade=Basis(lx,ly,lz).orthonormalized()
  var left_origin=palm_l+left_blade.z*(.235*scale_weapon)
- var handover=smoothstep(0.0,.24,free_right)
+ var handover=smoothstep(.015,.20,free_right)
  blade=Basis(blade.get_rotation_quaternion().slerp(left_blade.get_rotation_quaternion(),handover))
  origin=origin.lerp(left_origin,handover)
  if release>0.0:
@@ -255,8 +259,8 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  state.support_release877=absf(signed_free)
  state.release_left879=free_left
  state.release_right879=free_right
- state.grip=lerpf(.91,.20,free_right)
- state.off=lerpf(.91,.20,free_left)
+ state.grip=lerpf(.91,.15,open_right)
+ state.off=lerpf(.91,.15,open_left)
  state.backend870="FK_KEYFRAMES"
  m.authored846=state
  return true
