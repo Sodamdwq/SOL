@@ -119,6 +119,37 @@ static func first_keys848()->Array:
   [.80,Vector3(3,30,0),Vector3(2,23,-1),Vector3(-3,-46,1),Vector3(-.55,-.63,.55),Vector3(-.72,-.48,.49),Vector3(-.48,-.85,-.21),Vector3(-.28,-.76,.58),Vector3(-.06,-.95,.30),Vector3(.02,-.99,-.08),Vector3(.05,-.93,-.36),Vector3(-.02,-.97,-.21),Vector3(-.87,-.46,-.18),Vector3(-.045,-.045,.075)],
   [.92,Vector3(3,8,0),Vector3(1,7,0),Vector3(-2,-12,0),Vector3(.03,-.96,.24),Vector3(-.30,-.48,.82),Vector3(-.23,-.94,.22),Vector3(-.09,-.48,.86),Vector3(-.06,-.98,.19),Vector3(.02,-.99,-.10),Vector3(.06,-.97,-.19),Vector3(-.02,-.98,-.15),Vector3(.41,-.82,.39),Vector3(-.012,-.035,.025)],finish]
 
+# Independent contact choreography in units of the imported leg length.
+# Each foot has an authored stance, step, plant, and recovery.
+# The pelvis follows the support transfer rather than wobbling on the spot.
+static func first_step849(t:float,j:int)->Vector3:
+ var keys:Array
+ if j==0:
+  keys=[[0.,Vector3(-.09,0,.14)],[.10,Vector3(-.09,0,.14)],[.19,Vector3(-.12,.13,.29)],[.28,Vector3(-.15,.10,.46)],[.36,Vector3(-.14,0,.57)],[.75,Vector3(-.14,0,.57)],[.85,Vector3(-.12,.09,.39)],[1.,Vector3(-.09,0,.14)]]
+ else:
+  keys=[[0.,Vector3(.09,0,-.18)],[.28,Vector3(.09,0,-.18)],[.49,Vector3(.09,.025,-.18)],[.64,Vector3(.09,.055,-.13)],[.75,Vector3(.09,.08,-.06)],[.87,Vector3(.09,0,-.18)],[1.,Vector3(.09,0,-.18)]]
+ for j2 in range(1,keys.size()):
+  var a:Array=keys[j2-1]
+  var b:Array=keys[j2]
+  if t>float(b[0]): continue
+  var av:Vector3=a[1]
+  var bv:Vector3=b[1]
+  var u=smoothstep(0.,1.,clampf((t-float(a[0]))/maxf(.001,float(b[0])-float(a[0])),0.,1.))
+  return av.lerp(bv,u)
+ return keys[-1][1]
+
+static func first_pelvis849(t:float)->Vector3:
+ var keys=[[0.,Vector3(.015,-.075,-.025)],[.16,Vector3(.075,-.16,-.085)],[.28,Vector3(.045,-.145,-.035)],[.39,Vector3(-.035,-.11,.16)],[.49,Vector3(-.085,-.16,.28)],[.64,Vector3(-.10,-.17,.33)],[.76,Vector3(-.065,-.14,.27)],[.88,Vector3(-.025,-.085,.08)],[1.,Vector3(.015,-.075,-.025)]]
+ for j in range(1,keys.size()):
+  var a:Array=keys[j-1]
+  var b:Array=keys[j]
+  if t>float(b[0]): continue
+  var av:Vector3=a[1]
+  var bv:Vector3=b[1]
+  var u=smoothstep(0.,1.,clampf((t-float(a[0]))/maxf(.001,float(b[0])-float(a[0])),0.,1.))
+  return av.lerp(bv,u)
+ return keys[-1][1]
+
 static func first_sample848(t:float)->Array:
  var keys=first_keys848()
  t=clampf(t,0.0,1.0)
@@ -250,7 +281,9 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var rest:Dictionary=state.rest
  var pivot:Vector3=rest[1]
  var shift=Vector3(side*.008*sin(gait)*walk+side*float(a[6])*.0014*weight,-drop-fall*.97,.035*walk+thrust-fall*.18)
- if first: shift=anatomical848(first_pose[13],side)
+ if first:
+  var support_length:float=rest[12].distance_to(rest[13])+rest[13].distance_to(rest[14])
+  shift=anatomical848(first_pelvis849(p),side)*support_length
  # Rotate around the anatomical pelvis, rather than around the imported
  # mesh origin. Avoid the body orbiting its own feet during R.
  holder.transform=Transform3D(rotate*base.basis,pivot+rotate*(base.origin-pivot)+shift)
@@ -327,6 +360,10 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    planted=int(state.action) in [0,1,2,3,4] and walk<.18 and (p<.76 if j!=lead else p>=.32 and p<.76)
   var anchors:Dictionary=state.foot_anchors
   var last_stance:Dictionary=state.get("last_stance847",{})
+  if first:
+   foot=rest[ids[2]]+anatomical848(first_step849(p,j),side)*leg_length
+   planted=(p>=.36 and p<=.75) if j==0 else p<=.28
+   pitch=0.0 if j==0 else .24*smoothstep(.30,.60,p)*(1.0-smoothstep(.75,.95,p))
   var can_lock=((walk>.22 and stance and (not fight or (recovery and combat_blend<.35))) or planted) and speed<10.0 and not dead
   if can_lock:
    if not bool(last_stance.get(j,false)) or not anchors.has(j):
@@ -343,24 +380,17 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   else:
    var foot_targets:Dictionary=state.get("foot_targets847",{})
    var previous_foot:Vector3=foot_targets.get(j,foot)
-   if not can_lock: foot=previous_foot.lerp(foot,1.0-exp(-dt*(44.0 if fight else 30.0)))
+   if not can_lock and not first: foot=previous_foot.lerp(foot,1.0-exp(-dt*(44.0 if fight else 30.0)))
    foot_targets[j]=foot
    state.foot_targets847=foot_targets
    if first:
     var k=8+2*j
     fk_segment848(body,sk,int(mp[ids[0]]),int(mp[ids[1]]),anatomical848(first_pose[k],side))
     fk_segment848(body,sk,int(mp[ids[1]]),int(mp[ids[2]]),anatomical848(first_pose[k+1],side))
-    var fk_foot=P.body_point839(body,sk,int(mp[ids[2]]))
-    # IK is a contact correction on top of the leg pose, not its generator.
-    var corrected=fk_foot
-    if planted:
-     corrected.y=foot.y
-     corrected.x=lerpf(fk_foot.x,foot.x,.45)
-     corrected.z=lerpf(fk_foot.z,foot.z,.45)
-    elif fk_foot.y<rest[ids[2]].y-.01:
-     corrected.y=rest[ids[2]].y-.01
-    if corrected.distance_to(fk_foot)>.001:
-     P.limb839(body,sk,int(mp[ids[0]]),int(mp[ids[1]]),int(mp[ids[2]]),corrected,P.body_point839(body,sk,int(mp[ids[1]])),1.0)
+    # Preserve the authored knee bend, but solve exactly to the independently
+    # animated footprint. This prevents the old FK/IK blend erasing the step.
+    var knee=P.body_point839(body,sk,int(mp[ids[1]]))
+    P.limb839(body,sk,int(mp[ids[0]]),int(mp[ids[1]]),int(mp[ids[2]]),foot,knee,1.0)
     var foot_conv=P.world_basis839(body,sk)
     var foot_rest=sk.get_bone_global_rest(int(mp[ids[2]])).basis.orthonormalized()
     var foot_rot=foot_conv.inverse()*Basis.from_euler(Vector3(pitch,s*.10,0))*foot_conv
@@ -461,7 +491,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   elif id in [12,13,14,15,16,17,27,28]: max_rate=850.0
   var limit=deg_to_rad(max_rate)
   var response=56.0 if id in [6,7,9,10] else 36.0
-  if first and id in [1,2,3,29,6,7,9,10]: response=75.0
+  if first and id in [1,2,3,29,6,7,9,10,12,13,14,15,16,17]: response=80.0
   var w=minf(1.0-exp(-dt*response),limit*dt/maxf(.00001,angle))
   sk.set_bone_pose_rotation(i,old.slerp(q,w).normalized())
  sk.force_update_all_bone_transforms()
