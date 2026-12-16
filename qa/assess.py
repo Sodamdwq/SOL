@@ -17,10 +17,10 @@ try:
     if not report.get("completed"): failures.append("QA did not complete")
     if not report.get("imported_glb"): failures.append("Character GLB missing; fallback model not valid for approval")
     if report.get("motion_banks") != 0: failures.append("Unexpected external animation bank")
-    if len(report.get("cases", [])) != 10: failures.append("Expected all 10 cases")
+    if len(report.get("cases", [])) != 12: failures.append("Expected all 12 cases")
     frames = list((root / "frames").glob("*/*.png"))
     sheets = list((root / "sheets").glob("*.png"))
-    if len(frames) != report.get("captured_frames") or len(sheets) != 40:
+    if len(frames) != report.get("captured_frames") or len(sheets) != 48:
         failures.append("Capture count incomplete")
     summary["png_frames"] = len(frames)
     summary["contact_sheets"] = len(sheets)
