@@ -7,7 +7,7 @@
       "path": "scripts/akane_choreography846.gd",
       "operation": "download",
       "source": "qa/variants/round11/akane_choreography846.gd",
-      "sha256": "f7381ff55bd7be1e47fc68589cfb2db08281808f1346fa11c015a1915c940192"
+      "sha256": "89ed58aae27f1c6701e0a69bbe98578d7e239ee36483d9e68bea4d542aa13775"
     },
     {
       "path": "project.godot",
