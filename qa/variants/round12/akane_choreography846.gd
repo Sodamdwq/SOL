@@ -188,7 +188,7 @@ static func first_arm848(body:Node3D,sk:Skeleton3D,mp:Dictionary,pose:Array,side
 # Hand-authored silhouette keys: t, hips, chest, head, right wrist,
 # right elbow pole, left wrist, left elbow pole, blade, root, left/right foot.
 # Positions in anatomical body coordinates, scaled to imported limb lengths.
-const CUT_12851=VARIANT
+const CUT_VARIANT851=12
 static func authored_keys851(action:int)->Array:
  var guard=[0.,Vector3(4,-10,0),Vector3(3,5,0),Vector3(-3,5,0),Vector3(.23,-.84,.28),Vector3(.55,-.65,-.10),Vector3(-.20,-.86,.24),Vector3(-.52,-.64,-.10),Vector3(.48,-.82,.28),Vector3(0,-.10,0),Vector3(-.12,0,.16),Vector3(.12,0,-.18)]
  var finish=guard.duplicate()
