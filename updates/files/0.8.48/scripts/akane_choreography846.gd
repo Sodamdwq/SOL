@@ -108,16 +108,19 @@ static func foot846(body:Node3D,sk:Skeleton3D,mp:Dictionary,ids:Array,target:Vec
 # L upper/fore, L thigh/shin, R thigh/shin, blade, pelvis translation.
 # FK segment directions are independent key poses, not IK wrist goals.
 static func first_keys848()->Array:
- var guard=[0.,Vector3(2,-7,0),Vector3(1,9,0),Vector3(-2,-2,0),Vector3(.22,-.92,.32),Vector3(.09,-.48,.87),Vector3(-.21,-.94,.22),Vector3(-.06,-.38,.92),Vector3(-.06,-.98,.17),Vector3(.02,-.99,-.12),Vector3(.06,-.98,-.15),Vector3(-.02,-.98,-.17),Vector3(.83,-.52,.20),Vector3(0,-.035,0)]
- var finish=[1.,Vector3(2,-7,0),Vector3(1,9,0),Vector3(-2,-2,0),Vector3(.22,-.92,.32),Vector3(.09,-.48,.87),Vector3(-.21,-.94,.22),Vector3(-.06,-.38,.92),Vector3(-.06,-.98,.17),Vector3(.02,-.99,-.12),Vector3(.06,-.98,-.15),Vector3(-.02,-.98,-.17),Vector3(.83,-.52,.20),Vector3(0,-.035,0)]
+ # Reference silhouettes: low relaxed guard, deep diagonal load, sword behind
+ # shoulder with the free arm leading, full extension, long follow-through.
+ var guard=[0.,Vector3(4,-10,-2),Vector3(4,8,2),Vector3(-5,2,0),Vector3(.20,-.97,.12),Vector3(.05,-.88,.47),Vector3(-.17,-.98,.08),Vector3(-.04,-.87,.48),Vector3(-.12,-.91,.40),Vector3(.01,-.97,-.22),Vector3(.10,-.96,-.24),Vector3(-.01,-.99,-.10),Vector3(.44,-.83,.34),Vector3.ZERO]
+ var finish=guard.duplicate()
+ finish[0]=1.
  return [guard,
-  [.12,Vector3(4,-15,2),Vector3(1,-13,2),Vector3(-3,27,-2),Vector3(.49,-.72,-.35),Vector3(.64,.16,.72),Vector3(-.31,-.84,.43),Vector3(.12,-.30,.94),Vector3(-.07,-.89,.44),Vector3(.04,-.95,-.30),Vector3(.06,-.97,-.19),Vector3(-.02,-.97,-.20),Vector3(.96,-.12,-.25),Vector3(.025,-.055,-.025)],
-  [.28,Vector3(4,-28,3),Vector3(-2,-25,3),Vector3(-2,48,-3),Vector3(.72,.32,-.62),Vector3(.09,.83,.55),Vector3(-.38,-.73,.57),Vector3(.08,-.18,.98),Vector3(-.07,-.85,.52),Vector3(.03,-.98,-.18),Vector3(.05,-.98,-.12),Vector3(-.02,-.97,-.21),Vector3(.54,.48,-.69),Vector3(.04,-.075,-.035)],
-  [.39,Vector3(8,-4,-1),Vector3(4,-15,1),Vector3(-5,17,0),Vector3(.53,.21,.82),Vector3(.25,.13,.96),Vector3(-.45,-.76,-.38),Vector3(-.26,-.68,.69),Vector3(-.05,-.86,.50),Vector3(.02,-.98,-.19),Vector3(.06,-.96,-.25),Vector3(-.01,-.94,-.33),Vector3(.73,.56,.39),Vector3(.005,-.065,.045)],
-  [.49,Vector3(9,22,-3),Vector3(6,21,-2),Vector3(-7,-38,3),Vector3(-.19,-.12,.97),Vector3(-.23,-.14,.96),Vector3(-.72,-.46,-.51),Vector3(-.49,-.50,-.70),Vector3(-.04,-.90,.43),Vector3(.01,-.99,-.09),Vector3(.06,-.92,-.39),Vector3(-.02,-.96,-.26),Vector3(-.35,-.34,.87),Vector3(-.045,-.045,.10)],
-  [.64,Vector3(5,34,-2),Vector3(6,31,-2),Vector3(-5,-51,3),Vector3(-.71,-.37,.60),Vector3(-.76,-.42,.47),Vector3(-.67,-.58,-.47),Vector3(-.43,-.62,-.65),Vector3(-.06,-.93,.36),Vector3(.02,-.99,-.07),Vector3(.05,-.91,-.41),Vector3(-.01,-.96,-.26),Vector3(-.88,-.47,.06),Vector3(-.065,-.05,.11)],
-  [.80,Vector3(3,30,0),Vector3(2,23,-1),Vector3(-3,-46,1),Vector3(-.55,-.63,.55),Vector3(-.72,-.48,.49),Vector3(-.48,-.85,-.21),Vector3(-.28,-.76,.58),Vector3(-.06,-.95,.30),Vector3(.02,-.99,-.08),Vector3(.05,-.93,-.36),Vector3(-.02,-.97,-.21),Vector3(-.87,-.46,-.18),Vector3(-.045,-.045,.075)],
-  [.92,Vector3(3,8,0),Vector3(1,7,0),Vector3(-2,-12,0),Vector3(.03,-.96,.24),Vector3(-.30,-.48,.82),Vector3(-.23,-.94,.22),Vector3(-.09,-.48,.86),Vector3(-.06,-.98,.19),Vector3(.02,-.99,-.10),Vector3(.06,-.97,-.19),Vector3(-.02,-.98,-.15),Vector3(.41,-.82,.39),Vector3(-.012,-.035,.025)],finish]
+  [.10,Vector3(9,-24,6),Vector3(12,-22,5),Vector3(-8,39,-6),Vector3(.30,-.93,.22),Vector3(-.22,-.73,.65),Vector3(-.62,-.48,-.62),Vector3(-.35,-.38,-.85),Vector3(-.13,-.72,.68),Vector3(.01,-.96,-.28),Vector3(.14,-.91,-.39),Vector3(-.02,-.98,-.19),Vector3(.23,-.92,.32),Vector3.ZERO],
+  [.25,Vector3(12,-35,6),Vector3(9,-37,4),Vector3(-9,62,-4),Vector3(.67,.16,-.73),Vector3(.32,.55,-.76),Vector3(-.44,-.55,.71),Vector3(.02,.13,.99),Vector3(-.15,-.73,.66),Vector3(.02,-.97,-.23),Vector3(.13,-.94,-.31),Vector3(-.02,-.97,-.20),Vector3(-.08,.47,-.88),Vector3.ZERO],
+  [.34,Vector3(13,-14,1),Vector3(12,-28,3),Vector3(-10,38,-3),Vector3(.72,.15,-.67),Vector3(.36,.60,.71),Vector3(-.41,-.45,.79),Vector3(-.18,-.13,.98),Vector3(-.13,-.78,.61),Vector3(.01,-.98,-.20),Vector3(.10,-.89,-.45),Vector3(-.02,-.96,-.27),Vector3(.61,.63,-.48),Vector3.ZERO],
+  [.43,Vector3(17,19,-5),Vector3(14,10,-4),Vector3(-12,-24,3),Vector3(.44,-.03,.90),Vector3(.17,-.08,.98),Vector3(-.80,-.45,-.40),Vector3(-.42,-.55,-.72),Vector3(-.13,-.79,.59),Vector3(.02,-.99,-.12),Vector3(.10,-.82,-.56),Vector3(-.02,-.95,-.31),Vector3(.58,-.42,.70),Vector3.ZERO],
+  [.54,Vector3(18,39,-7),Vector3(11,38,-5),Vector3(-14,-65,5),Vector3(-.57,-.28,.77),Vector3(-.64,-.30,.70),Vector3(-.68,-.40,-.62),Vector3(-.52,-.44,-.73),Vector3(-.14,-.80,.58),Vector3(.02,-.99,-.11),Vector3(.12,-.81,-.57),Vector3(-.02,-.94,-.34),Vector3(-.84,-.43,.33),Vector3.ZERO],
+  [.70,Vector3(12,45,-6),Vector3(8,37,-5),Vector3(-9,-70,4),Vector3(-.88,-.43,.18),Vector3(-.91,-.40,.10),Vector3(-.66,-.60,-.45),Vector3(-.38,-.58,-.72),Vector3(-.12,-.83,.54),Vector3(.02,-.99,-.09),Vector3(.11,-.82,-.56),Vector3(-.02,-.95,-.30),Vector3(-.94,-.34,-.05),Vector3.ZERO],
+  [.83,Vector3(9,27,-3),Vector3(5,20,-2),Vector3(-7,-42,2),Vector3(-.65,-.75,.10),Vector3(-.71,-.66,.25),Vector3(-.27,-.91,.31),Vector3(-.06,-.73,.68),Vector3(-.12,-.89,.44),Vector3(.02,-.98,-.18),Vector3(.10,-.91,-.40),Vector3(-.02,-.98,-.17),Vector3(-.59,-.77,.24),Vector3.ZERO],finish]
 
 # Independent contact choreography in units of the imported leg length.
 # Each foot has an authored stance, step, plant, and recovery.
@@ -125,9 +128,9 @@ static func first_keys848()->Array:
 static func first_step849(t:float,j:int)->Vector3:
  var keys:Array
  if j==0:
-  keys=[[0.,Vector3(-.09,0,.14)],[.10,Vector3(-.09,0,.14)],[.19,Vector3(-.12,.13,.29)],[.28,Vector3(-.15,.10,.46)],[.36,Vector3(-.14,0,.57)],[.75,Vector3(-.14,0,.57)],[.85,Vector3(-.12,.09,.39)],[1.,Vector3(-.09,0,.14)]]
+  keys=[[0.,Vector3(-.18,0,.19)],[.10,Vector3(-.18,0,.19)],[.18,Vector3(-.23,.10,.35)],[.26,Vector3(-.25,.06,.53)],[.32,Vector3(-.25,0,.62)],[.78,Vector3(-.25,0,.62)],[.88,Vector3(-.21,.085,.37)],[1.,Vector3(-.18,0,.19)]]
  else:
-  keys=[[0.,Vector3(.09,0,-.18)],[.28,Vector3(.09,0,-.18)],[.49,Vector3(.09,.025,-.18)],[.64,Vector3(.09,.055,-.13)],[.75,Vector3(.09,.08,-.06)],[.87,Vector3(.09,0,-.18)],[1.,Vector3(.09,0,-.18)]]
+  keys=[[0.,Vector3(.18,0,-.22)],[.34,Vector3(.18,0,-.22)],[.49,Vector3(.20,.035,-.29)],[.66,Vector3(.20,.045,-.29)],[.79,Vector3(.20,.045,-.29)],[.90,Vector3(.18,0,-.22)],[1.,Vector3(.18,0,-.22)]]
  for j2 in range(1,keys.size()):
   var a:Array=keys[j2-1]
   var b:Array=keys[j2]
@@ -139,7 +142,7 @@ static func first_step849(t:float,j:int)->Vector3:
  return keys[-1][1]
 
 static func first_pelvis849(t:float)->Vector3:
- var keys=[[0.,Vector3(.015,-.075,-.025)],[.16,Vector3(.075,-.16,-.085)],[.28,Vector3(.045,-.145,-.035)],[.39,Vector3(-.035,-.11,.16)],[.49,Vector3(-.085,-.16,.28)],[.64,Vector3(-.10,-.17,.33)],[.76,Vector3(-.065,-.14,.27)],[.88,Vector3(-.025,-.085,.08)],[1.,Vector3(.015,-.075,-.025)]]
+ var keys=[[0.,Vector3(.015,-.10,-.015)],[.10,Vector3(.11,-.22,-.105)],[.25,Vector3(.09,-.24,-.055)],[.34,Vector3(-.035,-.19,.12)],[.43,Vector3(-.16,-.20,.29)],[.54,Vector3(-.19,-.25,.36)],[.70,Vector3(-.17,-.24,.39)],[.83,Vector3(-.10,-.17,.25)],[1.,Vector3(.015,-.10,-.015)]]
  for j in range(1,keys.size()):
   var a:Array=keys[j-1]
   var b:Array=keys[j]
@@ -159,7 +162,7 @@ static func first_sample848(t:float)->Array:
   if t>float(b[0]): continue
   var u=clampf((t-float(a[0]))/maxf(.001,float(b[0])-float(a[0])),0.0,1.0)
   # Ease at the loaded pose and recovery, keep the actual strike moving.
-  if j==1 or j==2 or j>=6: u=smoothstep(0.0,1.0,u)
+  if j==1 or j==2 or j>=7: u=smoothstep(0.0,1.0,u)
   var out=[t]
   for k in range(1,a.size()):
    var av:Vector3=a[k]
@@ -213,6 +216,8 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  if restarted:
   state.entry_pose=state.get("key",keys846(-1)[0]).duplicate()
   state.entry_time=0.0
+  state.foot_anchors.clear()
+  state.last_stance847={}
  if kind>=0 and not dead:
   state.action=action
   # The actual attack portion occupies 78%; retain visual-only recovery.
@@ -238,6 +243,9 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  state.clock=clock
  state.move=lerpf(float(state.move),moving,1.0-exp(-dt*14.0))
  var walk=float(state.move)
+ # Match idle silhouette to the attack's opening pose, without freezing running.
+ var low_guard=not active and not dead and walk<.12
+ if low_guard: first_pose=first_sample848(0.0)
  var world_pos=body.global_position
  var old_pos:Vector3=state.get("last_root847",world_pos)
  var measured=(world_pos-old_pos)/dt
@@ -281,9 +289,12 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var rest:Dictionary=state.rest
  var pivot:Vector3=rest[1]
  var shift=Vector3(side*.008*sin(gait)*walk+side*float(a[6])*.0014*weight,-drop-fall*.97,.035*walk+thrust-fall*.18)
- if first:
+ if first or low_guard:
   var support_length:float=rest[12].distance_to(rest[13])+rest[13].distance_to(rest[14])
-  shift=anatomical848(first_pelvis849(p),side)*support_length
+  shift=anatomical848(first_pelvis849(p if first else 0.0),side)*support_length
+  var previous_shift:Vector3=state.get("pose_shift850",shift)
+  shift=previous_shift.lerp(shift,1.0-exp(-dt*48.0))
+ state.pose_shift850=shift
  # Rotate around the anatomical pelvis, rather than around the imported
  # mesh origin. Avoid the body orbiting its own feet during R.
  holder.transform=Transform3D(rotate*base.basis,pivot+rotate*(base.origin-pivot)+shift)
@@ -307,7 +318,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    var shoulder_yaw=side*float(a[7])*.22 if id==26 else -side*float(a[7])*.10
    var raise=clampf(float(a[2]),-.25,.45)*12.0 if id==26 and active else 0.0
    rotation846(body,sk,int(mp[id]),Vector3(0,shoulder_yaw,raise*side))
- if first:
+ if first or low_guard:
   # Explicit body key poses replace the generic sine/weapon-driven torso.
   var h:Vector3=anatomical848(first_pose[1],side)
   var t:Vector3=anatomical848(first_pose[2],side)
@@ -360,10 +371,11 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    planted=int(state.action) in [0,1,2,3,4] and walk<.18 and (p<.76 if j!=lead else p>=.32 and p<.76)
   var anchors:Dictionary=state.foot_anchors
   var last_stance:Dictionary=state.get("last_stance847",{})
-  if first:
-   foot=rest[ids[2]]+anatomical848(first_step849(p,j),side)*leg_length
-   planted=(p>=.36 and p<=.75) if j==0 else p<=.28
-   pitch=0.0 if j==0 else .24*smoothstep(.30,.60,p)*(1.0-smoothstep(.75,.95,p))
+  if first or low_guard:
+   var step_phase=p if first else 0.0
+   foot=rest[ids[2]]+anatomical848(first_step849(step_phase,j),side)*leg_length
+   planted=((p>=.32 and p<=.78) if j==0 else p<=.34) if first else false
+   pitch=0.0 if j==0 else .26*smoothstep(.34,.60,step_phase)*(1.0-smoothstep(.79,.95,step_phase))
   var can_lock=((walk>.22 and stance and (not fight or (recovery and combat_blend<.35))) or planted) and speed<10.0 and not dead
   if can_lock:
    if not bool(last_stance.get(j,false)) or not anchors.has(j):
@@ -383,7 +395,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    if not can_lock and not first: foot=previous_foot.lerp(foot,1.0-exp(-dt*(44.0 if fight else 30.0)))
    foot_targets[j]=foot
    state.foot_targets847=foot_targets
-   if first:
+   if first or low_guard:
     var k=8+2*j
     fk_segment848(body,sk,int(mp[ids[0]]),int(mp[ids[1]]),anatomical848(first_pose[k],side))
     fk_segment848(body,sk,int(mp[ids[1]]),int(mp[ids[2]]),anatomical848(first_pose[k+1],side))
@@ -412,7 +424,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var stroke=smoothstep(.24,.44,p)*(1.0-smoothstep(.73,.92,p)) if is_cut else 0.0
  # Keep the elbow beneath the cutting plane; let it open during extension.
  var pole=rs+rotate*Vector3(side*.48,-.70,.16-.32*stroke)*arm_length
- if first:
+ if first or low_guard:
   first_arm848(body,sk,mp,first_pose,side,true)
  else:
   P.limb839(body,sk,int(mp[9]),int(mp[10]),int(mp[11]),wrist,pole,1.0)
@@ -420,7 +432,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var elbow=P.body_point839(body,sk,int(mp[10]))
  var forearm=P.normalized839(actual_wrist-elbow,Vector3.DOWN)
  var direction=(rotate*direction846(a,side)).normalized()
- if first: direction=anatomical848(first_pose[12],side).normalized()
+ if first or low_guard: direction=anatomical848(first_pose[12],side).normalized()
  # The blade cannot demand an impossible wrist bend. Preserve the grip
  # transverse axis while keeping the hand long axis close to the forearm.
  var dot=direction.dot(forearm)
@@ -466,7 +478,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var real_palm=actual+frame.y.normalized()*float(right.length)
  var support_palm=real_palm-direction*(.16*scale_weapon)
  var left_wrist=free.lerp(support_palm-Vector3.DOWN*float(left.length),support)
- if first:
+ if first or low_guard:
   first_arm848(body,sk,mp,first_pose,side,false)
  else:
   P.limb839(body,sk,int(mp[6]),int(mp[7]),int(mp[8]),left_wrist,ls+rotate*Vector3(-side*.29,-.40,-.06),1.0)
@@ -477,7 +489,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var lx=P.normalized839(rotate*Vector3(-side,0,0)-ll*ll.dot(rotate*Vector3(-side,0,0)),Vector3.RIGHT)
  var lframe=Basis(lx,ll,lx.cross(ll).normalized()).orthonormalized()
  P.set_global_basis839(sk,int(mp[8]),P.world_basis839(body,sk).inverse()*lframe*left.frame.inverse())
- if support>.05: P.aim_hand839(body,sk,int(mp[8]),int(mp[7]),left,blade,support,-1.0)
+ if support>.05 and not first and not low_guard: P.aim_hand839(body,sk,int(mp[8]),int(mp[7]),left,blade,support,-1.0)
  # Filter every controlled local joint, including the death transition.
  for id in mp:
   var i:int=mp[id]
@@ -491,7 +503,7 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   elif id in [12,13,14,15,16,17,27,28]: max_rate=850.0
   var limit=deg_to_rad(max_rate)
   var response=56.0 if id in [6,7,9,10] else 36.0
-  if first and id in [1,2,3,29,6,7,9,10,12,13,14,15,16,17]: response=80.0
+  if first and id in [1,2,3,29,6,7,9,10,12,13,14,15,16,17]: response=90.0
   var w=minf(1.0-exp(-dt*response),limit*dt/maxf(.00001,angle))
   sk.set_bone_pose_rotation(i,old.slerp(q,w).normalized())
  sk.force_update_all_bone_transforms()
