@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.8.99",
+  "version": "0.9.0",
   "updates": [
     {
       "from": "0.2.0",
@@ -5099,6 +5099,36 @@
           "operation": "download",
           "source": "updates/files/0.8.99/project.godot",
           "sha256": "43c8334044819ba842e18b0531b3f81f84f4693f5532ade89c337a8725670dea"
+        }
+      ]
+    },
+    {
+      "from": "0.8.99",
+      "to": "0.9.0",
+      "files": [
+        {
+          "path": "scripts/akane_mesh837.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.0/scripts/akane_mesh837.gd",
+          "sha256": "decabc8e19c30e24dc5dc306179f100e6c330cb73265693790f3fbd284ba8509"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.0/scripts/client_ui.gd",
+          "sha256": "b2e5b597f0970d751495e0cda89eb8ebdb9bb26729495c5e064ede531bf48846"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.0/scripts/season.gd",
+          "sha256": "71d52f2513d63217ecb6ecd34e2148ee7b31b2906fe67564760dd3894951f6ee"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.0/project.godot",
+          "sha256": "4828dff03947d7bcfdb47d953c6b85a48897a4cc374b211bb7596bd59256e253"
         }
       ]
     }
