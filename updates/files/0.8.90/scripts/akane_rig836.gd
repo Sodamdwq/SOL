@@ -296,9 +296,9 @@ static func panel886(n:Node3D,rows:Array,tint:Color,lining:Color)->void:
 # Classic 0.8.87: cohesive faceted armor and fitted textile surfaces.
 # Face markings follow the surface rather than floating as spheres.
 const FACE887=[
- [-.092,.031,.033,.106],[-.082,.060,.055,.088],[-.057,.095,.084,.063],
+ [-.097,.025,.024,.119],[-.088,.063,.047,.099],[-.061,.104,.077,.069],
  [-.019,.123,.111,.046],[.029,.146,.135,.027],[.081,.161,.148,.015],
- [.127,.170,.154,.008],[.166,.172,.154,.003],[.225,.172,.150,0],
+ [.127,.168,.154,.014],[.166,.169,.153,.008],[.225,.172,.150,0],
  [.282,.159,.132,0],[.333,.118,.106,0],[.366,.062,.057,0],[.382,.003,.004,0]
 ]
 
@@ -330,6 +330,12 @@ static func face_mesh890(n:Node3D,c:Color):
    var d=a+count
    var e=b+count
    for ix in [a,b,d,b,e,d]: st.add_index(ix)
+ var bottom=rows*count
+ st.add_vertex(Vector3(0,-.100,.118))
+ st.add_vertex(Vector3(0,.383,0))
+ for j in range(count):
+  var k=(j+1)%count
+  for ix in [bottom,k,j,bottom+1,(rows-1)*count+j,(rows-1)*count+k]: st.add_index(ix)
  st.generate_normals()
  shape886(n,st.commit(),Vector3.ZERO,c,0.0,.85)
 
@@ -344,7 +350,8 @@ static func face_front887(x:float,y:float)->float:
  var w=lerpf(float(row[1]),float(next[1]),t)
  var d=lerpf(float(row[2]),float(next[2]),t)
  var z=lerpf(float(row[3]),float(next[3]),t)
- return z+d*sqrt(maxf(0.0,1.0-pow(x/maxf(.001,w),2.0)))+face_relief890(x,y)
+ var front=sqrt(maxf(0.0,1.0-pow(x/maxf(.001,w),2.0)))
+ return z+d*front+face_relief890(x,y)*pow(front,3.0)
 
 static func face_patch887(n:Node3D,points:Array,c:Color,offset:float=.0025):
  # Tessellated into triangles so the eye follows the head curvature.
@@ -354,7 +361,12 @@ static func face_patch887(n:Node3D,points:Array,c:Color,offset:float=.0025):
  for p in points: center+=p
  center/=float(points.size())
  for i in range(points.size()):
-  for p in [center,points[i],points[(i+1)%points.size()]]:
+  var a:Vector2=points[i]
+  var b:Vector2=points[(i+1)%points.size()]
+  var ab=(a+b)*.5
+  var ca=(center+a)*.5
+  var cb=(center+b)*.5
+  for p in [center,ca,cb,ca,a,ab,cb,ab,b,ca,ab,cb]:
    st.add_vertex(Vector3(p.x,p.y,face_front887(p.x,p.y)+offset))
  st.generate_normals()
  var mi=shape886(n,st.commit(),Vector3.ZERO,c,0.0,.83)
@@ -364,9 +376,9 @@ static func face_patch887(n:Node3D,points:Array,c:Color,offset:float=.0025):
 
 static func eye887(n:Node3D,side:float):
  var x=side*.071
- var y=.164
+ var y=.167
  # Almond outline with angular corners, then iris and highlights.
- var outline=[Vector2(x-.051,y-.004),Vector2(x-.031,y+.017),Vector2(x+.020,y+.020),Vector2(x+.049,y+.003),Vector2(x+.026,y-.014),Vector2(x-.024,y-.014)]
+ var outline=[Vector2(x-side*.048,y-.003),Vector2(x-side*.029,y+.013),Vector2(x+side*.014,y+.018),Vector2(x+side*.046,y+.009),Vector2(x+side*.027,y-.010),Vector2(x-side*.023,y-.013)]
  face_patch887(n,outline,Color("3a2b39"),.003)
  var inner=[]
  for p in outline: inner.append(Vector2(x,y)+ (p-Vector2(x,y))*.80)
@@ -375,8 +387,8 @@ static func eye887(n:Node3D,side:float):
   var pts=[]
   var cx=x-side*.003 if j<2 else x-side*.009
   var cy=y if j<2 else y+.006
-  var rx=[.017,.007,.004][j]
-  var ry=[.014,.011,.004][j]
+  var rx=[.016,.0065,.0038][j]
+  var ry=[.015,.011,.0038][j]
   for i in range(16):
    var a=TAU*i/16.0
    pts.append(Vector2(cx+cos(a)*rx,cy+sin(a)*ry))
@@ -434,14 +446,14 @@ static func quality_geometry886(h:Array):
  var waist:Node3D=h[2]
  loft886(waist,[[-.15,.178,.140],[-.055,.170,.135],[.035,.158,.128],[.14,.176,.14],[.26,.213,.15],[.30,.218,.15]],cloth,24)
  var chest:Node3D=h[3]
- loft886(chest,[[-.17,.211,.148],[-.08,.223,.163],[.02,.238,.175],[.11,.230,.157],[.17,.19,.127],[.22,.113,.097],[.26,.084,.079]],cloth,28)
+ loft886(chest,[[-.19,.194,.142],[-.10,.210,.154],[.02,.227,.171],[.105,.219,.157],[.165,.180,.126],[.218,.111,.095],[.255,.084,.079]],cloth,28)
  # Two flat folding lapels with one coherent edge line.
  panel886(chest,[[-.089,.225,.105,.044],[-.085,.145,.158,.046],[-.027,.055,.181,.046],[.080,-.14,.159,.038]],red,red_dark)
  panel886(chest,[[.087,.225,.105,.031],[.080,.145,.160,.031],[.027,.055,.186,.030],[-.077,-.14,.163,.028]],Color("a6a3a6"),dark)
  # Crossed wrap seam continues to the obi, not ornamental random plates.
  panel886(waist,[[.10,.23,.145,.021],[.055,.11,.140,.025],[-.033,.02,.137,.026],[-.10,-.10,.145,.024]],red_dark,red)
  loft886(chest,[[.18,.108,.096],[.246,.105,.091]],dark,20)
- loft886(h[4],[[-.10,.082,.078],[.010,.077,.073],[.105,.080,.076],[.155,.089,.084]],pale,24)
+ loft886(h[4],[[-.11,.085,.080],[.010,.073,.069],[.095,.072,.072],[.158,.087,.084]],pale,24)
  var head:Node3D=h[5]
  face_mesh890(head,pale)
  for side in [-1,1]:
@@ -450,12 +462,14 @@ static func quality_geometry886(h:Array):
   eye887(head,side)
  # Small nose ridge and mouth are shallow face-conforming facets.
  # Nose is sculpted into the face; the lower lip lies above the chin.
- face_patch887(head,[Vector2(-.027,.012),Vector2(-.010,.018),Vector2(.010,.018),Vector2(.027,.012),Vector2(.010,.009),Vector2(-.010,.009)],Color("a66e78"),.003)
+ face_patch887(head,[Vector2(-.027,.015),Vector2(-.010,.019),Vector2(0,.017),Vector2(.010,.019),Vector2(.027,.015),Vector2(.010,.012),Vector2(-.010,.012)],Color("9d626a"),.0028)
+ face_patch887(head,[Vector2(-.016,.009),Vector2(0,.005),Vector2(.016,.009),Vector2(0,.011)],Color("dba795"),.0027)
  # A continuous sculpted cap rather than a stack of bright spheres.
  loft886(head,[[.205,.168,.142,-.018],[.255,.184,.163,-.023],[.303,.170,.148,-.024],[.352,.121,.105,-.024],[.389,.046,.05,-.020],[.398,.002,.003,-.018]],hair,32)
  for j in range(7):
-  var x=(j-3)*.043
-  lock886(head,Vector3(x*.50-.024,.369,.043),Vector3(x*.82-.011,.345,.115),Vector3(x+.03,.288,.159),Vector3(x+.045,.216+.048*absf(x)/.13,.139-absf(x)*.15),.040,.017,hair if j%3!=0 else Color("b6bfd2"),16,8)
+  var x=(j-3)*.042
+  var tip=Vector3(x+.035,.228+.030*absf(x)/.13+.018*cos(j*.9),.144-absf(x)*.16)
+  lock886(head,Vector3(x*.60-.036,.365,.031),Vector3(x*.85-.025,.350,.103),Vector3(x+.024,.286,.169),tip,.038,.013,hair if j%3!=0 else Color("bac3d6"),15,7)
  for side in [-1,1]:
   for j in range(3):
    var z=-.025-j*.043
@@ -463,7 +477,7 @@ static func quality_geometry886(h:Array):
   lock886(head,Vector3(side*.05,.362,-.06),Vector3(side*.11,.28,-.15),Vector3(side*.143,.14,-.176),Vector3(side*.13,.049,-.128),.068,.035,hair_dark,16,10)
  # One continuous swept ponytail, independent of the side locks.
  var pony:Node3D=h[18]
- loft886(pony,[[-.026,.070,.065],[.017,.083,.077],[.054,.059,.055]],red_dark,12)
+ loft886(pony,[[-.026,.060,.057],[.017,.075,.066],[.054,.057,.051]],red_dark,12)
  for j in range(6):
   var x=(j-2.5)*.028
   lock886(pony,Vector3(x*.8,.014,-.025),Vector3(x*1.5,.008,-.20),Vector3(x*1.32,-.22,-.27),Vector3(x*.29,-.55,-.18),.045,.031,hair if j%3!=0 else hair_dark,24,8)
@@ -471,7 +485,7 @@ static func quality_geometry886(h:Array):
  for i in [6,9]:
   var side=-1.0 if i==6 else 1.0
   var upper:Node3D=h[i]
-  loft886(upper,[[-.345,.068,.065],[-.29,.073,.070],[-.19,.080,.077],[-.07,.087,.083],[.026,.091,.085],[.078,.065,.063]],cloth,24)
+  loft886(upper,[[-.365,.065,.063],[-.29,.071,.070],[-.19,.077,.076],[-.07,.083,.081],[.026,.095,.090],[.090,.076,.073]],cloth,24)
   # Asymmetric lightweight shoulder armor; opposite sleeve is plain cloth.
   if i==6:
    for j in range(3):
@@ -480,7 +494,7 @@ static func quality_geometry886(h:Array):
   else:
    loft886(upper,[[-.16,.084,.080],[-.135,.086,.083]],red_dark,20)
   var fore:Node3D=h[i+1]
-  loft886(fore,[[-.306,.056,.058],[-.25,.062,.064],[-.16,.075,.073],[-.065,.080,.078],[.045,.071,.068]],leather,24)
+  loft886(fore,[[-.315,.052,.055],[-.25,.060,.063],[-.16,.071,.070],[-.065,.075,.074],[.066,.068,.066]],leather,24)
   plate887(fore,[Vector3(-.055,-.247,.062),Vector3(.055,-.247,.062),Vector3(.075,-.067,.072),Vector3(.039,-.023,.074),Vector3(-.039,-.023,.074),Vector3(-.075,-.067,.072)],metal,edge,.016)
   plate887(fore,[Vector3(-.056,-.248,.075),Vector3(.056,-.248,.075),Vector3(.058,-.220,.078),Vector3(-.058,-.220,.078)],red_dark,brass,.007)
   var hand:Node3D=h[i+2]
@@ -494,9 +508,9 @@ static func quality_geometry886(h:Array):
  # Slim, connected trousers and boots. No separate knee balls.
  for i in [12,15]:
   var thigh:Node3D=h[i]
-  loft886(thigh,[[-.465,.075,.078],[-.36,.092,.091],[-.23,.107,.103],[-.09,.119,.112],[.07,.128,.119]],cloth,24)
+  loft886(thigh,[[-.475,.073,.077],[-.36,.087,.089],[-.23,.101,.101],[-.09,.112,.110],[.086,.122,.117]],cloth,24)
   var shin:Node3D=h[i+1]
-  loft886(shin,[[-.42,.074,.080],[-.33,.081,.087],[-.22,.090,.094],[-.10,.096,.103],[.01,.081,.084],[.055,.074,.077]],leather,24)
+  loft886(shin,[[-.435,.070,.077],[-.33,.077,.084],[-.22,.085,.093],[-.10,.090,.097],[.01,.079,.081],[.075,.073,.077]],leather,24)
   # Slim shin wrap, with one restrained guard and no mechanical knee balls.
   plate887(shin,[Vector3(-.053,-.049,.096),Vector3(.053,-.049,.096),Vector3(.050,-.254,.096),Vector3(0,-.30,.088),Vector3(-.050,-.254,.096)],metal,red_dark,.009)
   loft886(shin,[[-.32,.085,.091],[-.297,.087,.094]],red_dark,20)
