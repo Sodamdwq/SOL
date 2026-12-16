@@ -338,6 +338,8 @@ static func install837(m:Dictionary)->bool:
  var classic=int(m.get("akane_skin884",1))==0
  var extra:Array=[]
  if classic: extra=classic_outfit884(body,sk,meshes)
+ m.skin_outfit884=extra.size()
+ m.skin_id884=0 if classic else 1
  var mats:Array=[]
  for item in meshes+extra:
   var mi:MeshInstance3D=item
