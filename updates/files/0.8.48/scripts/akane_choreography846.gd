@@ -27,7 +27,8 @@ static func initialize(m:Dictionary)->Dictionary:
  var left=P.hand_info839(body,sk,int(mp[8]),int(mp[7]))
  var side=signf(pts[9].x-pts[6].x)
  if is_zero_approx(side): side=-1.0
- var state={"map":mp,"rest":pts,"hand_right":right,"hand_left":left,"side":side,"clock":0.0,"kind":-99,"phase":0.0,"action":0,"angles":{},"foot_anchors":{},"move":0.0,"turn":0.0,"fall":0.0}
+ var rest_conv=P.world_basis839(body,sk).inverse()
+ var state={"rest_forward853":rest_conv*Vector3.FORWARD,"bend853":{},"map":mp,"rest":pts,"hand_right":right,"hand_left":left,"side":side,"clock":0.0,"kind":-99,"phase":0.0,"action":0,"angles":{},"foot_anchors":{},"move":0.0,"turn":0.0,"fall":0.0}
  return state
 
 static func rotation846(body:Node3D,sk:Skeleton3D,idx:int,degrees:Vector3):
@@ -37,15 +38,87 @@ static func rotation846(body:Node3D,sk:Skeleton3D,idx:int,degrees:Vector3):
  var a=rest.inverse()*conv.inverse()*Basis.from_euler(degrees*PI/180.0)*conv*rest
  sk.set_bone_pose_rotation(idx,q*a.get_rotation_quaternion())
 
-static func foot846(body:Node3D,sk:Skeleton3D,mp:Dictionary,ids:Array,target:Vector3,pitch:float,yaw:float):
+# Transport the actual bend plane between frames instead of using a
+# shortest-arc swing from T-pose every frame (which flips near antipodes).
+static func segment_frame853(axis:Vector3,normal:Vector3)->Basis:
+ var x=P.normalized839(axis,Vector3.RIGHT)
+ var z=P.normalized839(normal-x*normal.dot(x),Vector3.FORWARD)
+ var y=z.cross(x).normalized()
+ return Basis(x,y,x.cross(y).normalized()).orthonormalized()
+
+static func stable_limb853(body:Node3D,sk:Skeleton3D,state:Dictionary,a:int,b:int,c:int,target:Vector3,pole:Vector3,dt:float):
+ var r0=sk.get_bone_global_rest(a)
+ var r1=sk.get_bone_global_rest(b)
+ var r2=sk.get_bone_global_rest(c)
+ var ra=r1.origin-r0.origin
+ var rb=r2.origin-r1.origin
+ var l1=ra.length()
+ var l2=rb.length()
+ if minf(l1,l2)<.0001: return
+ var p=sk.get_bone_global_pose(a).origin
+ var goal=P.local_point839(body,sk,target)
+ var axis=P.normalized839(goal-p,ra)
+ var d=clampf(p.distance_to(goal),absf(l1-l2)+.002,(l1+l2)*.975)
+ var end=p+axis*d
+ var desired=P.local_point839(body,sk,pole)-p
+ desired-=axis*desired.dot(axis)
+ if desired.length_squared()<.000001: desired=axis.cross(Vector3.UP)
+ if desired.length_squared()<.000001: desired=axis.cross(Vector3.RIGHT)
+ desired=desired.normalized()
+ var bends:Dictionary=state.bend853
+ var conv=P.world_basis839(body,sk)
+ var prior_body:Vector3=bends.get(a,conv*desired)
+ var prior=conv.inverse()*prior_body
+ prior-=axis*prior.dot(axis)
+ if prior.length_squared()<.00001: prior=desired
+ prior=prior.normalized()
+ var angle=prior.signed_angle_to(desired,axis)
+ var max_turn=dt*deg_to_rad(580.0)
+ var bend=prior.rotated(axis,clampf(angle,-max_turn,max_turn)).normalized()
+ bends[a]=conv*bend
+ var along=(l1*l1+d*d-l2*l2)/(2.0*d)
+ var elbow=p+axis*along+bend*sqrt(maxf(0.0,l1*l1-along*along))
+ var normal=axis.cross(bend).normalized()
+ var rest_normal=ra.cross(rb)
+ if rest_normal.length_squared()<.000001:
+  var fwd:Vector3=state.rest_forward853
+  rest_normal=ra.cross(fwd)
+ if rest_normal.length_squared()<.000001: rest_normal=ra.cross(Vector3.UP)
+ rest_normal=rest_normal.normalized()
+ var upper=segment_frame853(elbow-p,normal)*segment_frame853(ra,rest_normal).inverse()*r0.basis.orthonormalized()
+ var lower=segment_frame853(end-elbow,normal)*segment_frame853(rb,rest_normal).inverse()*r1.basis.orthonormalized()
+ P.set_global_basis839(sk,a,upper)
+ P.set_global_basis839(sk,b,lower)
+
+static func floor853(body:Node3D,sk:Skeleton3D,holder:Node3D,mp:Dictionary,weapon:Node3D,state:Dictionary,dt:float,dead:bool):
+ # Contact proxies for heels/toes and body segments. Only correct
+ # penetration; keep a supported final rest and avoid floor oscillation.
+ var min_y=INF
+ var ids=[14,17,27,28]
+ if dead: ids+=[1,3,5,6,9,12,13,15,16]
+ for id in ids:
+  if not mp.has(id): continue
+  var p=P.body_point839(body,sk,int(mp[id]))
+  var radius=.008 if id in [27,28] else (.075 if id in [14,17] else (.14 if id in [1,3,5] else .075))
+  min_y=minf(min_y,p.y-radius)
+ var target=maxf(0.0,-min_y) if is_finite(min_y) else 0.0
+ var old=float(state.get("floor853",0.0))
+ var dy=maxf(target,lerpf(old,target,1.0-exp(-dt*12.0)))
+ state.floor853=dy
+ holder.position.y+=dy
+ weapon.position.y+=dy
+ if state.has("tip847"): state.tip847=body.to_global(body.to_local(state.tip847)+Vector3.UP*dy)
+ sk.force_update_all_bone_transforms()
+
+static func foot846(body:Node3D,sk:Skeleton3D,mp:Dictionary,ids:Array,target:Vector3,pitch:float,yaw:float,state:Dictionary,dt:float,turn:Basis):
  var a:int=mp[ids[0]]
  var b:int=mp[ids[1]]
  var c:int=mp[ids[2]]
  var hip=P.body_point839(body,sk,a)
- P.limb839(body,sk,a,b,c,target,hip+Vector3(0,-.4,.70),1.0)
+ stable_limb853(body,sk,state,a,b,c,target,hip+turn*Vector3(0,-.30,.85),dt)
  var conv=P.world_basis839(body,sk)
  var rest=sk.get_bone_global_rest(c).basis.orthonormalized()
- var rot=conv.inverse()*Basis.from_euler(Vector3(pitch,yaw,0))*conv
+ var rot=conv.inverse()*turn*Basis.from_euler(Vector3(pitch,yaw,0))*conv
  P.set_global_basis839(sk,c,rot*rest)
  if mp.has(ids[3]):
   rotation846(body,sk,int(mp[ids[3]]),Vector3(-rad_to_deg(pitch)*.60,0,0))
@@ -68,7 +141,7 @@ static func k852(t:float,h:float,c:float,p:float,r:float,g:Vector3,b:Vector3,roo
  return [t,h,c,p,r,g,b,root,l,rr]
 
 static func guard852()->Array:
- return k852(0.,-12.,8.,6.,0.,Vector3(.06,-.63,.55),Vector3(12,39,0),Vector3(0,-.10,0),Vector3(-.10,0,.19),Vector3(.10,0,-.18))
+ return k852(0.,-12.,8.,6.,0.,Vector3(.11,-.68,.62),Vector3(42,15,0),Vector3(0,-.065,0),Vector3(-.065,0,.14),Vector3(.065,0,-.13))
 
 static func keys852(action:int)->Array:
  var g=guard852()
@@ -89,10 +162,10 @@ static func keys852(action:int)->Array:
     k852(.84,20,15,8,-2,Vector3(-.29,-.70,.49),Vector3(-76,-25,0),Vector3(-.07,-.15,.19),l,r),end]
   1: # rising diagonal from the previous low guard
    return [k852(0,24,19,9,-3,Vector3(-.40,-.65,.52),Vector3(-92,-39,0),Vector3(-.08,-.16,.18),l,r),
-    k852(.19,32,30,14,-6,Vector3(-.39,-.75,.35),Vector3(-114,-46,180),Vector3(-.10,-.24,-.02),l2,Vector3(.14,.09,.24)),
-    k852(.35,9,20,13,-2,Vector3(-.28,-.28,.78),Vector3(-50,-17,180),Vector3(.02,-.20,.13),l2,r2),
-    k852(.49,-25,-17,4,4,Vector3(.28,.20,.76),Vector3(42,42,180),Vector3(.12,-.16,.28),l2,r2),
-    k852(.68,-34,-28,-3,4,Vector3(.40,.46,.38),Vector3(103,62,180),Vector3(.11,-.14,.25),l2,r2),
+    k852(.19,32,30,14,-6,Vector3(-.39,-.75,.35),Vector3(-114,-46,95),Vector3(-.10,-.24,-.02),l2,Vector3(.14,.09,.24)),
+    k852(.35,9,20,13,-2,Vector3(-.28,-.28,.78),Vector3(-50,-17,95),Vector3(.02,-.20,.13),l2,r2),
+    k852(.49,-25,-17,4,4,Vector3(.28,.20,.76),Vector3(42,42,95),Vector3(.12,-.16,.28),l2,r2),
+    k852(.68,-34,-28,-3,4,Vector3(.40,.46,.38),Vector3(103,62,95),Vector3(.11,-.14,.25),l2,r2),
     k852(.84,-19,-14,2,2,Vector3(.26,.02,.56),Vector3(66,51,90),Vector3(.06,-.12,.12),l2,r2),end]
   2: # horizontal finisher
    return [k852(0,-19,-14,4,2,Vector3(.27,.02,.56),Vector3(73,36,0),Vector3(.03,-.12,.08),l2,r2),
@@ -103,7 +176,7 @@ static func keys852(action:int)->Array:
     k852(.84,27,19,9,-3,Vector3(-.29,-.53,.42),Vector3(-78,-21,0),Vector3(-.09,-.15,.20),l,r),end]
   3,4: # Q: committed long diagonal, alternate direction
    var sign_dir=1.0 if action==3 else -1.0
-   var roll=0.0 if action==3 else 180.0
+   var roll=0.0 if action==3 else 95.0
    return [g,
     k852(.17,-36*sign_dir,-34*sign_dir,5,4*sign_dir,Vector3(.34*sign_dir,.48,.34),Vector3(105*sign_dir,61,roll),Vector3(.10*sign_dir,-.20,-.06),Vector3(-.14,.09,.31),r),
     k852(.33,-15*sign_dir,-27*sign_dir,10,2*sign_dir,Vector3(.27*sign_dir,.38,.70),Vector3(61*sign_dir,48,roll),Vector3(0,-.18,.13),l,r),
@@ -116,7 +189,7 @@ static func keys852(action:int)->Array:
     k852(.74,-8,8,8,0,Vector3(.06,-.04,.61),Vector3(-62,57,10),Vector3(0,-.18,-.03),Vector3(-.17,0,.18),Vector3(.17,0,-.24)),end]
   6,7: # E: low dash, compact draw-back, thrusting sweep
    var sign_dir=1.0 if action==6 else -1.0
-   var roll=0.0 if action==6 else 180.0
+   var roll=0.0 if action==6 else 95.0
    return [g,
     k852(.16,-28*sign_dir,-32*sign_dir,23,5*sign_dir,Vector3(.43*sign_dir,-.55,.22),Vector3(129*sign_dir,-17,roll),Vector3(.07*sign_dir,-.23,-.12),Vector3(-.13,0,.12),Vector3(.13,0,-.32)),
     k852(.35,-17*sign_dir,-25*sign_dir,27,3*sign_dir,Vector3(.32*sign_dir,-.42,.62),Vector3(81*sign_dir,-4,roll),Vector3(.02,-.20,.15),Vector3(-.18,.12,.44),r),
@@ -164,7 +237,7 @@ static func basis852(angles:Vector3,side:float,turn:Basis)->Basis:
 
 # Rigid two-contact sword solving. The intersection of the arm reach spheres
 # determines one shared hilt, never two unrelated hand trajectories.
-static func two_hands852(body:Node3D,sk:Skeleton3D,mp:Dictionary,state:Dictionary,m:Dictionary,weapon:Node3D,g:Vector3,blade:Basis,turn:Basis,side:float):
+static func two_hands852(body:Node3D,sk:Skeleton3D,mp:Dictionary,state:Dictionary,m:Dictionary,weapon:Node3D,g:Vector3,blade:Basis,turn:Basis,side:float,dt:float):
  var right:Dictionary=state.hand_right
  var left:Dictionary=state.hand_left
  var rs=P.body_point839(body,sk,int(mp[9]))
@@ -174,7 +247,7 @@ static func two_hands852(body:Node3D,sk:Skeleton3D,mp:Dictionary,state:Dictionar
  var scale_weapon=clampf(float(right.length)/.085,.57,.73)
  m.weapon_scale841=scale_weapon
  # Mesh grip spans z=-.29 to +.047. Front palm -0.045, rear -0.225.
- var gap=.18*scale_weapon
+ var gap=.19*scale_weapon
  var z=blade.z
  var long_r=P.normalized839(-blade.y,Vector3.DOWN)
  var long_l=long_r
@@ -183,15 +256,15 @@ static func two_hands852(body:Node3D,sk:Skeleton3D,mp:Dictionary,state:Dictionar
  var off_l=-z*gap*.5-long_l*float(left.length)
  # Project the shared hilt into both reachable volumes. This is solved
  # before either arm is posed, so the hands cannot drift apart.
- for iteration in range(8):
+ for iteration in range(12):
   cr=rs+(cr+off_r-rs).limit_length(rl*.95)-off_r
   cr=ls+(cr+off_l-ls).limit_length(ll*.95)-off_l
  var wrist_r=cr+off_r
  var wrist_l=cr+off_l
- var pole_r=rs+turn*Vector3(side*.65,-.65,-.10)*rl
- var pole_l=ls+turn*Vector3(-side*.65,-.65,-.10)*ll
- P.limb839(body,sk,int(mp[9]),int(mp[10]),int(mp[11]),wrist_r,pole_r,1.0)
- P.limb839(body,sk,int(mp[6]),int(mp[7]),int(mp[8]),wrist_l,pole_l,1.0)
+ var pole_r=rs+turn*Vector3(side*.74,-.55,-.22)*rl
+ var pole_l=ls+turn*Vector3(-side*.74,-.55,-.22)*ll
+ stable_limb853(body,sk,state,int(mp[9]),int(mp[10]),int(mp[11]),wrist_r,pole_r,dt)
+ stable_limb853(body,sk,state,int(mp[6]),int(mp[7]),int(mp[8]),wrist_l,pole_l,dt)
  var conv=P.world_basis839(body,sk).inverse()
  var fr=Basis(z,long_r,z.cross(long_r).normalized()).orthonormalized()
  var fl=Basis(-z,long_l,(-z).cross(long_l).normalized()).orthonormalized()
@@ -200,14 +273,16 @@ static func two_hands852(body:Node3D,sk:Skeleton3D,mp:Dictionary,state:Dictionar
  sk.force_update_all_bone_transforms()
  var palm_r=P.body_point839(body,sk,int(mp[11]))+long_r*float(right.length)
  var palm_l=P.body_point839(body,sk,int(mp[8]))+long_l*float(left.length)
- var origin=(palm_r+palm_l)*.5+z*(.135*scale_weapon)
+ var origin=(palm_r+palm_l)*.5+z*(.14*scale_weapon)
+ state.grip_front853=-.045
+ state.grip_rear853=-.235
  weapon.transform=Transform3D(blade.scaled(Vector3.ONE*scale_weapon),origin)
  state.tip847=body.to_global(origin+z*(1.565*scale_weapon))
  state.blade=blade
  state.grip=.91
  state.off=.91
  state.support=1.0
- state.grip_error852=absf(palm_r.distance_to(palm_l)-gap)
+ state.grip_error852=maxf(palm_r.distance_to(origin+z*(-.045*scale_weapon)),palm_l.distance_to(origin+z*(-.235*scale_weapon)))
  P.grip839(sk,right,.91)
  P.grip839(sk,left,.91)
  sk.force_update_all_bone_transforms()
@@ -263,28 +338,35 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
  var velocity=(root_now-root_old)/dt
  var speed=Vector2(velocity.x,velocity.z).length()
  if speed>24.0: speed=0.0
- var pace=clampf(speed/5.8,0.0,1.0)
- var gait=float(state.get("gait",0.0))+dt*TAU*lerpf(1.3,2.3,pace)*walk
+ var speed_smooth=lerpf(float(state.get("speed853",0.0)),speed,1.0-exp(-dt*10.0))
+ state.speed853=speed_smooth
+ var pace=clampf(speed_smooth/5.8,0.0,1.0)
+ var run_weight=smoothstep(.38,.82,pace)
+ var cadence=lerpf(1.55,2.85,run_weight)
+ var gait=float(state.get("gait",0.0))+dt*TAU*cadence*walk
  state.gait=gait
  var pose=sample852(keys852(int(state.action)),p) if active else guard852()
  if not active:
   # Two-handed low running carry, stable shoulders and light vertical bounce.
-  pose[1]=lerpf(-12.0,2.0*sin(gait),walk)
-  pose[2]=lerpf(8.0,-3.0*sin(gait),walk)
-  pose[3]=lerpf(6.0,18.0,walk)
-  pose[4]=1.2*sin(gait)*walk
-  pose[5]=Vector3(.06,-.63+.013*sin(clock*2.2),.55).lerp(Vector3(.12,-.68,.45),walk)
-  pose[6]=Vector3(12,39,0).lerp(Vector3(42,-27,0),walk)
-  pose[7]=Vector3(0,-.10,0).lerp(Vector3(0,-.10+.024*cos(gait*2.0),.035),walk)
+  var sway=sin(gait)*walk
+  pose[1]=lerpf(-12.0,5.5*sway,walk)
+  pose[2]=lerpf(8.0,-5.5*sway,walk)
+  pose[3]=lerpf(6.0,lerpf(8.0,20.0,run_weight),walk)
+  pose[4]=1.4*sway
+  pose[5]=Vector3(.11,-.68+.010*sin(clock*2.2),.62).lerp(Vector3(.17,-.73+.018*cos(gait*2.0),.46),walk)
+  pose[6]=Vector3(42,15,0).lerp(Vector3(49,-19,0),walk)
+  pose[7]=Vector3(0,-.065,0).lerp(Vector3(.025*sway,-.10+.028*cos(gait*2.0)*run_weight,.022),walk)
+  var duty=lerpf(.63,.46,run_weight)
+  var leg:float=rest[12].distance_to(rest[13])+rest[13].distance_to(rest[14])
+  var stride=clampf(speed_smooth*duty/(2.0*cadence*maxf(.2,leg)),.12,.58)
   for j in range(2):
    var phase=fposmod(gait/TAU+.5*j,1.0)
-   var stance=phase<.58
-   var u=phase/.58 if stance else (phase-.58)/.42
-   var stride=lerpf(.23,.43,pace)
+   var stance=phase<duty
+   var u=phase/duty if stance else (phase-duty)/(1.0-duty)
    var z=lerpf(stride,-stride,u) if stance else lerpf(-stride,stride,smoothstep(0.,1.,u))
-   var y=0.0 if stance else sin(PI*u)*lerpf(.11,.21,pace)
+   var y=0.0 if stance else sin(PI*u)*lerpf(.095,.24,run_weight)
    var v:Vector3=pose[8+j]
-   pose[8+j]=v.lerp(Vector3(-.025 if j==0 else .025,y,z),walk)
+   pose[8+j]=v.lerp(Vector3(-.02 if j==0 else .02,y,z),walk)
  if active and state.has("entry852"):
   state.entry_time852=float(state.get("entry_time852",0.0))+dt
   var e:Array=state.entry852
@@ -305,15 +387,28 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
    av.z=av.z+360.0*round((bv.z-av.z)/360.0)
   pose[i]=av.lerp(bv,smooth)
  state.pose852=pose.duplicate()
- var fall=move_toward(float(state.fall),1.0 if dead else 0.0,dt*1.8)
+ var fall=move_toward(float(state.fall),1.0 if dead else 0.0,dt*1.12)
  state.fall=fall
+ var kneel=smoothstep(0.0,.42,fall)
+ var collapse=smoothstep(.38,.93,fall)
+ if dead:
+  # Lose balance, buckle the knees, then settle onto one side.
+  pose[1]=lerpf(float(pose[1]),-13.0,kneel)
+  pose[2]=lerpf(float(pose[2]),16.0,kneel)
+  pose[3]=lerpf(float(pose[3]),32.0,kneel)*(1.0-collapse*.74)
+  pose[4]=lerpf(0.0,14.0,kneel)
+  var grip_pose:Vector3=pose[5]
+  pose[5]=grip_pose.lerp(Vector3(.10,-.66,.31),kneel)
+  pose[8]=Vector3(-.14,0,.23)
+  pose[9]=Vector3(.13,0,-.23)
+  state.foot_anchors.clear()
  var spin=TAU*smoothstep(.10,.85,p) if active and int(state.action)==8 else 0.0
  state.turn=lerp_angle(float(state.turn),spin,1.0-exp(-dt*40.0))
  var turn=Basis(Vector3.UP,float(state.turn))
- var rotate=turn*Basis(Vector3.RIGHT,-fall*1.43)
+ var rotate=turn*Basis(Vector3.FORWARD,side*collapse*1.47)*Basis(Vector3.RIGHT,kneel*.12+collapse*.20)
  var leg_length:float=rest[12].distance_to(rest[13])+rest[13].distance_to(rest[14])
  var root=mirror852(pose[7],side)*leg_length
- root+=Vector3(0,-fall*.76,-fall*.18)
+ if dead: root=Vector3(side*.25*collapse,-.34*kneel-.46*collapse,-.09*kneel+.19*collapse)
  var pivot:Vector3=rest[1]
  holder.transform=Transform3D(rotate*base.basis,pivot+rotate*(base.origin-pivot)+turn*root)
  for id in mp: sk.set_bone_pose_rotation(int(mp[id]),sk.get_bone_rest(int(mp[id])).basis.orthonormalized().get_rotation_quaternion())
@@ -335,26 +430,41 @@ static func drive(m:Dictionary,weapon:Node3D,dt:float)->bool:
   var cyc=fposmod(gait/TAU+.5*j,1.0)
   var lock=false
   if active: lock=(p>.30 and p<.77 and j==0) or (p<.30 and j==1)
-  elif walk>.2: lock=cyc<.58
+  elif walk>.2: lock=cyc<lerpf(.63,.46,run_weight)
   var anchors:Dictionary=state.foot_anchors
   if lock and not dead:
    if not anchors.has(j): anchors[j]=body.to_global(foot)
    var anchored=body.to_local(anchors[j])
-   if anchored.distance_to(foot)<leg_length*.34: foot=anchored
-   else: anchors[j]=body.to_global(foot)
+   if anchored.distance_to(foot)<leg_length*.48: foot=anchored
+   else:
+    var delta=(foot-anchored).limit_length(dt*maxf(.6,speed_smooth*.8))
+    anchors[j]=body.to_global(anchored+delta)
+    foot=anchored+delta
   else: anchors.erase(j)
-  if dead:
-   rotation846(body,sk,int(mp[ids[0]]),Vector3(-20*fall,0,side*(1 if j==1 else -1)*10*fall))
-   rotation846(body,sk,int(mp[ids[1]]),Vector3(38*fall,0,0))
-  else:
-   var fp=0.0
-   if not active and walk>.2: fp=lerpf(-.12,.22,cyc/.58)*walk if cyc<.58 else lerpf(.22,-.12,(cyc-.58)/.42)*walk
-   elif active and j==1: fp=.18*smoothstep(.32,.60,p)*(1.0-smoothstep(.75,.95,p))
-   foot846(body,sk,mp,ids,turn*foot,fp,side*(-.13 if j==0 else .13))
+  if dead and collapse>.01:
+   var pivot_foot=pivot+rotate*(foot-pivot)+root
+   foot=foot.lerp(pivot_foot,collapse)
+  var fp=0.0
+  var duty=lerpf(.63,.46,run_weight)
+  if not active and walk>.2 and not dead: fp=lerpf(-.16,.29,cyc/duty)*walk if cyc<duty else lerpf(.29,-.16,(cyc-duty)/(1.0-duty))*walk
+  elif active and j==1: fp=.18*smoothstep(.32,.60,p)*(1.0-smoothstep(.75,.95,p))
+  elif dead: fp=.24*kneel
+  foot846(body,sk,mp,ids,turn*foot,fp,side*(-.10 if j==0 else .10),state,dt,rotate if dead else turn)
  var blade=basis852(pose[6],side,rotate)
- two_hands852(body,sk,mp,state,m,weapon,pose[5],blade,rotate,side)
+ if dead:
+  var rest_blade=basis852(Vector3(76,-3,0),side,Basis.IDENTITY)
+  blade=Basis(blade.get_rotation_quaternion().slerp(rest_blade.get_rotation_quaternion(),collapse))
+ var q_target=blade.get_rotation_quaternion()
+ var q_prev:Quaternion=state.get("blade_q853",q_target)
+ var angle=2.0*acos(clampf(absf(q_prev.dot(q_target)),0.0,1.0))
+ var w=minf(1.0-exp(-dt*55.0),deg_to_rad(980.0)*dt/maxf(.00001,angle))
+ var q_blade=q_prev.slerp(q_target,w).normalized()
+ state.blade_q853=q_blade
+ blade=Basis(q_blade)
+ two_hands852(body,sk,mp,state,m,weapon,pose[5],blade,rotate,side,dt)
+ floor853(body,sk,holder,mp,weapon,state,dt,dead)
  var labels=["akane_cut_down","akane_cut_up","akane_cut_cross","akane_q","akane_q_reverse","akane_guard","akane_dash","akane_dash_reverse","akane_whirl","akane_focus"]
- state.name="akane_fall" if dead else (labels[int(state.action)] if active else ("akane_run" if walk>.08 else "akane_guard_idle"))
+ state.name="akane_fall" if dead else (labels[int(state.action)] if active else (("akane_run" if run_weight>.50 else "akane_walk") if walk>.08 else "akane_guard_idle"))
  if active and kind<0: state.name="recovery:"+str(state.name)
  m.authored846=state
  return true
