@@ -1,0 +1,142 @@
+# Offline Akane FK clip authoring. Source: calibrated SOL 0.8.67 QA.
+# Writes static pose tracks; this file is never executed by the game.
+import json,sys,zipfile
+import numpy as np
+import pandas as pd
+from scipy.spatial.transform import Rotation as R, Slerp
+from scipy.optimize import least_squares
+from scipy.ndimage import gaussian_filter1d
+
+def unit(v):
+ return v/np.maximum(np.linalg.norm(v,axis=-1,keepdims=True),1e-9)
+def frame(y,n):
+ y=unit(y); z=unit(n-y*np.sum(n*y,axis=-1,keepdims=True)); x=unit(np.cross(y,z));return np.stack([x,y,z],axis=-1)
+def quat(mat):
+ return R.from_matrix(mat.reshape(-1,3,3)).as_quat().reshape(mat.shape[:-2]+(4,))
+def angle2(a,b):
+ return (2*np.arccos(np.clip(np.abs(np.sum(a*b,axis=-1)),0,1)))**2
+def project(v,z):
+ return unit(v-z*np.sum(v*z,axis=-1,keepdims=True))
+def transport(x,a,b):
+ cross=np.cross(a,b); dot=np.clip(np.dot(a,b),-1,1); n=np.linalg.norm(cross)
+ if n<1e-7:return project(x,b) if dot>0 else project(-x,b)
+ return R.from_rotvec(cross/n*np.arctan2(n,dot)).apply(x)
+
+def bake(path):
+ z=zipfile.ZipFile(path); b=pd.read_csv(z.open('bones.csv'));m=pd.read_csv(z.open('metrics.csv'))
+ n=int(b.bone_index.max())+1; assert n==56 and len(b)==len(m)*n
+ p=b[['x','y','z']].to_numpy().reshape(-1,n,3);q=unit(b[['qx','qy','qz','qw']].to_numpy().reshape(-1,n,4));parents=b.parent_index.iloc[:n].to_numpy();rot=R.from_quat(q.reshape(-1,4)).as_matrix().reshape(-1,n,3,3)
+ child=[1,44,48]; ref=p[0,child]-p[0,0];v=p[:,child]-p[:,0,None]
+ U,_,Vt=np.linalg.svd(np.einsum('fki,kj->fij',v,ref));U[:,:,-1]*=np.linalg.det(U@Vt)[:,None];A=U@Vt
+ C=np.zeros_like(rot);C[:,0]=np.eye(3)
+ for i in range(1,n): C[:,i]=C[:,parents[i]]@rot[:,i]
+ idx=np.arange(0,len(p),7);ids=[1,2,3,4,5,6,7,8,9,16,25,26,27,28,35,44,45,46,47,48,49,50,51];pr=parents[ids];d=p[:,ids]-p[:,pr];d0=np.einsum('fji,fkj->fki',A,d)
+ def residual(rv):
+  r=R.from_rotvec(rv).as_matrix();a=np.einsum('fkji,lj,fkl->fki',C[idx][:,pr],r,d0[idx]);return ((a-a.mean(axis=0))*100).ravel()
+ sol=least_squares(residual,[0,0,0],max_nfev=80);assert np.sqrt(np.mean(sol.fun**2))<.001
+ G=A[:,None]@R.from_rotvec(sol.x).as_matrix()@C
+ off=np.zeros((n,3));off[1:]=np.mean(np.einsum('fkji,fkj->fki',G[:,parents[1:]],p[:,1:]-p[:,parents[1:]]),axis=0)
+ H=G[:,0]@np.swapaxes(rot[:,0],-2,-1);Hbase=H[0]
+ hand={}
+ for wrist,mid,ind,pinky in [(9,16,13,22),(28,35,32,41)]:
+  l=unit(off[mid]);w=project(off[ind]-off[pinky],l);hand[wrist]=(np.stack([w,l,np.cross(w,l)],axis=-1),min(.105,max(.025,np.linalg.norm(off[mid])*.67)))
+ def palm(i,w):
+  return p[i,w]+G[i,w]@hand[w][0][:,1]*hand[w][1]
+ arm_info=[]
+ for clav,upper,lower,wrist in [(6,7,8,9),(25,26,27,28)]:
+  normal=unit(np.cross(p[0,lower]-p[0,upper],p[0,wrist]-p[0,lower]))
+  ul=frame(off[lower],G[0,upper].T@normal);ll=frame(off[wrist],G[0,lower].T@normal)
+  arm_info.append((clav,upper,lower,wrist,ul,ll))
+ bones=[0,1,2,3,4,5,6,7,8,9,25,26,27,28,44,45,46,47,48,49,50,51];names=b.bone.iloc[bones].tolist()
+ labels=['akane_cut_down','akane_cut_up','akane_cut_cross','akane_q','akane_q_reverse','akane_guard','akane_dash','akane_dash_reverse','akane_whirl','akane_focus']
+ preferred=['03_basic_combo']*3+['05_q_reverse']*2+['06_w_guard','07_e_chain','07_e_chain','08_r_awaken','08_r_awaken']
+ ranges={}
+ for k,(label,case) in enumerate(zip(labels,preferred)):
+  ix=np.flatnonzero((m['clip']==label)&(m.case==case));chunks=np.split(ix,np.where(np.diff(ix)!=1)[0]+1);ranges[str(k)]=max(chunks,key=len)
+ for name,case,a,e in [('walk','11_walk_stop',44,90),('run','02_run_stop',56,81)]:
+  ranges[name]=np.flatnonzero((m.case==case)&(m.frame>=a)&(m.frame<=e))
+ ranges['idle']=np.array([0]);ranges['death']=np.flatnonzero((m.case=='10_death')&(m['clip']=='akane_fall'))
+ result={'version':1,'bones':names,'clips':{}}
+ gap=.19*np.clip(hand[28][1]/.085,.57,.73)
+ for name,ix in ranges.items():
+  N=len(ix);assert N>0;Q=q[ix].copy();pos=p[ix].copy();glob=G[ix].copy()
+  chest=glob[:,3];base=pos[:,3]
+  rr=np.array([palm(i,28) for i in ix]);ll=np.array([palm(i,9) for i in ix])
+  mid=np.einsum('fji,fj->fi',chest,(rr+ll)*.5-base);axis=unit(np.einsum('fji,fj->fi',chest,rr-ll))
+  mid=gaussian_filter1d(mid,1.65,axis=0,mode='nearest');axis=unit(gaussian_filter1d(axis,1.65,axis=0,mode='nearest'))
+  if name=='death':
+   for bone in bones:
+    v=Q[:,bone].copy()
+    for j in range(1,N):
+     if np.dot(v[j-1],v[j])<0:v[j]*=-1
+    Q[:,bone]=unit(gaussian_filter1d(v,1.6,axis=0,mode='nearest'))
+  else:
+   Z=unit(np.einsum('fij,fj->fi',chest,axis));centers=base+np.einsum('fij,fj->fi',chest,mid)
+   X=np.zeros_like(Z);X[0]=project(glob[0,28]@hand[28][0][:,2],Z[0])
+   if name in ['idle','walk','run'] and X[0,1]<0:X[0]*=-1
+   strike=name in ['0','1','2','3','4','6','7','8'] and N>4
+   if strike:
+    tips=centers+Z*.98;vel=np.gradient(tips,axis=0);a=max(1,int(N*.34));e=min(N-1,int(N*.68));best=a+np.argmax(np.linalg.norm(vel[a:e],axis=1));target=project(-vel[best],Z[best])
+    for j in range(best,0,-1):target=transport(target,Z[j],Z[j-1])
+    roll=np.arctan2(np.dot(np.cross(X[0],target),Z[0]),np.dot(X[0],target))
+   else:roll=0.0
+   for j in range(N):
+    if j>0:X[j]=transport(X[j-1],Z[j-1],Z[j])
+    if strike and j>0:
+     def ease(k):
+      t=np.clip(k/max(1,N*.46),0,1);return t*t*(3-2*t)
+     X[j]=R.from_rotvec(Z[j]*roll*(ease(j)-ease(j-1))).apply(X[j])
+   X=unit(X);Y=unit(np.cross(Z,X))
+   hands={28:np.stack([Z,-Y,X],axis=-1)@hand[28][0].T,9:np.stack([Z,Y,-X],axis=-1)@hand[9][0].T}
+   shifts={28:Z*gap*.5+Y*hand[28][1],9:-Z*gap*.5-Y*hand[9][1]}
+   cr=centers.copy()
+   for _ in range(22):
+    for cl,up,lo,wr,_,_ in arm_info:
+     center=pos[:,up]-shifts[wr];v=cr-center;length=np.linalg.norm(off[lo])+np.linalg.norm(off[wr]);cr=center+v*np.minimum(1,length*.965/np.maximum(1e-9,np.linalg.norm(v,axis=1)))[:,None]
+   for clav,upper,lower,wrist,ul,llocal in arm_info:
+    S=pos[:,upper];W=cr+shifts[wrist];a=np.linalg.norm(off[lower]);c=np.linalg.norm(off[wrist]);D=unit(W-S);d=np.clip(np.linalg.norm(W-S,axis=1),abs(a-c)+.002,(a+c)*.97);W=S+D*d[:,None];along=(a*a+d*d-c*c)/(2*d);height=np.sqrt(np.maximum(0,a*a-along*along))
+    refbend=project(pos[:,lower]-S,D);basebend=np.zeros_like(D);basebend[0]=refbend[0]
+    for j in range(1,N):basebend[j]=transport(basebend[j-1],D[j-1],D[j])
+    theta=np.arange(48)*2*np.pi/48;B=basebend[:,None]*np.cos(theta)[None,:,None]+np.cross(D,basebend)[:,None]*np.sin(theta)[None,:,None]
+    E=S[:,None]+D[:,None]*along[:,None,None]+B*height[:,None,None];normal=unit(np.cross(E-S[:,None],W[:,None]-E));U=frame(E-S[:,None],normal)@ul.T;L=frame(W[:,None]-E,normal)@llocal.T
+    y=unit(W[:,None]-E);oldz=glob[:,lower,:,2][:,None];newz=L[:,:,:,2];az=np.arctan2(np.sum(np.cross(newz,oldz)*y,axis=-1),np.sum(newz*oldz,axis=-1));az=np.clip(az,-.95,.95);Tw=R.from_rotvec((y*az[:,:,None]).reshape(-1,3)).as_matrix().reshape(N,48,3,3);L=Tw@L
+    qs=np.stack([quat(np.swapaxes(glob[:,clav,None],-2,-1)@U),quat(np.swapaxes(U,-2,-1)@L),quat(np.swapaxes(L,-2,-1)@hands[wrist][:,None])],axis=2)
+    outward=1 if wrist==9 else -1;pref=unit(np.einsum('fij,j->fi',chest,np.array([outward*.68,-.85,.10])));pref=project(pref,D)
+    localcost=.20*np.sum((B-refbend[:,None])**2,axis=-1)+.18*np.sum((B-pref[:,None])**2,axis=-1)
+    localcost+=.12*angle2(qs[:,:,2],Q[:,wrist,None])
+    costs=localcost[0].copy();back=[]
+    for j in range(1,N):
+     dots=np.abs(np.einsum('bki,aki->bak',qs[j],qs[j-1]));ang=(2*np.arccos(np.clip(dots,0,1)))**2;transition=(ang*np.array([7.0,8.0,7.0])[None,None]).sum(-1)
+     matrix=transition+costs[None];best=np.argmin(matrix,axis=1);costs=localcost[j]+matrix[np.arange(48),best];back.append(best)
+    choice=[int(np.argmin(costs))]
+    for bck in reversed(back):choice.append(int(bck[choice[-1]]))
+    choice=choice[::-1];Q[:,[upper,lower,wrist]]=qs[np.arange(N),choice]
+  if name!='death':
+   for bone in [0,1,2,3,4,5,6,25,44,45,46,47,48,49,50,51]:
+    v=Q[:,bone].copy()
+    for j in range(1,N):
+     if np.dot(v[j-1],v[j])<0:v[j]*=-1
+    Q[:,bone]=unit(gaussian_filter1d(v,.35,axis=0,mode='nearest'))
+  relative=H[ix]@Hbase.T@R.from_euler('y',-2.6,degrees=True).as_matrix();hq=quat(relative)
+  if name.isdigit() and N>4:
+   joint_angles=np.sqrt(angle2(Q[1:,[7,8,9,26,27,28]],Q[:-1,[7,8,9,26,27,28]]))
+   weights=.40+np.max(joint_angles,axis=1)*2.8;cumulative=np.r_[0,np.cumsum(weights)];cumulative/=cumulative[-1]
+   target=np.linspace(0,1,N);target=target*.78+(.5-.5*np.cos(np.pi*target))*.22;tnew=np.interp(target,cumulative,np.arange(N))
+   for bone in bones:Q[:,bone]=Slerp(np.arange(N),R.from_quat(Q[:,bone]))(tnew).as_quat()
+   hq=Slerp(np.arange(N),R.from_quat(hq))(tnew).as_quat();heights=np.interp(tnew,np.arange(N),pos[:,0,1])
+  else:heights=pos[:,0,1]
+  frames=[]
+  for j,i in enumerate(ix):
+   vals=np.concatenate([Q[j,bones].ravel(),hq[j],[heights[j]]]);frames.append(np.round(vals,5).tolist())
+  if name in ['walk','run']:frames[-1]=frames[0][:]
+  result['clips'][name]=frames
+  if N>1:
+   before=np.degrees(np.sqrt(angle2(q[ix][1:,[7,8,9,26,27,28]],q[ix][:-1,[7,8,9,26,27,28]])))*60
+   after=np.degrees(np.sqrt(angle2(Q[1:,[7,8,9,26,27,28]],Q[:-1,[7,8,9,26,27,28]])))*60
+   print(name,N,'arm peak',round(before.max()),'->',round(after.max()))
+  assert np.isfinite(np.array(frames)).all()
+ return result
+
+if __name__=='__main__':
+ data=bake(sys.argv[1])
+ open(sys.argv[2],'w').write(json.dumps(data,separators=(',',':'))+'\n')
