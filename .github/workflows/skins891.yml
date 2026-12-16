@@ -1,4 +1,4 @@
-name: SOL 0.8.91 continuous classic skin QA
+name: SOL 0.8.91 portrait-matched classic skin QA
 
 on:
   push:
@@ -62,6 +62,16 @@ jobs:
           timeout 120 xvfb-run -a -s '-screen 0 1280x1024x24 +extension GLX' "$GODOT" --path "$RUNNER_TEMP/sol-project" --rendering-method gl_compatibility --windowed --log-file "$SOL_QA_OUTPUT/skin.log" --script res://skin_smoke891.gd
           grep -F 'SKIN891 PASS' "$SOL_QA_OUTPUT/skin.log"
           if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:|SKIN FAIL:' "$SOL_QA_OUTPUT/skin.log"; then exit 1; fi
+      - name: Emit compact visual previews
+        if: always()
+        run: |
+          for f in "$SOL_QA_OUTPUT"/preview_*.jpg; do
+            if test -f "$f"; then
+              printf 'SOL_PREVIEW %s ' "$(basename "$f")"
+              base64 -w0 "$f"
+              printf '\n'
+            fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
