@@ -1,0 +1,65 @@
+name: SOL Animation QA - rounds 11 and 12
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/animation-qa-compare.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sol-animation-qa-compare
+  cancel-in-progress: true
+
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        round: [11, 12]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare output
+        run: |
+          mkdir -p "$RUNNER_TEMP/sol-qa-output"
+          echo "SOL_QA_OUTPUT=$RUNNER_TEMP/sol-qa-output" >> "$GITHUB_ENV"
+      - name: Reconstruct verified game project
+        run: |
+          cp "qa/variants/round${{ matrix.round }}/candidate.json" qa/candidate.json
+          python3 qa/materialize.py --out "$RUNNER_TEMP/sol-project"
+      - name: Install Godot 4.4.1 and virtual display
+        shell: bash
+        run: |
+          # Microsoft's preinstalled unrelated feed intermittently returns 403.
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo apt-get update -qq -o Acquire::Retries=3
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0 unzip
+          curl -fL --retry 3 --connect-timeout 15 'https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip' -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64"
+          echo "GODOT=$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Import project and check scripts
+        run: |
+          "$GODOT" --headless --path "$RUNNER_TEMP/sol-project" --editor --import --quit --log-file "$SOL_QA_OUTPUT/import.log"
+      - name: Render four-camera animation QA
+        shell: bash
+        run: |
+          timeout 600 xvfb-run -a -s '-screen 0 1280x1024x24 +extension GLX' "$GODOT" --path "$RUNNER_TEMP/sol-project" --rendering-method gl_compatibility --windowed --log-file "$SOL_QA_OUTPUT/godot.log" res://AnimationQA.tscn
+      - name: Assess technical failures and motion quality indicators
+        if: always()
+        run: python3 qa/assess.py "$SOL_QA_OUTPUT"
+      - name: Upload animation QA captures and telemetry
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sol-animation-qa-round${{ matrix.round }}
+          path: ${{ runner.temp }}/sol-qa-output
+          retention-days: 3
+          if-no-files-found: warn
