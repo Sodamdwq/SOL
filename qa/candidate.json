@@ -7,7 +7,7 @@
       "path": "scripts/akane_choreography846.gd",
       "operation": "download",
       "source": "updates/files/0.8.48/scripts/akane_choreography846.gd",
-      "sha256": "c63115b26d2325f3f7632bc8aa174fb0f0cbbcee663925096fdb4ca0f604a018"
+      "sha256": "a33903a15e7fe15d802f9a6139c628f9e3ba6c335dab17afb8efd66781c3075c"
     },
     {
       "path": "project.godot",
@@ -32,6 +32,12 @@
       "operation": "download",
       "source": "updates/files/0.8.48/Animation_QA_README.txt",
       "sha256": "c2ae6bcbffbfce40229cb0c442a51275bb2c6417d88b77e28371c0a22eac355b"
+    },
+    {
+      "path": "scripts/animation_qa844.gd",
+      "operation": "download",
+      "source": "qa/variants/round14/animation_qa844.gd",
+      "sha256": "7765fab65577b55c381ec882874c26c15d88936a5f79f6d4f1094da7f19340c1"
     }
   ]
 }
