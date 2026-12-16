@@ -181,8 +181,8 @@ static func classic_material884(original:BaseMaterial3D)->BaseMaterial3D:
 static func outfit_anchor884(body:Node3D,sk:Skeleton3D,bone:int)->Node3D:
  var rest=body.global_transform.affine_inverse()*sk.global_transform*sk.get_bone_global_rest(bone)
  var attachment=BoneAttachment3D.new()
- attachment.bone_idx=bone
  sk.add_child(attachment)
+ attachment.bone_idx=bone
  var pivot=Node3D.new()
  attachment.add_child(pivot)
  pivot.transform=rest.affine_inverse()*Transform3D(Basis.IDENTITY,rest.origin)
@@ -324,6 +324,16 @@ static func install837(m:Dictionary)->bool:
  weapon.name="AkaneKatana"
  var sheath=WEAPON838.attach838(body,true)
  sheath.name="AkaneSaya"
+ m.mesh837=holder
+ m.mesh_skeleton837=sk
+ m.mesh_mapping837=mapping
+ m.mesh_order837=order
+ m.mesh_convert837=conversion
+ m.mesh_correction837=corrections
+ m.mesh_base837=holder.transform
+ m.mesh_weapon837=weapon
+ m.mesh_sheath838=sheath
+ FLEX845.install(m,meshes)
  # Flex weights must be prepared on the original rigged meshes only.
  var classic=int(m.get("akane_skin884",1))==0
  var extra:Array=[]
@@ -335,16 +345,6 @@ static func install837(m:Dictionary)->bool:
   for j in range(mi.mesh.get_surface_count()):
    surfaces.append({"override":mi.get_surface_override_material(j),"base":mi.get_active_material(j)})
   mats.append({"mesh":mi,"surfaces":surfaces})
- m.mesh837=holder
- m.mesh_skeleton837=sk
- m.mesh_mapping837=mapping
- m.mesh_order837=order
- m.mesh_convert837=conversion
- m.mesh_correction837=corrections
- m.mesh_base837=holder.transform
- m.mesh_weapon837=weapon
- m.mesh_sheath838=sheath
- FLEX845.install(m,meshes)
  m.mesh_mats837=mats
  m.mesh_alpha837=-1.0
  # Capture anatomical left at bind time, not from the turning shoulders.
