@@ -1,0 +1,91 @@
+name: SOL FK correct finishing side QA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fk-bake881.yml'
+      - 'qa/fk/bake881.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: sol-fk-881-candidate
+  cancel-in-progress: true
+
+jobs:
+  bake:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve verified reference animation telemetry
+        uses: actions/download-artifact@v4
+        with:
+          name: sol-animation-qa
+          run-id: 49745383673
+          github-token: ${{ github.token }}
+          path: reference870
+      - name: Author fixed FK animation keyframes
+        run: |
+          python3 -m pip install --quiet numpy scipy pandas
+          python3 -c 'import zipfile; z=zipfile.ZipFile("reference870.zip","w"); z.write("reference870/bones.csv","bones.csv"); z.write("reference870/metrics.csv","metrics.csv"); z.close()'
+          mkdir -p updates/files/0.8.73/assets
+          python3 qa/fk/bake881.py reference870.zip updates/files/0.8.73/assets/akane_fk881.json
+      - name: Save generated candidate and hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib
+          m=json.loads(pathlib.Path("updates/manifest.json").read_text(encoding="utf-8-sig"))
+          assert m["version"]=="0.8.72"
+          paths=["scripts/akane_choreography846.gd","assets/akane_fk881.json","project.godot","scripts/season.gd","scripts/client_ui.gd"]
+          files=[]
+          for path in paths:
+              src="updates/files/0.8.73/"+path
+              files.append(dict(path=path,operation="download",source=src,sha256=hashlib.sha256(pathlib.Path(src).read_bytes()).hexdigest()))
+          pathlib.Path("qa/candidate.json").write_text(json.dumps(dict(enabled=True,**{"from":"0.8.72","to":"0.8.73"},files=files),indent=2)+"\n")
+          PY
+          git config user.name 'SOL FK Build'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add updates/files/0.8.73/assets/akane_fk881.json qa/candidate.json
+          git commit -m "Generate immutable 0.8.73 FK animation clip asset and candidate"
+          git push origin HEAD:main
+      - name: Reconstruct verified FK project
+        run: |
+          mkdir -p "$RUNNER_TEMP/sol-qa-output"
+          echo "SOL_QA_OUTPUT=$RUNNER_TEMP/sol-qa-output" >> "$GITHUB_ENV"
+          python3 qa/materialize.py --out "$RUNNER_TEMP/sol-project"
+      - name: Install Godot 4.4.1
+        shell: bash
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list /etc/apt/sources.list.d/microsoft-prod.sources
+          sudo apt-get update -qq -o Acquire::Retries=3
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0 unzip
+          curl -fL --retry 3 --connect-timeout 15 'https://github.com/godotengine/godot-builds/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip' -o "$RUNNER_TEMP/godot.zip"
+          unzip -q "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64"
+          echo "GODOT=$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Import project and check scripts
+        run: |
+          "$GODOT" --headless --path "$RUNNER_TEMP/sol-project" --editor --import --quit --log-file "$SOL_QA_OUTPUT/import.log"
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$SOL_QA_OUTPUT/import.log"; then exit 1; fi
+      - name: Render four-camera FK validation
+        run: |
+          timeout 600 xvfb-run -a -s '-screen 0 1280x1024x24 +extension GLX' "$GODOT" --path "$RUNNER_TEMP/sol-project" --rendering-method gl_compatibility --windowed --log-file "$SOL_QA_OUTPUT/godot.log" res://AnimationQA.tscn
+          if grep -Eq 'SCRIPT ERROR:|SOL FK animation asset missing' "$SOL_QA_OUTPUT/godot.log"; then exit 1; fi
+      - name: Assess FK quality
+        if: always()
+        run: python3 qa/assess.py "$SOL_QA_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sol-fk-881-qa
+          path: ${{ runner.temp }}/sol-qa-output
+          retention-days: 3
+          if-no-files-found: warn
