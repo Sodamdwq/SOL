@@ -7,7 +7,7 @@
       "path": "scripts/akane_choreography846.gd",
       "operation": "download",
       "source": "updates/files/0.8.48/scripts/akane_choreography846.gd",
-      "sha256": "ccfcb9ec5cf8195d4b28952157ce462efad86db759e5670cf1076bab494d7fbc"
+      "sha256": "c63115b26d2325f3f7632bc8aa174fb0f0cbbcee663925096fdb4ca0f604a018"
     },
     {
       "path": "project.godot",
