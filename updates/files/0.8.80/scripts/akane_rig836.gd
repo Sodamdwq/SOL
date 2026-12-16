@@ -421,7 +421,9 @@ static func pose836(m:Dictionary,u:Dictionary,t:float,dt:float,death:float=-1.0)
  elif u.has("akane_dash831") or kind==2:
   var dash:Dictionary=u.get("akane_dash831",{})
   motion_kind=2
-  motion_reverse=bool(dash.get("second",u.get("akane_pose_reverse820",false)))
+  if not dash.is_empty(): m.e_reverse880=bool(dash.get("second",false))
+  elif p<.15: m.e_reverse880=bool(u.get("akane_pose_reverse820",false))
+  motion_reverse=bool(m.get("e_reverse880",false))
   f=dash838(base,p,motion_reverse)
  elif kind==0: f=cut838(base,p,bool(u.get("akane_pose_reverse820",false)),true)
  elif kind==1: f=guard838(base,p)
@@ -438,7 +440,8 @@ static func pose836(m:Dictionary,u:Dictionary,t:float,dt:float,death:float=-1.0)
  # Extend the visual counter without altering the gameplay lock window.
  var block_age=t-float(u.get("akane_block_frame820",-999.0))
  var w_counter=-1.0
- if block_age>=0.0 and block_age<.34 and (kind in [-1,1]) and int(charge.get("i",-1))!=3:
+ var block_in_current_guard=kind==1 and float(u.get("akane_block_frame820",-999.0))>=start
+ if block_age>=0.0 and (block_age<.34 or block_in_current_guard) and (kind in [-1,1]) and int(charge.get("i",-1))!=3:
   motion_kind=1
   motion_p=maxf(.24,p if kind==1 else 1.0)
   w_counter=clampf(block_age/.34,0.0,1.0)
