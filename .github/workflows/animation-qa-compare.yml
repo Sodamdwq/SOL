@@ -48,6 +48,10 @@ jobs:
       - name: Import project and check scripts
         run: |
           "$GODOT" --headless --path "$RUNNER_TEMP/sol-project" --editor --import --quit --log-file "$SOL_QA_OUTPUT/import.log"
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Compile Error:' "$SOL_QA_OUTPUT/import.log"; then
+            echo "::error::Godot script compilation failed; refusing to render invalid animation"
+            exit 1
+          fi
       - name: Render four-camera animation QA
         shell: bash
         run: |
