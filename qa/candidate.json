@@ -1,31 +1,31 @@
 {
   "enabled": false,
-  "from": "0.8.57",
-  "to": "0.8.58",
+  "from": "0.8.58",
+  "to": "0.8.59",
   "files": [
     {
       "path": "scripts/akane_choreography846.gd",
       "operation": "download",
-      "source": "updates/files/0.8.58/scripts/akane_choreography846.gd",
-      "sha256": "6602490393a7dca21dad829f036a5e6198e5561995b77744043514594c44e420"
+      "source": "updates/files/0.8.59/scripts/akane_choreography846.gd",
+      "sha256": "5eb2abb5592c8d81f69305db19ae69b383aeb29449d8755b4a4b84ff81d7af7a"
     },
     {
       "path": "project.godot",
       "operation": "download",
-      "source": "updates/files/0.8.58/project.godot",
-      "sha256": "72540c2222ac037dd8197a29affc2f84d98cf2077aab4e4d0b8cd2977df7fb41"
+      "source": "updates/files/0.8.59/project.godot",
+      "sha256": "f893d3bde5afd3e0f7706fdbdce657f82c9c83d591f5f16784b532a1cbdcbdb0"
     },
     {
       "path": "scripts/season.gd",
       "operation": "download",
-      "source": "updates/files/0.8.58/scripts/season.gd",
-      "sha256": "4738edb74f970a9df3467905ce2bf13b6612c75ce8441f2d61e53235c6fc0bdf"
+      "source": "updates/files/0.8.59/scripts/season.gd",
+      "sha256": "a24bed289151aade76d30f250a4ecbc84d2fd3c67c5d7d835c7dee5d5fa5b5e2"
     },
     {
       "path": "scripts/client_ui.gd",
       "operation": "download",
-      "source": "updates/files/0.8.58/scripts/client_ui.gd",
-      "sha256": "566eb5b8ded78c4444db1ba4eef8ce55d632028da6d6ca45478c32afa04d3ebc"
+      "source": "updates/files/0.8.59/scripts/client_ui.gd",
+      "sha256": "f87e0ccc07c91584a243d74146d4a9fd4b4548f5b4b2fdbc07de3537737dd2f0"
     }
   ]
 }
