@@ -1,0 +1,739 @@
+extends RefCounted
+# Experimental private/evaluation character asset. Keep the original rig as a
+# fallback and animation driver. Never require a network connection to play.
+const DRIVER = preload("res://scripts/akane_rig836.gd")
+const WEAPON838 = preload("res://scripts/akane_weapon838.gd")
+const PRECISION839 = preload("res://scripts/akane_precision839.gd")
+const CHOREO846 = preload("res://scripts/akane_choreography846.gd")
+const FLEX845 = preload("res://scripts/akane_flex845.gd")
+const MODEL_URL = "https://cdn.creativeclaw.co/u/0f037137/3d-models/43c728c6-8f34-4cbe-a640-ee48a220bb17.glb"
+const CACHE = "user://akane_rigged_837.glb"
+const LOCAL = "res://assets/akane_rigged_837.glb"
+const MODEL_BYTES = 1968712
+static var template837:Node3D
+static var requested837=false
+
+
+static func valid837(bytes:PackedByteArray,expected:int=0)->bool:
+ return bytes.size()>=20 and bytes.size()<=8*1024*1024 and (expected==0 or bytes.size()==expected) and bytes.decode_u32(0)==0x46546C67 and bytes.decode_u32(4)==2 and bytes.decode_u32(8)==bytes.size()
+
+static func load837(path:String,expected:int=0)->bool:
+ if not FileAccess.file_exists(path): return false
+ var bytes=FileAccess.get_file_as_bytes(path)
+ if not valid837(bytes,expected): return false
+ var doc=GLTFDocument.new()
+ var state=GLTFState.new()
+ if doc.append_from_file(path,state)!=OK: return false
+ var root=doc.generate_scene(state)
+ if not root is Node3D:
+  if is_instance_valid(root): root.free()
+  return false
+ template837=root
+ print("SOL Akane: textured GLB loaded")
+ return true
+
+static func start837(host:Node):
+ if requested837: return
+ CHOREO846.cleanup846()
+ requested837=true
+ if load837(LOCAL) or load837(CACHE,MODEL_BYTES): return
+ var req=HTTPRequest.new()
+ req.timeout=45.0
+ req.body_size_limit=8*1024*1024
+ host.add_child(req)
+ req.request_completed.connect(func(result:int,status:int,_headers:PackedStringArray,bytes:PackedByteArray):
+  if result==HTTPRequest.RESULT_SUCCESS and status==200 and valid837(bytes,MODEL_BYTES):
+   var f=FileAccess.open(CACHE,FileAccess.WRITE)
+   if f!=null:
+    f.store_buffer(bytes)
+    f.close()
+    if not load837(CACHE,MODEL_BYTES): push_warning("Akane GLB import failed; retaining original character.")
+  else: push_warning("Akane GLB download failed; retaining original character.")
+  req.queue_free()
+ )
+ if req.request(MODEL_URL)!=OK:
+  req.queue_free()
+  push_warning("Akane GLB download could not start; retaining original character.")
+
+static func gather837(node:Node,skeletons:Array,meshes:Array):
+ if node is Skeleton3D: skeletons.append(node)
+ if node is MeshInstance3D and node.mesh!=null: meshes.append(node)
+ if node is AnimationPlayer: node.stop()
+ if node is Camera3D: node.current=false
+ if node is Light3D: node.hide()
+ for c in node.get_children(): gather837(c,skeletons,meshes)
+
+static func clean837(s:String)->String:
+ var n=s.to_lower().replace("mixamorig","").replace("armature","").replace("bip001","").replace("bip01","")
+ var out=""
+ for c in n:
+  if c in "abcdefghijklmnopqrstuvwxyz0123456789": out+=c
+ return out
+
+static func bone837(sk:Skeleton3D,aliases:Array)->int:
+ for alias in aliases:
+  for i in range(sk.get_bone_count()):
+   if clean837(sk.get_bone_name(i))==alias: return i
+ for alias in aliases:
+  if String(alias).length()<4: continue
+  for i in range(sk.get_bone_count()):
+   if clean837(sk.get_bone_name(i)).ends_with(alias): return i
+ return -1
+
+static func mapping837(sk:Skeleton3D)->Dictionary:
+ var a={
+  1:["hips","pelvis","hip","hipcenter","rootpelvis"],
+  2:["spine","spine0","spine01","lowerback","abdomen","spine1"],
+  3:["upperchest","chest","spine2","spine02","spine03","upperback","spine3","spine1"],
+  4:["neck","neck1","neck01"],
+  5:["head","head1","head01"],
+  6:["leftarm","leftupperarm","upperarml","lupperarm","upperarmleft","arml","larm","leftshoulderjoint"],
+  7:["leftforearm","leftlowerarm","forearml","lforearm","lowerarml","llowerarm","leftelbow","elbowleft"],
+  8:["lefthand","handl","lhand","leftwrist","wristl"],
+  9:["rightarm","rightupperarm","upperarmr","rupperarm","upperarmright","armr","rarm","rightshoulderjoint"],
+  10:["rightforearm","rightlowerarm","forearmr","rforearm","lowerarmr","rlowerarm","rightelbow","elbowright"],
+  11:["righthand","handr","rhand","rightwrist","wristr"],
+  12:["leftupleg","leftupperleg","leftthigh","thighl","lthigh","upperlegl","lupperleg","leftlegupper"],
+  13:["leftleg","leftlowerleg","leftshin","calfl","lcalf","shinl","lshin","lowerlegl","leftknee"],
+  14:["leftfoot","footl","lfoot","leftankle","anklel"],
+  15:["rightupleg","rightupperleg","rightthigh","thighr","rthigh","upperlegr","rupperleg","rightlegupper"],
+  16:["rightleg","rightlowerleg","rightshin","calfr","rcalf","shinr","rshin","lowerlegr","rightknee"],
+  17:["rightfoot","footr","rfoot","rightankle","ankler"],
+  18:["ponytail","ponytail1","hair1","hairbase"],
+  19:["ponytail2","hair2","hairmid"],
+  20:["ponytail3","hair3","hairtip"],
+  21:["coatl","leftcoat","skirtl","leftskirt"],
+  22:["coatr","rightcoat","skirtr","rightskirt"]
+ }
+ var m={}
+ for i in a:
+  var b=bone837(sk,a[i])
+  if b>=0 and not b in m.values(): m[i]=b
+ return m
+
+static func depth837(sk:Skeleton3D,i:int)->int:
+ var depth=0
+ while i>=0 and depth<256:
+  i=sk.get_bone_parent(i)
+  depth+=1
+ return depth
+
+static func rest_point837(body:Node3D,sk:Skeleton3D,i:int)->Vector3:
+ return body.to_local(sk.to_global(sk.get_bone_global_rest(i).origin))
+
+static func bounds837(body:Node3D,meshes:Array)->Dictionary:
+ var lo=Vector3(INF,INF,INF)
+ var hi=Vector3(-INF,-INF,-INF)
+ for item in meshes:
+  var mi:MeshInstance3D=item
+  var box=mi.get_aabb()
+  for k in range(8):
+   var p=body.to_local(mi.to_global(box.get_endpoint(k)))
+   lo=lo.min(p); hi=hi.max(p)
+ return {"lo":lo,"hi":hi}
+
+# The original hand-sculpted SOL model is a separate collection of
+# procedural meshes, never a recolour of the imported GLB. Attach those
+# meshes to the same normalized humanoid bones used by the current FK.
+# One continuous weighted textile mesh from shoulder to wrist or hip to
+# ankle. The elbow and knee rings blend adjacent bones instead of
+# displaying disconnected rigid cylinders through bent joints.
+static func limb_mesh891(body:Node3D,sk:Skeleton3D,ids:Array,leg:bool,bare_shoulder:bool=false)->MeshInstance3D:
+ var a=rest_point837(body,sk,int(ids[0]))
+ var b=rest_point837(body,sk,int(ids[1]))
+ var c=rest_point837(body,sk,int(ids[2]))
+ var u=(b-a).normalized()
+ var v=(c-b).normalized()
+ var mid=(u+v).normalized()
+ if mid.length_squared()<.001: mid=u
+ var l1=a.distance_to(b)
+ var l2=b.distance_to(c)
+ var upper= .096 if leg else .068
+ var joint= .060 if leg else .048
+ var end= .056 if leg else .043
+ var rows=[
+  [a-u*.035,u,upper*.79,0.0],
+  [a+u*l1*.07,u,upper,0.0],
+  [a+u*l1*.35,u,upper*.96,0.0],
+  [a+u*l1*.67,u,lerpf(upper,joint,.65),.0],
+  [b-u*l1*.17,u,joint*1.08,.10],
+  [b-u*l1*.07,(u+mid).normalized(),joint,.28],
+  [b,mid,joint,.50],
+  [b+v*l2*.08,(v+mid).normalized(),joint,.72],
+  [b+v*l2*.20,v,joint*1.07,.92],
+  [b+v*l2*.39,v,joint*1.09,1.0],
+  [b+v*l2*.68,v,lerpf(joint,end,.5),1.0],
+  [c-v*.014,v,end,1.0],
+  [c+v*.021,v,end*.96,1.0]]
+ var st=SurfaceTool.new()
+ st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ st.set_smooth_group(0)
+ var count=24
+ var to_skeleton=sk.global_transform.affine_inverse()*body.global_transform
+ for row in rows:
+  var center:Vector3=row[0]
+  var axis:Vector3=row[1]
+  var depth=Vector3.BACK-axis*Vector3.BACK.dot(axis)
+  if depth.length_squared()<.0001: depth=Vector3.RIGHT-axis*Vector3.RIGHT.dot(axis)
+  depth=depth.normalized()
+  var across=axis.cross(depth).normalized()
+  var w=float(row[3])
+  for i in range(count):
+   var ang=TAU*i/count
+   var p=center+across*cos(ang)*float(row[2])+depth*sin(ang)*float(row[2])*.92
+   var tint=Color("2a2431")
+   var sleeve_t=center.distance_to(a)/maxf(.001,l1)
+   if bare_shoulder and sleeve_t<.26: tint=Color("e6bfae")
+   elif bare_shoulder and sleeve_t<.36: tint=Color("a82e45")
+   st.set_color(tint)
+   st.set_bones(PackedInt32Array([int(ids[0]),int(ids[1]),0,0]))
+   st.set_weights(PackedFloat32Array([1.0-w,w,0.0,0.0]))
+   st.add_vertex(to_skeleton*p)
+ for j in range(rows.size()-1):
+  for i in range(count):
+   var p=j*count+i
+   var q=j*count+(i+1)%count
+   for ix in [p,q,p+count,q,q+count,p+count]: st.add_index(ix)
+ st.generate_normals()
+ var mi=MeshInstance3D.new()
+ mi.name=("ContinuousLeg891_" if leg else "ContinuousSleeve891_")+str(ids[0])
+ mi.mesh=st.commit()
+ var mat=StandardMaterial3D.new()
+ mat.albedo_color=Color.WHITE
+ mat.vertex_color_use_as_albedo=true
+ mat.roughness=.86
+ mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+ mi.set_surface_override_material(0,mat)
+ var skin=Skin.new()
+ for i in range(sk.get_bone_count()): skin.add_bind(i,sk.get_bone_global_rest(i).affine_inverse())
+ sk.add_child(mi)
+ mi.skin=skin
+ mi.skeleton=NodePath("..")
+ mi.custom_aabb=AABB(Vector3(-200,-200,-200),Vector3(400,400,400))
+ return mi
+
+# A continuous, fitted wrap tunic with real skin weights through the
+# waist and chest. The neckline, sash and lapel are part of the surface,
+# not floating boxes or disconnected cylinders.
+static func torso899(body:Node3D,sk:Skeleton3D,mp:Dictionary)->MeshInstance3D:
+ var ids=[int(mp[1]),int(mp[2]),int(mp[3]),int(mp[4])]
+ var hip=rest_point837(body,sk,ids[0])
+ var neck=rest_point837(body,sk,ids[3])
+ var shoulder_l=rest_point837(body,sk,int(mp[6]))
+ var shoulder_r=rest_point837(body,sk,int(mp[9]))
+ var side=(shoulder_r-shoulder_l)
+ side.y=0.0
+ side=side.normalized()
+ if side.length_squared()<.001: side=Vector3.RIGHT
+ var front=Vector3.BACK-side*side.dot(Vector3.BACK)
+ front=front.normalized()
+ var span=shoulder_l.distance_to(shoulder_r)
+ var hw=rest_point837(body,sk,int(mp[12])).distance_to(rest_point837(body,sk,int(mp[15])))
+ var hip_r=clampf(hw*.78,.145,.205)
+ var shoulder_radii=clampf(span*.53,.18,.245)
+ var bottom=hip.y-.095
+ var top=neck.y+.045
+ var profile=[
+  [0.0,hip_r*.89,.105],[.10,hip_r,.128],[.22,hip_r*.96,.127],
+  [.34,hip_r*.81,.107],[.44,hip_r*.77,.105],[.54,hip_r*.87,.118],
+  [.66,shoulder_radii*.88,.142],[.76,shoulder_radii,.132],
+  [.84,shoulder_radii*.91,.115],[.91,shoulder_radii*.66,.091],
+  [.96,.080,.073],[1.0,.070,.068]]
+ var st=SurfaceTool.new()
+ st.begin(Mesh.PRIMITIVE_TRIANGLES)
+ st.set_smooth_group(0)
+ var count=72
+ var height_steps=72
+ var to_skeleton=sk.global_transform.affine_inverse()*body.global_transform
+ var rest_y=[]
+ for id in ids: rest_y.append(rest_point837(body,sk,id).y)
+ for j in range(height_steps+1):
+  var t=float(j)/height_steps
+  var row=profile[0]
+  var nxt=profile[1]
+  for i in range(profile.size()-1):
+   row=profile[i]
+   nxt=profile[i+1]
+   if t<=float(nxt[0]): break
+  var u=clampf((t-float(row[0]))/maxf(.001,float(nxt[0])-float(row[0])),0.0,1.0)
+  var w=lerpf(float(row[1]),float(nxt[1]),u)
+  var d=lerpf(float(row[2]),float(nxt[2]),u)
+  var y=lerpf(bottom,top,t)
+  var center=hip.lerp(neck,t)
+  center.y=y
+  var b0=ids[0]
+  var b1=ids[0]
+  var blend=0.0
+  if y>=float(rest_y[-1]):
+   b0=ids[-1]
+   b1=b0
+  elif y>float(rest_y[0]):
+   for i in range(ids.size()-1):
+    if y<=float(rest_y[i+1]):
+     b0=ids[i]
+     b1=ids[i+1]
+     blend=smoothstep(0.0,1.0,(y-float(rest_y[i]))/maxf(.001,float(rest_y[i+1])-float(rest_y[i])))
+     break
+  for i in range(count):
+   var ang=TAU*float(i)/count
+   var x=cos(ang)
+   var z=sin(ang)
+   var p=center+side*x*w+front*z*d
+   # Subtle fabric volume and diagonal folds around the waist.
+   var fold=.0035*sin(ang*5.0+t*14.0)*sin(PI*t)
+   p+= (side*x+front*z)*fold
+   var tint=Color("302933").lerp(Color("201c27"),.5+.5*cos(ang*3.0+t*8.0))
+   if t>.23 and t<.34:
+    tint=Color("8d233d") if t<.30 else Color("a82e45")
+    if t>.315 or t<.244: tint=Color("bd915f")
+   elif t>=.34:
+    # Asymmetrical wrap top: one shoulder and clavicle are uncovered.
+    var cutoff=.77+.15*maxf(0.0,-x)-.065*maxf(0.0,x)*maxf(0.0,z)
+    if t>cutoff and t<.97: tint=Color("e6bfae")
+    if absf(t-cutoff)<.018: tint=Color("a92e44")
+    if z>0.0 and t<cutoff and t>.34:
+     var seam=x-lerpf(-.57,.24,clampf((t-.34)/.48,0.0,1.0))
+     if absf(seam)<.088: tint=Color("ad3047")
+     if absf(seam+.11)<.027: tint=Color("c4a274")
+   if t>.958: tint=Color("23202c")
+   if t>.975 and t<.991: tint=Color("bfa074")
+   st.set_color(tint)
+   st.set_bones(PackedInt32Array([b0,b1,0,0]))
+   st.set_weights(PackedFloat32Array([1.0-blend,blend,0,0]))
+   st.add_vertex(to_skeleton*p)
+ for j in range(height_steps):
+  for i in range(count):
+   var p=j*count+i
+   var q=j*count+(i+1)%count
+   for ix in [p,q,p+count,q,q+count,p+count]: st.add_index(ix)
+ st.generate_normals()
+ var mi=MeshInstance3D.new()
+ mi.name="ClassicFittedTunic899"
+ mi.mesh=st.commit()
+ var mat=StandardMaterial3D.new()
+ mat.vertex_color_use_as_albedo=true
+ mat.albedo_color=Color.WHITE
+ mat.roughness=.82
+ mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+ mi.set_surface_override_material(0,mat)
+ var skin=Skin.new()
+ for i in range(sk.get_bone_count()): skin.add_bind(i,sk.get_bone_global_rest(i).affine_inverse())
+ sk.add_child(mi)
+ mi.skin=skin
+ mi.skeleton=NodePath("..")
+ mi.custom_aabb=AABB(Vector3(-200,-200,-200),Vector3(400,400,400))
+ return mi
+
+# Reuse ONLY the actual rigged hands from the Blood Moon mesh. The
+# classic head, hair, clothing and body remain independent geometry.
+# Both skins now have identical finger topology, weights and bind poses.
+static func shared_hands900(sk:Skeleton3D,mp:Dictionary,meshes:Array)->Array:
+ var left=int(mp[8])
+ var right=int(mp[11])
+ var side_by_bone={}
+ for b in range(sk.get_bone_count()):
+  var parent=b
+  while parent>=0:
+   if parent==left or parent==right:
+    side_by_bone[b]=0 if parent==left else 1
+    break
+   parent=sk.get_bone_parent(parent)
+ var result:Array=[]
+ var totals=[0,0]
+ for item in meshes:
+  var original:MeshInstance3D=item
+  if original.mesh==null or original.skin==null or original.mesh.get_blend_shape_count()>0: continue
+  var skin:Skin=original.skin
+  var bindings=[]
+  for b in range(skin.get_bind_count()):
+   bindings.append(int(side_by_bone.get(FLEX845.bind_bone(sk,skin,b),-1)))
+  var trimmed=ArrayMesh.new()
+  for si in range(original.mesh.get_surface_count()):
+   if original.mesh.surface_get_primitive_type(si)!=Mesh.PRIMITIVE_TRIANGLES: continue
+   var arr=original.mesh.surface_get_arrays(si)
+   var vertices:PackedVector3Array=arr[Mesh.ARRAY_VERTEX]
+   var bones=arr[Mesh.ARRAY_BONES]
+   var weights=arr[Mesh.ARRAY_WEIGHTS]
+   if vertices.is_empty() or bones==null or weights==null: continue
+   var slots=int(bones.size()/vertices.size())
+   if not slots in [4,8] or weights.size()!=bones.size(): continue
+   var left_weights=PackedFloat32Array()
+   var right_weights=PackedFloat32Array()
+   left_weights.resize(vertices.size())
+   right_weights.resize(vertices.size())
+   for i in range(vertices.size()):
+    for j in range(slots):
+     var index=i*slots+j
+     var bind=int(bones[index])
+     if bind<0 or bind>=bindings.size(): continue
+     if int(bindings[bind])==0: left_weights[i]+=float(weights[index])
+     elif int(bindings[bind])==1: right_weights[i]+=float(weights[index])
+   var indices:PackedInt32Array=PackedInt32Array()
+   if arr[Mesh.ARRAY_INDEX]!=null: indices=arr[Mesh.ARRAY_INDEX]
+   if indices.is_empty():
+    indices.resize(vertices.size())
+    for i in range(vertices.size()): indices[i]=i
+   var kept=PackedInt32Array()
+   for i in range(0,indices.size()-2,3):
+    var x=indices[i]
+    var y=indices[i+1]
+    var z=indices[i+2]
+    var l=(left_weights[x]+left_weights[y]+left_weights[z])/3.0
+    var r=(right_weights[x]+right_weights[y]+right_weights[z])/3.0
+    if maxf(l,r)<.43: continue
+    kept.append(x)
+    kept.append(y)
+    kept.append(z)
+    totals[0 if l>r else 1]+=1
+   if kept.is_empty(): continue
+   arr[Mesh.ARRAY_INDEX]=kept
+   trimmed.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arr,[],{},Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if slots==8 else 0)
+   trimmed.surface_set_material(trimmed.get_surface_count()-1,original.get_active_material(si))
+  if trimmed.get_surface_count()==0: continue
+  var part=MeshInstance3D.new()
+  part.name="SharedGripHands900_"+str(result.size())
+  original.get_parent().add_child(part)
+  part.transform=original.transform
+  part.mesh=trimmed
+  part.skin=skin
+  part.skeleton=part.get_path_to(sk)
+  result.append(part)
+ if totals[0]==0 or totals[1]==0:
+  for part in result: part.queue_free()
+  return []
+ print("SOL classic shared hand triangles ",totals)
+ return result
+
+static func classic_model885(body:Node3D,sk:Skeleton3D,source:Skeleton3D,mapping:Dictionary,flex:Dictionary,shared:Array)->Array:
+ var groups:Array=[]
+ var attached:Array=[]
+ var extra_meshes:Array=[]
+ var chain={6:7,7:8,9:10,10:11,12:13,13:14,15:16,16:17}
+ var base_scale=.83
+ var hip=rest_point837(body,sk,int(mapping[1]))
+ var chest=rest_point837(body,sk,int(mapping[3]))
+ var head=rest_point837(body,sk,int(mapping[5]))
+ var old_hip=source.get_bone_global_rest(1).origin
+ var old_head=source.get_bone_global_rest(5).origin
+ var hip_width=rest_point837(body,sk,int(mapping[12])).distance_to(rest_point837(body,sk,int(mapping[15])))
+ var width_scale=clampf(hip_width/.28,.72,1.12)
+ for i in range(DRIVER.BONES.size()):
+  var group=Node3D.new()
+  group.name="ClassicPart"+str(i)
+  groups.append(group)
+  if i==0:
+   body.add_child(group)
+   attached.append(group)
+   continue
+  var id=int(mapping.get(i,-1))
+  var pos=Vector3.ZERO
+  var orient=Basis.IDENTITY
+  var sz=Vector3(base_scale,base_scale,base_scale)
+  if id>=0 and i<18:
+   pos=rest_point837(body,sk,id)
+   if chain.has(i) and mapping.has(chain[i]):
+    var next=int(mapping[chain[i]])
+    var d=rest_point837(body,sk,next)-pos
+    if d.length_squared()>.000001:
+     var down=d.normalized()
+     var z=Vector3.BACK-down*Vector3.BACK.dot(down)
+     if z.length_squared()<.00001: z=Vector3.RIGHT-down*Vector3.RIGHT.dot(down)
+     z=z.normalized()
+     var y=-down
+     var x=y.cross(z).normalized()
+     orient=Basis(x,y,z).orthonormalized()
+     var old_length=source.get_bone_global_rest(i).origin.distance_to(source.get_bone_global_rest(int(chain[i])).origin)
+     var thickness=base_scale
+     if i in [12,15]: thickness=.78
+     elif i in [13,16]: thickness=.79
+     elif i in [6,9,7,10]: thickness=.81
+     sz=Vector3(thickness,clampf(d.length()/maxf(.01,old_length),.45,1.6),thickness)
+   elif i in [8,11]:
+    # Align the sculpted fingers with the actual hand's rest palm frame.
+    # The local +Z side is the inside of the palm (the curled fingers).
+    var previous=int(mapping[i-1])
+    var palm=PRECISION839.hand_info839(body,sk,id,previous)
+    var rest_frame=PRECISION839.world_basis839(body,sk)*sk.get_bone_global_rest(id).basis.orthonormalized()*palm.frame
+    orient=Basis(rest_frame.x,-rest_frame.y,-rest_frame.z).orthonormalized()
+    var hand_size=clampf(float(palm.length)/.075,.70,.95)
+    sz=Vector3(hand_size,hand_size,hand_size)
+   elif i in [1,2,3]:
+    # Fit torso widths to the actual shoulder span instead of treating
+    # narrow hip spacing as the width of every section.
+    var shoulders=rest_point837(body,sk,int(mapping[6])).distance_to(rest_point837(body,sk,int(mapping[9])))
+    sz.x=lerpf(width_scale,clampf(shoulders/.56,.76,1.18),.75 if i==3 else .25)
+    # Keep torso pieces overlapping when spine bones differ in length.
+    sz.y=clampf(hip.distance_to(chest)/.45,.80,1.22)
+   elif i==5:
+    # Face sits slightly in front of the neck, not behind the collar.
+    pos+=Vector3(0,.012,.025)
+    sz=Vector3(.87,.81,.87)
+   elif i==4:
+    pos+=Vector3(0,0,.012)
+    sz=Vector3(.82,.96,.84)
+  else:
+   # Ponytail/ribbon and coat panels use the existing secondary-motion
+   # bones, with attachment positions taken from the old sculpt's rest.
+   var parent=5 if i in [18,19,20,23,24] else 1
+   id=int(mapping.get(parent,mapping[1]))
+   var rest_old=source.get_bone_global_rest(i).origin
+   pos=(head if parent==5 else hip)+(rest_old-(old_head if parent==5 else old_hip))*base_scale
+   if i==18: pos=head+Vector3(0,.284,-.133)
+   elif i in [21,22]:
+    var side=-1.0 if i==21 else 1.0
+    pos=hip+Vector3(side*hip_width*.52,-.04,-.095)
+   var ids:Array=flex.get("ids",[])
+   if ids.size()>=4:
+    if i in [18,23,24]: id=int(ids[0])
+    elif i in [19,20]: id=int(ids[1])
+    elif i==21: id=int(ids[2])
+    elif i==22: id=int(ids[3])
+  var rest=body.global_transform.affine_inverse()*sk.global_transform*sk.get_bone_global_rest(id)
+  var attachment=BoneAttachment3D.new()
+  sk.add_child(attachment)
+  attachment.bone_idx=id
+  attachment.add_child(group)
+  group.transform=rest.affine_inverse()*Transform3D(orient.scaled(sz),pos)
+  attached.append(attachment)
+ DRIVER.quality_geometry886(groups)
+ if not shared.is_empty():
+  for id in [8,11]:
+   for child in groups[id].get_children():
+    groups[id].remove_child(child)
+    child.queue_free()
+  extra_meshes.append_array(shared)
+ extra_meshes.append(torso899(body,sk,mapping))
+ for group in groups:
+  for child in group.get_children():
+   if child is MeshInstance3D:
+    # Store the actual material as a surface override so the normal
+    # bush transparency path works for this independently built skin.
+    var mi:MeshInstance3D=child
+    var original=mi.material_override
+    if original!=null:
+     mi.material_override=null
+     for j in range(mi.mesh.get_surface_count()): mi.set_surface_override_material(j,original)
+    extra_meshes.append(mi)
+ for chain_ids in [[6,7,8],[9,10,11],[12,13,14],[15,16,17]]:
+  var ids=[]
+  for i in chain_ids: ids.append(int(mapping[i]))
+  extra_meshes.append(limb_mesh891(body,sk,ids,int(chain_ids[0])>=12,int(chain_ids[0])==9))
+ return extra_meshes
+
+static func install837(m:Dictionary)->bool:
+ if m.has("mesh837"): return true
+ if m.get("mesh_rejected837",false) or not is_instance_valid(template837): return false
+ var body:Node3D=m.body
+ var source:Skeleton3D=m.rig836
+ var holder=Node3D.new()
+ holder.name="AkaneTexturedModel"
+ holder.hide()
+ body.add_child(holder)
+ var imported=template837.duplicate()
+ holder.add_child(imported)
+ var skeletons:Array=[]
+ var meshes:Array=[]
+ gather837(imported,skeletons,meshes)
+ var sk:Skeleton3D
+ var mapping:Dictionary={}
+ for item in skeletons:
+  var candidate:Skeleton3D=item
+  var found=mapping837(candidate)
+  if found.size()>mapping.size(): sk=candidate; mapping=found
+ var required=[1,5,6,7,8,9,10,11,12,13,14,15,16,17]
+ var ok=is_instance_valid(sk) and not meshes.is_empty()
+ for i in required:
+  if not mapping.has(i): ok=false
+ if not ok:
+  if is_instance_valid(sk):
+   var names:Array=[]
+   for j in range(sk.get_bone_count()): names.append(sk.get_bone_name(j))
+   push_warning("Akane retarget: unsupported bone layout: "+str(names))
+  else: push_warning("Akane retarget: no usable humanoid skeleton.")
+  m.mesh_rejected837=true
+  holder.queue_free()
+  return false
+ sk.reset_bone_poses()
+ # Align the visual forward direction using toes when available, otherwise
+ # the left/right hip line (anatomical left is +X for a +Z-facing humanoid).
+ var axis=rest_point837(body,sk,int(mapping[12]))-rest_point837(body,sk,int(mapping[15]))
+ axis.y=0
+ var yaw=atan2(axis.z,axis.x)
+ var toe_l=bone837(sk,["lefttoebase","lefttoe","toel","ltoe","lefttoes"])
+ var toe_r=bone837(sk,["righttoebase","righttoe","toer","rtoe","righttoes"])
+ if toe_l>=0 and toe_r>=0:
+  var f=(rest_point837(body,sk,toe_l)-rest_point837(body,sk,int(mapping[14])))+(rest_point837(body,sk,toe_r)-rest_point837(body,sk,int(mapping[17])))
+  f.y=0
+  if f.length_squared()>.000001: yaw=-atan2(f.x,f.z)
+ holder.rotation.y=yaw
+ # Match existing SOL proportions and ground level without changing hitboxes.
+ var bounds=bounds837(body,meshes)
+ var lo:Vector3=bounds.lo
+ var hi:Vector3=bounds.hi
+ var height=hi.y-lo.y
+ if not is_finite(height) or height<=.001:
+  m.mesh_rejected837=true
+  holder.queue_free()
+  return false
+ var scale_factor=2.20/height
+ holder.scale=Vector3.ONE*scale_factor
+ var center=(lo+hi)*.5
+ holder.position=Vector3(-center.x*scale_factor,-lo.y*scale_factor,-center.z*scale_factor)
+ sk.force_update_all_bone_transforms()
+ # Center the actual skeletal root, not the off-center hair/clothing AABB.
+ var pelvis_center=rest_point837(body,sk,int(mapping[1]))
+ holder.position-=Vector3(pelvis_center.x,0.0,pelvis_center.z)
+ sk.force_update_all_bone_transforms()
+ # The legacy rig's left/right identifiers describe screen-side, so match
+ # their actual positions rather than imposing a mirrored humanoid.
+ if rest_point837(body,sk,int(mapping[9])).x<rest_point837(body,sk,int(mapping[6])).x:
+  for pair in [[6,9],[7,10],[8,11],[12,15],[13,16],[14,17],[21,22]]:
+   if mapping.has(pair[0]) and mapping.has(pair[1]):
+    var temp=mapping[pair[0]]
+    mapping[pair[0]]=mapping[pair[1]]
+    mapping[pair[1]]=temp
+ var order=mapping.keys()
+ order.sort_custom(func(a,b): return depth837(sk,int(mapping[a]))<depth837(sk,int(mapping[b])))
+ var conversion=(body.global_transform.affine_inverse()*sk.global_transform).basis.orthonormalized()
+ var corrections={}
+ # Bring a generated T/A pose into the original rig's rest limb directions
+ # before applying the authored combat rotations; do not change bone lengths.
+ var chain={6:7,7:8,9:10,10:11,12:13,13:14,15:16,16:17}
+ for i in chain:
+  var j:int=chain[i]
+  if not mapping.has(i) or not mapping.has(j): continue
+  var from_dir=conversion*(sk.get_bone_global_rest(int(mapping[j])).origin-sk.get_bone_global_rest(int(mapping[i])).origin)
+  var to_dir=source.get_bone_global_rest(j).origin-source.get_bone_global_rest(i).origin
+  if from_dir.length_squared()>.0000001 and to_dir.length_squared()>.0000001:
+   corrections[i]=Basis(Quaternion(from_dir.normalized(),to_dir.normalized()))
+ for pair in [[8,7],[11,10],[14,13],[17,16]]:
+  if corrections.has(pair[1]): corrections[pair[0]]=corrections[pair[1]]
+ var weapon=WEAPON838.attach838(body,false)
+ weapon.name="AkaneKatana"
+ var sheath=WEAPON838.attach838(body,true)
+ sheath.name="AkaneSaya"
+ m.mesh837=holder
+ m.mesh_skeleton837=sk
+ m.mesh_mapping837=mapping
+ m.mesh_order837=order
+ m.mesh_convert837=conversion
+ m.mesh_correction837=corrections
+ m.mesh_base837=holder.transform
+ m.mesh_weapon837=weapon
+ m.mesh_sheath838=sheath
+ FLEX845.install(m,meshes)
+ var classic=int(m.get("akane_skin884",1))==0
+ var visible_meshes:Array=meshes
+ if classic:
+  var shared=shared_hands900(sk,mapping,meshes)
+  for item in meshes: item.hide()
+  visible_meshes=classic_model885(body,sk,source,mapping,m.get("flex845",{}),shared)
+  m.shared_grip900=not shared.is_empty()
+ m.skin_outfit884=visible_meshes.size() if classic else 0
+ m.skin_id884=0 if classic else 1
+ var mats:Array=[]
+ for item in visible_meshes:
+  var mi:MeshInstance3D=item
+  var surfaces:Array=[]
+  for j in range(mi.mesh.get_surface_count()):
+   surfaces.append({"override":mi.get_surface_override_material(j),"base":mi.get_active_material(j)})
+  mats.append({"mesh":mi,"surfaces":surfaces})
+ m.mesh_mats837=mats
+ m.mesh_alpha837=-1.0
+ # Capture anatomical left at bind time, not from the turning shoulders.
+ var anatomical_left=bone837(sk,["leftupleg","leftupperleg","leftthigh","thighl","lthigh","upperlegl","lupperleg"])
+ var anatomical_right=bone837(sk,["rightupleg","rightupperleg","rightthigh","thighr","rthigh","upperlegr","rupperleg"])
+ var hip_width=rest_point837(body,sk,int(mapping[12])).distance_to(rest_point837(body,sk,int(mapping[15])))
+ m.saya_offset843=clampf(hip_width*.65,.15,.24)
+ m.saya_side843=-1.0
+ if anatomical_left>=0 and anatomical_right>=0:
+  m.saya_side843=signf(rest_point837(body,sk,anatomical_left).x-rest_point837(body,sk,anatomical_right).x)
+ PRECISION839.init839(m)
+ source.hide()
+ holder.show()
+ print("SOL Akane: GLB humanoid retarget installed, mapped bones ",mapping.size()," skin ",int(m.get("akane_skin884",1)))
+ return true
+
+static func alpha837(m:Dictionary,alpha:float):
+ if is_equal_approx(float(m.mesh_alpha837),alpha): return
+ m.mesh_alpha837=alpha
+ for entry in m.mesh_mats837:
+  var mesh:MeshInstance3D=entry.mesh
+  for i in range(entry.surfaces.size()):
+   var surface:Dictionary=entry.surfaces[i]
+   if alpha>=.99: mesh.set_surface_override_material(i,surface.override)
+   elif surface.base is BaseMaterial3D:
+    var mat:BaseMaterial3D=surface.base.duplicate()
+    mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+    var tint=mat.albedo_color
+    tint.a=alpha
+    mat.albedo_color=tint
+    mesh.set_surface_override_material(i,mat)
+
+static func update837(m:Dictionary,alpha:float=1.0):
+ if not install837(m): return
+ var source:Skeleton3D=m.rig836
+ var sk:Skeleton3D=m.mesh_skeleton837
+ var body:Node3D=m.body
+ var holder:Node3D=m.mesh837
+ var mapping:Dictionary=m.mesh_mapping837
+ var conv:Basis=m.mesh_convert837
+ var corrections:Dictionary=m.mesh_correction837
+ var base:Transform3D=m.mesh_base837
+ var weapon:Node3D=m.mesh_weapon837
+ var dt=maxf(.001,float(m.get("motion839",{}).get("dt",.016)))
+ var using_clip=CHOREO846.drive(m,weapon,dt)
+ if not using_clip:
+  m.erase("authored846")
+  m.erase("clip_sheath_side842")
+  source.force_update_all_bone_transforms()
+  var root_pose=source.get_bone_global_pose(0)
+  var turn=root_pose.basis.orthonormalized()
+  holder.transform=Transform3D(turn*base.basis,turn*base.origin+root_pose.origin)
+  for key in m.mesh_order837:
+   var i=int(key)
+   var j=int(mapping[i])
+   var motion=turn.inverse()*source.get_bone_global_pose(i).basis.orthonormalized()*source.get_bone_global_rest(i).basis.orthonormalized().inverse()
+   var correction:Basis=corrections.get(i,Basis.IDENTITY)
+   var desired=conv.inverse()*motion*correction*conv*sk.get_bone_global_rest(j).basis.orthonormalized()
+   var parent=sk.get_bone_parent(j)
+   var parent_basis=Basis.IDENTITY if parent<0 else sk.get_bone_global_pose(parent).basis.orthonormalized()
+   sk.set_bone_pose_rotation(j,(parent_basis.inverse()*desired).orthonormalized().get_rotation_quaternion())
+  sk.force_update_all_bone_transforms()
+  var hand=sk.get_bone_global_pose(int(mapping[11]))
+  var elbow=sk.get_bone_global_pose(int(mapping[10]))
+  var wrist=body.to_local(sk.to_global(hand.origin))
+  var forearm=wrist-body.to_local(sk.to_global(elbow.origin))
+  var hand_basis=source.get_bone_global_pose(11).basis.orthonormalized()
+  var palm=wrist+forearm.normalized()*.055
+  # Preserve original swordplay axes, with a small guard clearance.
+  var grip=hand_basis*Basis(Vector3.UP,.15)
+  var weapon_scale=clampf(float(m.get("weapon_scale841",.65)),.57,.76)
+  # This fallback transform is only needed during death. Active animation
+  # owns the single persistent weapon and never resets it to the proxy.
+  if not m.ik839.has("last_blade") or bool(m.get("motion839",{}).get("dead",false)):
+   weapon.transform=Transform3D(grip.scaled(Vector3.ONE*weapon_scale),palm+grip.z*(.09*weapon_scale))
+  PRECISION839.apply839(m,weapon,maxf(.001,float(m.get("motion839",{}).get("dt",.016))))
+ var sheath:Node3D=m.mesh_sheath838
+ var pelvis=sk.get_bone_global_pose(int(mapping[1]))
+ var pelvis_origin=body.to_local(sk.to_global(pelvis.origin))
+ # Both animation paths use the rendered pelvis orientation relative to
+ # bind, not the direction the proxy happens to be facing this frame.
+ var cb=(body.global_transform.affine_inverse()*sk.global_transform).basis.orthonormalized()
+ var rest_pelvis=sk.get_bone_global_rest(int(mapping[1])).basis.orthonormalized()
+ var hips=cb*pelvis.basis.orthonormalized()*rest_pelvis.inverse()*conv.inverse()
+ var sheath_side=float(m.get("saya_side843",-1.0))
+ if is_zero_approx(sheath_side): sheath_side=-1.0
+ # Saya mouth at the front/upper part of the left hip; closed tip extends
+ # back and slightly down, cutting edge up in the traditional obi carry.
+ var axis=(hips*Vector3(.09*sheath_side,-.18,-.98)).normalized()
+ var up=hips*Vector3.UP
+ var edge_down=-(up-axis*up.dot(axis)).normalized()
+ var saya_basis=Basis(edge_down,axis.cross(edge_down).normalized(),axis).orthonormalized()
+ var mouth=pelvis_origin+hips*Vector3(float(m.saya_offset843)*sheath_side,.075,.105)
+ var target_saya=Transform3D(saya_basis.scaled(Vector3.ONE*float(m.get("weapon_scale841",.65))),mouth)
+ sheath.transform=target_saya
+ FLEX845.step(m,dt)
+ WEAPON838.fade838(weapon,alpha)
+ WEAPON838.fade838(sheath,alpha)
+ alpha837(m,alpha)
