@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.12",
+  "version": "0.9.13",
   "updates": [
     {
       "from": "0.2.0",
@@ -6031,6 +6031,114 @@
       ],
       "from": "0.9.11",
       "to": "0.9.12"
+    },
+    {
+      "files": [
+        {
+          "path": "assets/kane_model913_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.13/assets/kane_model913_0.b64",
+          "sha256": "4813fca16065f383e9394b15dff26735cb38678088756346907be9023614ddae"
+        },
+        {
+          "path": "assets/kane_model913_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.13/assets/kane_model913_1.b64",
+          "sha256": "bda413245bc7ecb0f33cc2ea741888a87ebb83df58368867716f02cac8996d76"
+        },
+        {
+          "path": "assets/kane_model913_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.13/assets/kane_model913_2.b64",
+          "sha256": "6d4c17937e29a283515ae57cfe62b137c00016da6a947153f423cd12c63710e3"
+        },
+        {
+          "path": "assets/kane_model913_3.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.13/assets/kane_model913_3.b64",
+          "sha256": "571883c61d75daac201cea02034dc16b319ca0242991610bbb40e42286ac9f35"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/arena_v70.gd",
+          "sha256": "8bebe61b4d159e10825b75ed1970188b0e3f797e50937fa757c8f1f1fffa1422"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/client_ui.gd",
+          "sha256": "114936c55a0e44736e18826107c97474a11604ecb9a0b7abdc2aa3df9ec9e74b"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/combat.gd",
+          "sha256": "c98b3af6d13e3463a297a21a98d7b41e351caa867b479ea4c160258bc7ea41aa"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/data.gd",
+          "sha256": "3fb2004b1005e558338bd48d299ab6203354f732f2e3d00997432556b06a04c7"
+        },
+        {
+          "path": "scripts/kane_combat912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/kane_combat912.gd",
+          "sha256": "f9709bbc92f0535831bea3e1a5dfecf09ea99151db3176703c3338756fef9bc5"
+        },
+        {
+          "path": "scripts/kane_fx913.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/kane_fx913.gd",
+          "sha256": "c4fbf248748067568902a05e7085e4f69b2eada3e4589c2c909d9f5d0952c12d"
+        },
+        {
+          "path": "scripts/kane_model912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/kane_model912.gd",
+          "sha256": "0037ee96ee0fe96ad7aa171691cfb19bf6b9cca700e9156bcc0184b536977fc3"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/main.gd",
+          "sha256": "4d16910bb0da4eb4809dd8c6aecba0e376ccf71937ae55526d3db1ec4e76ab70"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/presentation_v814.gd",
+          "sha256": "66d069b91423c9384b5b386ff69889f8185fd730256119705900cb5ec8766ff5"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/season.gd",
+          "sha256": "f1311fb22ea3c9c104803bc0e388dd3e7ae42f01af2e679df2e865095e219601"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/tactics_v83.gd",
+          "sha256": "b4120f20a53813c7d24d1cf8d3c5f48baa84a1f0715e1de8dde1afdd521e36d5"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.13/scripts/upgrade.gd",
+          "sha256": "b2b0c0288f1e6aa4c513e3879b2e2c8945d4483cec4852cf54bba4d678293871"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.13/project.godot",
+          "sha256": "adb0283033019f1e7b00be4ff843aae47a532db917d798183a1886ddc9e0ccc1"
+        }
+      ],
+      "from": "0.9.12",
+      "to": "0.9.13"
     }
   ]
 }
