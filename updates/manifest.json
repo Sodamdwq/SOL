@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.10",
+  "version": "0.9.11",
   "updates": [
     {
       "from": "0.2.0",
@@ -5845,6 +5845,60 @@
           "sha256": "1eed90f7b6e642b216327a857a1f2297c099c0bd44e362c02acb817f6afac5cf"
         }
       ]
+    },
+    {
+      "files": [
+        {
+          "path": "assets/shop911.json",
+          "operation": "download",
+          "source": "updates/files/0.9.11/assets/shop911.json",
+          "sha256": "babe2b0019ec4a8eece2500ff2878ad0111d6c2916ad51afc2bdf82027530cf7"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.11/scripts/aram_v71.gd",
+          "sha256": "4f0329e11de40ce632fa85f30e74fef9c7ad24c5b192294b865a0e26e331ea44"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.11/scripts/shop_v73.gd",
+          "sha256": "b4726e9c57c6978570c2597916ace1625869313647b59ec0a00de2d49107d9c1"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.11/scripts/tactics_v83.gd",
+          "sha256": "107ea9a3d1cdabcae88895206a91501c018e5c60124c77bf67be592b58d3b0e2"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.11/scripts/items_v89.gd",
+          "sha256": "c5bc3f06532359bd7f0f334d8c7b3bd8e8fd20e35d4dc07303ee54725db3d662"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.11/scripts/client_ui.gd",
+          "sha256": "dec8faca8898846bb6e05264cb3e2b194922e1127a0a054bb2e64329a9366dba"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.11/scripts/season.gd",
+          "sha256": "6d35d6d5e9315fdbc13a1e7a992c1e98d573ab2c765e0f8cdec2e8267f37bfbb"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.11/project.godot",
+          "sha256": "71e5462b90737e25b4fcad17e49a783a8010f0a7150cb9a46ec459e8106beb38"
+        }
+      ],
+      "from": "0.9.10",
+      "to": "0.9.11"
     }
   ]
 }
