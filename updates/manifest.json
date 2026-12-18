@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.11",
+  "version": "0.9.12",
   "updates": [
     {
       "from": "0.2.0",
@@ -5899,6 +5899,138 @@
       ],
       "from": "0.9.10",
       "to": "0.9.11"
+    },
+    {
+      "files": [
+        {
+          "path": "assets/kane912.json",
+          "operation": "download",
+          "source": "updates/files/0.9.12/assets/kane912.json",
+          "sha256": "ca8a205b20e161c92914a71cc5b546c0535901b2593f7f14391b493b705cdee9"
+        },
+        {
+          "path": "assets/kane_model912_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.12/assets/kane_model912_0.b64",
+          "sha256": "b6a88fd156e3bce8c903a6b7c3d68c49e6f404c00656b7bbfb4efd0ab6fb2175"
+        },
+        {
+          "path": "assets/kane_model912_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.12/assets/kane_model912_1.b64",
+          "sha256": "212a90bb60c3d9e63800a64ef46746e790342439eb5b8ea464ce47bc51b094d4"
+        },
+        {
+          "path": "assets/kane_model912_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.12/assets/kane_model912_2.b64",
+          "sha256": "35545d0ab54b8e629e2c3ef5549e2fd6b3206d5025d64a642f6bd321d45c8221"
+        },
+        {
+          "path": "assets/kane_model912_3.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.12/assets/kane_model912_3.b64",
+          "sha256": "f2bd3dc0cfbe45809c5d4acce4893616b2c39a82347b795878096e3106f51b62"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/arena_v70.gd",
+          "sha256": "1e7bef995b254c541df39cc0b9adde250836eb15b9f3ac8a08ce0ca02e8d8acd"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/client_ui.gd",
+          "sha256": "7e6255514a1055b45457a6675387b4db4d3b5b8968e332690dae819bb06e4601"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/combat.gd",
+          "sha256": "2173380a126d43f36459e6331785b616822d2d6b0be1ac373f3497b4b5ed92ed"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/data.gd",
+          "sha256": "dd2bf5df5a2f880345ff3668a2dd47a1eaf934973edb0a9316e6c819b003570f"
+        },
+        {
+          "path": "scripts/hud_v62.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/hud_v62.gd",
+          "sha256": "8d9a611afdd1805b769120e17583787058ccc3bcb47d674e041b718fd2433255"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/items_v89.gd",
+          "sha256": "dc63d5ab49bcaaa1e4239b87c392ff1960ff7bd227551a884656f8eec336f108"
+        },
+        {
+          "path": "scripts/kane_combat912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/kane_combat912.gd",
+          "sha256": "b3af3e0e98ce770791d16102b4c8c063a019082d755a37d59261d23475cbdd0f"
+        },
+        {
+          "path": "scripts/kane_model912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/kane_model912.gd",
+          "sha256": "23d1bae3a3e755ca95e3be7ba4c748204071908437f0872229a70a2c37c068cd"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/main.gd",
+          "sha256": "0e3c0fd91143ec45d42121239adfc86bee46e7cfa53ccb5bc80fba46ed97f55a"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/presentation_v814.gd",
+          "sha256": "58b66a35802676e59e073483b14904dbf21b8f27c5af96d63ae5fb01d1f3fa78"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/season.gd",
+          "sha256": "bc857b06b10b3eb91d42c06237f6ea68c3779d2403b14c0b68a60254f70f3c7c"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/shop_v73.gd",
+          "sha256": "b9acc1c5309aa13c12d7392ab6300288b4649453b83bf71750be46ef3e439c03"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/tactics_v83.gd",
+          "sha256": "e884b6edea03e7edf791128d1654ac12b3fd5ddd886a796e50971bb09d84091f"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/upgrade.gd",
+          "sha256": "6e576a0d1e1ac99dc661ba3bf8e852c8c790403d39ed6b5cf96fa2bbdd6693a4"
+        },
+        {
+          "path": "scripts/visual.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.12/scripts/visual.gd",
+          "sha256": "968291d97cdf938b1e62c56916e200bb03a7a6f678c29559ca4698ba42ccf5b2"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.12/project.godot",
+          "sha256": "0cc4ae888344d09280f01cd8910ae9c98b0a7b0f4953cf86008a716ca136c151"
+        }
+      ],
+      "from": "0.9.11",
+      "to": "0.9.12"
     }
   ]
 }
