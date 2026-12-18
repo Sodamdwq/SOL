@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.9",
+  "version": "0.9.10",
   "updates": [
     {
       "from": "0.2.0",
@@ -5693,6 +5693,156 @@
           "operation": "download",
           "source": "updates/files/0.9.9/project.godot",
           "sha256": "693bc326bc1848f12ff1d006fa8c51d72cda3442c6f8549845757d9a440a89c4"
+        }
+      ]
+    },
+    {
+      "from": "0.9.9",
+      "to": "0.9.10",
+      "files": [
+        {
+          "path": "assets/akane910_00.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_00.json",
+          "sha256": "9e053c30c9f83cf41fb8f65550c65e8ca4ec9d5236521806de8d7f8432edd7eb"
+        },
+        {
+          "path": "assets/akane910_01.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_01.json",
+          "sha256": "af4911796851a56fbb106107618b4df6de25129fffb73270d032df670bbd30e8"
+        },
+        {
+          "path": "assets/akane910_02.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_02.json",
+          "sha256": "7e5d0ed4488c002ddc2c59bb1836d0da0d45aae0843cdedc6b6c8e6d9402165b"
+        },
+        {
+          "path": "assets/akane910_03.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_03.json",
+          "sha256": "36debc05197bbd615318da7c15222944df316e563a96d45d66c3e3cf28684315"
+        },
+        {
+          "path": "assets/akane910_04.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_04.json",
+          "sha256": "1353104914a7d2b05cbb7abe1248982b2873c83ddf280686aa80e0da6562002c"
+        },
+        {
+          "path": "assets/akane910_05.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_05.json",
+          "sha256": "b567aaca520dc6fdde909e9570bc0a43629d3933a5017a566d028020beef3e2e"
+        },
+        {
+          "path": "assets/akane910_06.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_06.json",
+          "sha256": "1202d6a22ed8f1840ae46783b927886970476e608d60eaebece1b27d3e682aaa"
+        },
+        {
+          "path": "assets/akane910_07.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_07.json",
+          "sha256": "0dfac711afbff3b0611eece25f86db6ecdca77a4b47e57ab294f690ef818a3b7"
+        },
+        {
+          "path": "assets/akane910_08.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_08.json",
+          "sha256": "8e3fb42697abbf9f35bee7c4bb66b398c2aaad5917ad5b8a0c9a78e050b4a857"
+        },
+        {
+          "path": "assets/akane910_09.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_09.json",
+          "sha256": "a8d1efa44007b9a3631bf5c2d091f3038f11f27eb98e13e7d2a45d8187d62b92"
+        },
+        {
+          "path": "assets/akane910_10.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_10.json",
+          "sha256": "0e1d86f3aecbddc25cd8cdab902214a0f920d302f9d26edc6e8a8109f0ed07cb"
+        },
+        {
+          "path": "assets/akane910_11.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_11.json",
+          "sha256": "ff32d83533a07472312894cd3a86532bf18aca7b7d6c1ecd0abcd9be83ea94c0"
+        },
+        {
+          "path": "assets/akane910_12.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_12.json",
+          "sha256": "114d4e91ea1c2e1d1e77fce1dc75b38e49b505cbacd4dad9cc419f2ee4fd8b1a"
+        },
+        {
+          "path": "assets/akane910_13.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_13.json",
+          "sha256": "ea7d332b51823cf77bd31b042335f4279530b2d2032ac0d4d08d943f5b2550d0"
+        },
+        {
+          "path": "assets/akane910_14.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_14.json",
+          "sha256": "582d99bc8866cf10adfb5b7ec7fd9ec1cef269bc29ffcc86f0af261b161f3203"
+        },
+        {
+          "path": "assets/akane910_15.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_15.json",
+          "sha256": "6dd616c99c59f2ec40bb8aa6fcfbd95f0b8b1ad94236e1e12ecc27dda0f5303e"
+        },
+        {
+          "path": "assets/akane910_16.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_16.json",
+          "sha256": "c91559006c114c79c7e891eeffa069a7e16fcc950bd215900cb32d3090dbd4cd"
+        },
+        {
+          "path": "assets/akane910_17.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_17.json",
+          "sha256": "b8780f2522d809c52354e8ae746e3ad2f7e82aff48b8013e42631b7e84a2c6c7"
+        },
+        {
+          "path": "assets/akane910_18.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_18.json",
+          "sha256": "9b38d5cf30e99a2cb306e757cb16adfc6343040cd1e36802be74615f8015f133"
+        },
+        {
+          "path": "assets/akane910_19.json",
+          "operation": "download",
+          "source": "updates/files/0.9.10/assets/akane910_19.json",
+          "sha256": "b69c117cc3c125db7606e7d049496fc16c93f9f8f10a1878d61759be0d99fb5f"
+        },
+        {
+          "path": "scripts/akane_mesh837.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.10/scripts/akane_mesh837.gd",
+          "sha256": "4fb5c32f333826ea33ac6886edc5c98dc146342c1b3eb4d14c3341fbdc6f5cfd"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.10/scripts/client_ui.gd",
+          "sha256": "2de8565e13edfc53d74cdcd1af297a13c861368efa30950aa102a3bb12d19a4d"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.10/scripts/season.gd",
+          "sha256": "39eb34fd6663828a73fc51a5254cb6b8326955aa1d0d49a47fc51d0f81375ee9"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.10/project.godot",
+          "sha256": "1eed90f7b6e642b216327a857a1f2297c099c0bd44e362c02acb817f6afac5cf"
         }
       ]
     }
