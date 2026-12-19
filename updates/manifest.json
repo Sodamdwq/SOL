@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.26",
+  "version": "0.9.27",
   "updates": [
     {
       "from": "0.2.0",
@@ -7201,6 +7201,42 @@
       ],
       "from": "0.9.25",
       "to": "0.9.26"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.27/project.godot",
+          "sha256": "64e536e9bc4618c72be9b6c90de954f35b6fd5f3aa46dca30c05754d537d61ec"
+        },
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.27/scripts/akane_v812.gd",
+          "sha256": "01d589df9c4e07a6431005c1842ad7bc339069ec6aa8db29c33ff30c95795ac4"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.27/scripts/client_ui.gd",
+          "sha256": "ffba7842b6525573ca9df7f2bf4c335230893b66fdbbf8d837c7da6d30b6d24a"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.27/scripts/data.gd",
+          "sha256": "c0556941988adee2ef42f3286c30a0761beb1bf4cbcfe27a35817fd5b4cf81d2"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.27/scripts/season.gd",
+          "sha256": "a6bfe1a70f0d654c7c621c1866519714ec73f838afd8c8d54f1531b4c5c8fcb3"
+        }
+      ],
+      "from": "0.9.26",
+      "to": "0.9.27"
     }
   ]
 }
