@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.15",
+  "version": "0.9.16",
   "updates": [
     {
       "from": "0.2.0",
@@ -6277,6 +6277,96 @@
       ],
       "from": "0.9.14",
       "to": "0.9.15"
+    },
+    {
+      "files": [
+        {
+          "path": "assets/kane_model916_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.16/assets/kane_model916_0.b64",
+          "sha256": "9be2db8113f7a58d401327d609fd1ead9ce925fcd2463bb996974e2bc48567bb"
+        },
+        {
+          "path": "assets/kane_model916_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.16/assets/kane_model916_1.b64",
+          "sha256": "b1165063b667d4a7f1e9546dabe32f6ec4643b9a3daf632561dbf50121104cae"
+        },
+        {
+          "path": "assets/kane_model916_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.16/assets/kane_model916_2.b64",
+          "sha256": "8ddedcdbacb893ab06826aa2ede61efcb233ec1faeeec94857c34844809cfae0"
+        },
+        {
+          "path": "assets/kane916.json",
+          "operation": "download",
+          "source": "updates/files/0.9.16/assets/kane916.json",
+          "sha256": "409d7535e5ab3d553e36addb8944da3fa5c69c9b8aa5dbc2819a51b9f400bbbe"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.16/scripts/arena_v70.gd",
+          "sha256": "383b93f3f503f26fc6dac030d9a3b621544f1f22a9df32ba4691d61c6cbd1531"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.16/scripts/audio_siege_v81.gd",
+          "sha256": "9c9537f2dd4db31fc6ca8c8fde39f752e5128cf1a4178b843bdfd8abfda94504"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.16/scripts/client_ui.gd",
+          "sha256": "74c739607fb5a34170bec6bcf0d2c799372150fb9f3880da6e808292b3995f8a"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.16/scripts/data.gd",
+          "sha256": "64edda761b29c9bff8ccf8174e3327fd31166b95684f0be35e1b52fe18ca343a"
+        },
+        {
+          "path": "scripts/kane_combat912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.16/scripts/kane_combat912.gd",
+          "sha256": "67f642f42e8bcd275a1a011c7e96003ab1923454460c88cc1ca599aa6dd40295"
+        },
+        {
+          "path": "scripts/kane_fx913.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.16/scripts/kane_fx913.gd",
+          "sha256": "63d812805cdc37a6b88ff410cf5bc711ab7dff3fd41bf804c26de2988e8f8f61"
+        },
+        {
+          "path": "scripts/kane_model912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.16/scripts/kane_model912.gd",
+          "sha256": "f97a343f3c48ba1e74d2aa38415fa1e92c70e884d3be624cc7494295eb50c9d1"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.16/scripts/season.gd",
+          "sha256": "0238968d9d42bbdfb9b668098d334b0bd38ea4b1b4be1d3dbd1a1112361f4f45"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.16/scripts/shop_v73.gd",
+          "sha256": "6f0327732f3e50e37f226c572e6cba36e08bbd2cbd88e715c1ff3bfe959d534f"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.16/project.godot",
+          "sha256": "107e08bdc261e5bf80d94cc3ee2cdb9924d1c6da1170349b5296d30a3b63e91c"
+        }
+      ],
+      "from": "0.9.15",
+      "to": "0.9.16"
     }
   ]
 }
