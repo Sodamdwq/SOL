@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.24",
+  "version": "0.9.25",
   "updates": [
     {
       "from": "0.2.0",
@@ -7093,6 +7093,78 @@
       ],
       "from": "0.9.23",
       "to": "0.9.24"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.25/project.godot",
+          "sha256": "89b7f86e7250c6355ec88ea6a14d1f53ca986e3aa3e1856e4a789093e52183dd"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.25/scripts/audio_siege_v81.gd",
+          "sha256": "9ee694c0039c551caf85ba9dcb2c39ac39ff1894184ed982a8133bca75a60c94"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.25/scripts/client_ui.gd",
+          "sha256": "757504edd680c030b6fdf3a7e860da088716b767adacdd5d0951b9da571dc5f6"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.25/scripts/combat.gd",
+          "sha256": "a2ec14ea205f7e7850cb1d92643d296443b7b4ede4a6794c83ce20b35d6cd087"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.25/scripts/data.gd",
+          "sha256": "f37ad8a05f4694214ccb7141768efe0f50dae62e3048ebd2ba069ff694e39fcd"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.25/scripts/kairon923.gd",
+          "sha256": "e0f24eb5fbe371ea3b11785d5b82e3a61b307c51a6f3fb9be8d06a8b5ad778b2"
+        },
+        {
+          "path": "scripts/kairon_art923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.25/scripts/kairon_art923.gd",
+          "sha256": "d551aa537585cae83c73b33b669ae31c76f404f175b804cc0b2b428fd6a53255"
+        },
+        {
+          "path": "scripts/knight_audio925.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.25/scripts/knight_audio925.gd",
+          "sha256": "5250331bb669026104af9ff998f210a4d7c6536f022deefca79f4f94a8cc91a2"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.25/scripts/season.gd",
+          "sha256": "f4f956e3df896af6ab363db8bb6e8d3376cb9edb5a9d6fa8f873b080e70082c2"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.25/scripts/tactics_v83.gd",
+          "sha256": "bc234717863231d51694099fa364b0c77b37d90f9f03e2674ea727de99b4d3cb"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.25/scripts/upgrade.gd",
+          "sha256": "96416326f37dfcb05221c668ec0ab721c929ad68598be625b3d0d353bcc0042f"
+        }
+      ],
+      "from": "0.9.24",
+      "to": "0.9.25"
     }
   ]
 }
