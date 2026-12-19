@@ -1,0 +1,190 @@
+extends RefCounted
+const V=preload("res://scripts/visual.gd")
+const HOT=Color("fff4b0")
+const GOLD=Color("ff9b2c")
+const EMBER=Color("fe4018")
+const MINT=Color("42e8ea")
+const UP=Vector3.UP
+static var material:StandardMaterial3D
+var mesh:ImmediateMesh
+var origin:Vector3
+var eye:Vector3
+var drawing=false
+
+static func bullet(parent,kind):
+ var color=MINT if kind==2 else GOLD
+ var length=1.32 if kind==3 else .93
+ V.segment(parent,Vector3(0,0,-length),Vector3.ZERO,.004,.076,color,1.25,6)
+ V.segment(parent,Vector3(0,0,-length*.52),Vector3(0,0,.05),.012,.05,HOT,1.8,6)
+ for s in [-1.,1.]:
+  V.segment(parent,Vector3(.07*s,0,-length*.84),Vector3(.04*s,0,-.09),.002,.013,color,.9,4)
+
+func attach(node):
+ if material==null:
+  material=StandardMaterial3D.new()
+  material.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+  material.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+  material.blend_mode=BaseMaterial3D.BLEND_MODE_ADD
+  material.cull_mode=BaseMaterial3D.CULL_DISABLED
+  material.vertex_color_use_as_albedo=true
+  material.no_depth_test=false
+ var layer=MeshInstance3D.new()
+ mesh=ImmediateMesh.new()
+ layer.mesh=mesh
+ layer.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ node.add_child(layer)
+
+func point(p,c,alpha):
+ mesh.surface_set_color(Color(c,clampf(alpha,0.,1.)))
+ mesh.surface_add_vertex(p-origin)
+
+func strip(a,b,w,v,col,alpha,end_alpha=-1.):
+ if a.distance_squared_to(b)<.000001 or alpha<=0.: return
+ if not drawing:
+  mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES,material)
+  drawing=true
+ var side=(b-a).cross(eye-a).normalized()
+ var e=alpha if end_alpha<0. else end_alpha
+ point(a-side*w,col,alpha)
+ point(a+side*w,col,alpha)
+ point(b+side*v,col,e)
+ point(a-side*w,col,alpha)
+ point(b+side*v,col,e)
+ point(b-side*v,col,e)
+
+func arc(center,r,start,span,w,col,alpha,steps):
+ var last=center+Vector3(sin(start),0,cos(start))*r
+ for j in range(1,steps+1):
+  var a=start+span*j/steps
+  var next=center+Vector3(sin(a),0,cos(a))*r
+  strip(last,next,w,w,col,alpha)
+  last=next
+
+func sparks(center,t,scale,col,count):
+ if t<0 or t>=1: return
+ for i in count:
+  var a=2.39996*i
+  var dir=Vector3(cos(a),.25+.66*sin(i*1.52),sin(a))
+  var tip=center+(dir*(.18+.92*t)*(.76+.24*cos(i*5.7))-UP*.54*t*t)*scale
+  strip(tip-dir*.29*scale,tip,.019*scale,.001,col,1.-t,0.)
+
+func reticle(center,t,red):
+ var color=EMBER if red else GOLD
+ var radius=1.16-.59*smoothstep(0.,1.,t)
+ var phase=1.57*(1.-t)*(1.-t)
+ for i in 4:
+  var a=i*PI/2+phase
+  var dir=Vector3(sin(a),0,cos(a))
+  arc(center,radius,a+.12,PI/2-.24,.024,color,.84,7)
+  strip(center+dir*(radius+.27),center+dir*(radius-.18),.055,.008,HOT,.96)
+ arc(center,radius+.14,0.,TAU*t,.018,HOT,.78,32)
+ if t>.68:
+  strip(center+UP*2.98,center+UP*2.46,.026,.014,color,(t-.68)*3.)
+  for s in [-1,1]: strip(center+UP*2.68+Vector3.RIGHT*.23*s,center+UP*2.44,.038,.008,color,.92)
+
+func render(g,m,u,action,elapsed,shot,salvo):
+ mesh.clear_surfaces()
+ drawing=false
+ origin=m.node.global_position
+ eye=g.camera.global_position
+ var dir=Vector3(sin(u.yaw),0,cos(u.yaw))
+ var right=Vector3(dir.z,0,-dir.x)
+ var tip=m.muzzle912.global_position
+ var fan=g.match_time-u.get("fanned912",-10.)<.14
+ if shot<.13 and shot>=0.:
+  var t=shot/.13
+  var color=MINT if fan else GOLD
+  var axis=(-m.muzzle912.global_basis.y).normalized()
+  var size=1.7 if salvo<.13 else 1.
+  for s in [-1,1]:
+   var spur=tip+axis*(.14+.18*t)+right*.09*s
+   strip(spur,spur+axis*.37*size+UP*.12*s,.045*size,.001,color,.72*(1.-t),0.)
+  strip(tip,tip+axis*.82*size*(1.-t),.13*size,.002,color,.76*(1.-t),0.)
+  strip(tip,tip+axis*.68*size,.08,.002,HOT,1.-t)
+  for a in [UP,-UP,right,-right]:
+   strip(tip,tip+a*.38*size+axis*.22,.065,.001,HOT,1.-t,0.)
+  sparks(tip,t,.55*size,color,7)
+ var reload_time=1.5-(u.get("reload_end",0.)-g.match_time)
+ if reload_time>.34 and reload_time<1.16 and action<0:
+  var t=(reload_time-.34)/.82
+  var hub=m.drum913.global_position
+  for j in 6:
+   var a=TAU*j/6.
+   var d=right*cos(a)+dir*sin(a)
+   var casing=hub+(right*.45+d*.41)*t+UP*(.67*t-2.32*t*t)
+   strip(casing,casing+.085*(d*cos(t*14)+UP*sin(t*14)),.016,.013,GOLD,1.-t*.55)
+  if t>.75: sparks(hub,(t-.75)*4.,.31,HOT,5)
+ if action==2:
+  var t=clampf(elapsed/.46,0.,1.)
+  for s in [-1.,1.]:
+   for i in 3:
+    var last=origin
+    for j in 11:
+     var f=1.-j*.1
+     var k=maxf(0.,t-j*.034)
+     var p=u.from912.lerp(u.to912,smoothstep(0.,1.,k))
+     p+=right*s*(.37+.08*i+.13*sin(k*PI))+UP*(.12+i*.15+.68*sin(k*PI))
+     if j>0: strip(last,p,.047*f,.04*f,MINT if i!=1 else HOT,f*.81)
+     last=p
+  sparks(u.from912+UP*.22,t,1.1,GOLD,14)
+ if u.get("land913",-5.)>g.match_time-.29:
+  var t=(g.match_time-u.land913)/.29
+  arc(u.to912+UP*.12,.35+t*.92,0.,TAU,.041,MINT,1.-t,32)
+  sparks(u.to912+UP*.21,t,.9,MINT,12)
+ if action==3 and not u.firing914:
+  var reach=g.RANGES[1][3]
+  var t=clampf(elapsed/1.35,0.,1.)
+  var base=origin+UP*.13
+  var yaw=u.yaw
+  for side in [-1,1]:
+   var edge=dir.rotated(UP,side*PI/4)
+   strip(base,base+edge*reach,.014,.034,EMBER,.4,.7)
+   arc(base,reach,yaw+side*PI/4,-side*t*PI/4,.035,HOT,.8,28)
+   arc(base,1.48-t*.6,yaw+side*PI*t,PI*.84,.04,GOLD,.73,26)
+  arc(base,reach,yaw-PI/4,PI/2,.028,EMBER,.64,48)
+  var marks=[]
+  for id in u.locks912:
+   if not g.units.has(id): continue
+   var v=g.units[id]
+   var delta=v.pos-u.pos
+   if v.dead or not g.visible_to(v,u.team) or not g.visible_to(v,g.local_team) or delta.length()>reach or delta.normalized().dot(dir)<.7071067: continue
+   marks.append(v)
+  marks.sort_custom(func(a,b):return a.hp<b.hp if a.hp!=b.hp else a.id<b.id)
+  for v in marks:
+   var aim=v.pos+UP
+   var red=u.execute912 and v==marks[0] and v.hp<=v.maxhp*(.10+.05*u.rank912)
+   reticle(v.pos+UP*.15,t,red)
+   if t>.94: strip(tip,aim,.011,.018,EMBER if red else GOLD,.25+.48*t)
+  for i in (8 if t>.9 else 0):
+   var a=i*PI/4+t*4.
+   var offset=right*cos(a)+UP*sin(a)
+   strip(tip+offset*(1.-t)*.8,tip,.018,.032,GOLD,.13,.73*t)
+ if salvo>=0. and salvo<.34:
+  if m.get("flash914",-1.)!=u.salvo912:
+   m.flash914=u.salvo912
+   m.ray914=tip
+  for row in u.volley914:
+   var age=g.match_time-row[0]
+   if age<0 or age>=.34: continue
+   var t=age/.34
+   var end=row[1]
+   var hit=end+UP
+   var finish=row[2]
+   var color=EMBER if finish else GOLD
+   if age<.094 and row[0]==u.salvo912:
+    var fade=1.-age/.094
+    strip(m.ray914,hit,.14*fade,.08*fade,color,.71*fade)
+    strip(m.ray914,hit,.04,.027,HOT,fade)
+   sparks(hit,t,1.64,color,16)
+   arc(end+UP*.14,.28+1.13*t,0.,TAU,.052,color,1.-t,26)
+   if finish:
+    strip(hit+UP*3.,end,.04,.18,EMBER,1.-t)
+    for s in [-1,1]:
+     strip(hit-right*s*.67+UP,hit+right*s*.67-UP,.052,.02,HOT,1.-t)
+ if drawing: mesh.surface_end()
+
+static func draw913(g,m,u,action,elapsed,shot,salvo):
+ if not m.has("fx913"):
+  m.fx913=load("res://scripts/kane_fx913.gd").new()
+  m.fx913.attach(m.node)
+ m.fx913.render(g,m,u,action,elapsed,shot,salvo)
