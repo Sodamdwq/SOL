@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.19",
+  "version": "0.9.20",
   "updates": [
     {
       "from": "0.2.0",
@@ -6553,6 +6553,72 @@
       ],
       "from": "0.9.18",
       "to": "0.9.19"
+    },
+    {
+      "files": [
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.20/scripts/arena_v70.gd",
+          "sha256": "b5ee45f78cb01b92b8918293eb533dd2d0a925859b1340544405783e81944b17"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.20/scripts/client_ui.gd",
+          "sha256": "f5515987f778297105967a875e5e5471b25c3421a042099a1a966fef74a50c1a"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.20/scripts/combat.gd",
+          "sha256": "7b003fba4943325928eb3ece75f931ce8da6fc1447c40c277fb3d019df46f82c"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.20/scripts/data.gd",
+          "sha256": "e22371c5973498d6a6e9393f52d9e9029b5aaf0f9b748db198ae4fc012a104e6"
+        },
+        {
+          "path": "scripts/kane_combat912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.20/scripts/kane_combat912.gd",
+          "sha256": "302a2caf277386b2fe8fc3669740d1e5e8a6c173bbd694c873b0d7f338ff14ec"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.20/scripts/main.gd",
+          "sha256": "cf5cd3811c4b2a29e0655ed987faab44bff51a693e6651e99ba1c8ec03090ecb"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.20/scripts/season.gd",
+          "sha256": "3debad3c1fdb4ac63260f9df31a76d75237737da6183e07c5fadaf17d8c5858d"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.20/scripts/shop_v73.gd",
+          "sha256": "a55c1218f71bd2dbb051fc82f755ddfacf6cb15e6f72782a9d12c1b717273173"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.20/scripts/tactics_v83.gd",
+          "sha256": "dfdc2ad042d19d1706ab02e7ea473534f596a9595ced5b83acb81142776798c2"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.20/project.godot",
+          "sha256": "fa2f719115e5a178c1bff6e0e13adbd412abb748605172bcf3617695896c452a"
+        }
+      ],
+      "from": "0.9.19",
+      "to": "0.9.20"
     }
   ]
 }
