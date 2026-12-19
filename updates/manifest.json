@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.25",
+  "version": "0.9.26",
   "updates": [
     {
       "from": "0.2.0",
@@ -7165,6 +7165,42 @@
       ],
       "from": "0.9.24",
       "to": "0.9.25"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.26/project.godot",
+          "sha256": "6586bd399bde71eae3fc1d00feb27611a001abf95b36dda36899e2e9bdfa6530"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.26/scripts/client_ui.gd",
+          "sha256": "8d17e3d2e6378c90da2e6959b019d2c0933ef132cf62c91e4b75c5f462317a41"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.26/scripts/data.gd",
+          "sha256": "644818b2dbc20b296b89b1e455917fe667cbcac88025f56f1d1a6abffded1eb6"
+        },
+        {
+          "path": "scripts/kane_combat912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.26/scripts/kane_combat912.gd",
+          "sha256": "58d1d4ce5f5e212655a90d7ae1b3d24cadc2a4e68ce7458b96db1b803a2a6220"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.26/scripts/season.gd",
+          "sha256": "cc626692c2f45d8ef65f8ccb8a178ad304c8ff7444a46988d253ea67c16a6878"
+        }
+      ],
+      "from": "0.9.25",
+      "to": "0.9.26"
     }
   ]
 }
