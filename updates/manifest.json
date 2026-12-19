@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.21",
+  "version": "0.9.22",
   "updates": [
     {
       "from": "0.2.0",
@@ -6739,6 +6739,216 @@
       ],
       "from": "0.9.20",
       "to": "0.9.21"
+    },
+    {
+      "files": [
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.22/scripts/season.gd",
+          "sha256": "2c2d48d34b1d993f2833a728f3aef26f1c3a97cc381f501972efd2044cb43b44"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.22/scripts/client_ui.gd",
+          "sha256": "3062c22feb59939a702eefdef1e3e2123634316220b50afb58de00e9cb997a90"
+        },
+        {
+          "path": "scripts/roster921.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.22/scripts/roster921.gd",
+          "sha256": "849c298abb65adedb856f6ac043c5dca489f05de2005d970cc27dd7e822f76d5"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.22/project.godot",
+          "sha256": "5362e211d18e3815cd039ee7be124e91c4ab57c4f00aa5147cc6f7ec297f9a4f"
+        },
+        {
+          "path": "assets/hero922_10_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_10_0.b64",
+          "sha256": "194703d54945023769976530c9867c58ad30bf62c621d7277c76a39e89a92fbd"
+        },
+        {
+          "path": "assets/hero922_10_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_10_1.b64",
+          "sha256": "42059ee3176e6339dcba1dd45f56bf08142ccee9b0f460e0fe01ea4d216f1458"
+        },
+        {
+          "path": "assets/hero922_10_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_10_2.b64",
+          "sha256": "366f40030e78bd20a70faf769ebd2322c51cfe54fc1e2e2b39a0a6aa47ae7994"
+        },
+        {
+          "path": "assets/hero922_11_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_11_0.b64",
+          "sha256": "8900b5291c1602b5367afb8b91a997a3e5cebebd75dfe6e5f2a37c4794c0862a"
+        },
+        {
+          "path": "assets/hero922_11_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_11_1.b64",
+          "sha256": "f216d5b5af994f846d71426f740fb24e34bc526ef227798d243d8adca2c438ee"
+        },
+        {
+          "path": "assets/hero922_11_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_11_2.b64",
+          "sha256": "885364237b8f076990b8e6b63f0634c867ed2c2f0e8b66fab6317f902898376f"
+        },
+        {
+          "path": "assets/hero922_2_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_2_0.b64",
+          "sha256": "5d86919095922e5d58aba36d03f67c026146bf9ea3721191bfbd6b952e34467d"
+        },
+        {
+          "path": "assets/hero922_2_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_2_1.b64",
+          "sha256": "e5080cc484c0961f3754a638c3d8958efab9e3fc840a73099873afb100bc8fc0"
+        },
+        {
+          "path": "assets/hero922_2_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_2_2.b64",
+          "sha256": "c34af492f637eab0c106f9764fc275ab96b46b8ce0ed66fca2370df6b243551c"
+        },
+        {
+          "path": "assets/hero922_3_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_3_0.b64",
+          "sha256": "b671fe8dfab3b831caa8d9df777cf0606ae67e8c586ea2692b7dc5a27f37be0f"
+        },
+        {
+          "path": "assets/hero922_3_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_3_1.b64",
+          "sha256": "c8eebdc13fa6b7c98abf7f575966e0d47df2a6dea2f9a71d6e33b2c012a0ac28"
+        },
+        {
+          "path": "assets/hero922_3_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_3_2.b64",
+          "sha256": "ea023b864be7ce9e35a732e76981a1cffc166b12864be57efbbf24b49883b83a"
+        },
+        {
+          "path": "assets/hero922_4_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_4_0.b64",
+          "sha256": "8e7cfdf0f27ae4105578d7170b288252f88f629f8099a2176ee20a5fd156816b"
+        },
+        {
+          "path": "assets/hero922_4_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_4_1.b64",
+          "sha256": "94476846d9ff253c91a23d7e234e0ba789100347bee7ecf930e21ec17a080d89"
+        },
+        {
+          "path": "assets/hero922_4_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_4_2.b64",
+          "sha256": "5fead9061a2d4871660c823a93bb842834c16b6d759807940a8d97f4661a1837"
+        },
+        {
+          "path": "assets/hero922_5_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_5_0.b64",
+          "sha256": "b0b0ed7bcbe31d9f7b53e2f2600e21e6fd7466c4e61c3a4946715f53585b7e55"
+        },
+        {
+          "path": "assets/hero922_5_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_5_1.b64",
+          "sha256": "56f9e2f4ffd966da0ba74b829e634b87b8d1a8a592214daa2535c2a0398ac7a0"
+        },
+        {
+          "path": "assets/hero922_5_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_5_2.b64",
+          "sha256": "927314e55b86faaafc9a286e61f514d8c7a412159b837728ac4e0f3530a1b4e2"
+        },
+        {
+          "path": "assets/hero922_6_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_6_0.b64",
+          "sha256": "918f360f42748ad9fe42e6c9ba00e24dcaffefbd0ce4decdd6d1d24fb6e3bb1f"
+        },
+        {
+          "path": "assets/hero922_6_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_6_1.b64",
+          "sha256": "55611d76b5fa41b91d9533a8acaecf3b3dbe2fcccf5f57d86149cf23d1f72935"
+        },
+        {
+          "path": "assets/hero922_6_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_6_2.b64",
+          "sha256": "96385112fc67828a6533afbc009449cd9825176b38c28a569e2efed44b4cc8b2"
+        },
+        {
+          "path": "assets/hero922_7_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_7_0.b64",
+          "sha256": "a59d3e3368324eec9d0982f15aaf7b14ac8c92d329254f2342d74ecd960592bc"
+        },
+        {
+          "path": "assets/hero922_7_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_7_1.b64",
+          "sha256": "cb29d8c6b68eaa4151ed04228eba02e248f5eb62fe59c9be07be18f402df5345"
+        },
+        {
+          "path": "assets/hero922_7_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_7_2.b64",
+          "sha256": "10f5583a4bd57dcbc45638fddaa6701c93240da8d0b405341577a92b9f89ed57"
+        },
+        {
+          "path": "assets/hero922_8_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_8_0.b64",
+          "sha256": "1081502b2cb12b37976538f05ce2f0bb4266f6f63ece359fe2cd0ac298752d27"
+        },
+        {
+          "path": "assets/hero922_8_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_8_1.b64",
+          "sha256": "dc3c9d905ef984dc468b748577e77f548ceb0605e44439cd2ac1912de940384f"
+        },
+        {
+          "path": "assets/hero922_8_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_8_2.b64",
+          "sha256": "e3a4d152364ef9e268451636430ff73b01f41f346b9870c19e0718bd0325b67e"
+        },
+        {
+          "path": "assets/hero922_9_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_9_0.b64",
+          "sha256": "802c4f7a54f24d455ca8819c1268c0bf18e63fab42d2088b01864132bb5cd998"
+        },
+        {
+          "path": "assets/hero922_9_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_9_1.b64",
+          "sha256": "457d60668a9980f5c539ef01dfe94fe2bcd1deec42b6098fdb2ad18c5f6a5955"
+        },
+        {
+          "path": "assets/hero922_9_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.22/assets/hero922_9_2.b64",
+          "sha256": "f0e065feb15177b542adccd5725ce7f95f2c911a784ffba51444c3f78f8fa6b4"
+        }
+      ],
+      "from": "0.9.21",
+      "to": "0.9.22"
     }
   ]
 }
