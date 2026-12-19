@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.18",
+  "version": "0.9.19",
   "updates": [
     {
       "from": "0.2.0",
@@ -6505,6 +6505,54 @@
       ],
       "from": "0.9.17",
       "to": "0.9.18"
+    },
+    {
+      "files": [
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.19/scripts/client_ui.gd",
+          "sha256": "b5e5978af6d5179b9cafb200bda5c2d177c3f4e5e82f1aac91d6629f3e587988"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.19/scripts/main.gd",
+          "sha256": "b711e43ddc66e81feb0f18616bf1aaf4fd04b3f63a440e1fb60ecabd44180a36"
+        },
+        {
+          "path": "scripts/practice_v87.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.19/scripts/practice_v87.gd",
+          "sha256": "fd168d8e955e1f291cc86e412fd780bfe2233546056ddcf96708f5461aafc0e3"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.19/scripts/season.gd",
+          "sha256": "0d9213b61fb0ee029b58b825b74e6966fcd5b88a26be7d4771e962eb106b71c5"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.19/scripts/shop_v73.gd",
+          "sha256": "88144311071ba623d7f6649082bb347f0ceb538055649f026be57ac262cd7de0"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.19/scripts/tactics_v83.gd",
+          "sha256": "edc8348e38c59ea4f44bc1df4198d43e4c469e136543404afbc829f2fd98e52f"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.19/project.godot",
+          "sha256": "f8dc1b009c5e34115c4438e82e5e353bd36af7f44998d85059b33212bad28a19"
+        }
+      ],
+      "from": "0.9.18",
+      "to": "0.9.19"
     }
   ]
 }
