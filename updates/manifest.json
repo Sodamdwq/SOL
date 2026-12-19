@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.16",
+  "version": "0.9.17",
   "updates": [
     {
       "from": "0.2.0",
@@ -6367,6 +6367,102 @@
       ],
       "from": "0.9.15",
       "to": "0.9.16"
+    },
+    {
+      "files": [
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/aram_v71.gd",
+          "sha256": "37fe7cf971854fc1b4088dd16825408f2e30093368de72384690915f17f8206d"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/client_ui.gd",
+          "sha256": "5ec572722e2427140f3cdd7ec4f3dc2ff9d8fbbe9f53e243a97425b5fb25728e"
+        },
+        {
+          "path": "scripts/combat_art917.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/combat_art917.gd",
+          "sha256": "4df1c93c8c3616477d55b79670b5e818b0959f828f500f2f49464c71a7a96aa5"
+        },
+        {
+          "path": "scripts/fog917.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/fog917.gd",
+          "sha256": "b36196fc8181ae2a9a65d0d632737907198751c3637be2af1d533c22fb3c3584"
+        },
+        {
+          "path": "scripts/hud_v62.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/hud_v62.gd",
+          "sha256": "adae952b848dd96c174f1bcfa2ebccf0e3fd97fc5a89029624d804261df5e8ed"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/items_v89.gd",
+          "sha256": "e4bda6f0332d1f322746ab6a1040f9341d5689722a0162b8f16eb294060d3304"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/main.gd",
+          "sha256": "c3ca268c0a1261c07404dc72f8c9e941e861895b9130f6b2b65e0aea6d9837ad"
+        },
+        {
+          "path": "scripts/polish.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/polish.gd",
+          "sha256": "f8b8cfcfefcea5f9cd60410d606ddabd7d1c72db3e20f6a654db9aedbff44be0"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/presentation_v814.gd",
+          "sha256": "c2a7c3d21f21f78539d612307da2d5b1b624e00383617095dd186d03c936a7e7"
+        },
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/reforge_v72.gd",
+          "sha256": "1811ec77f1551c3fb6cfce427692a6edeede542eff468a8ff68f9393648d0377"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/season.gd",
+          "sha256": "53284fa338349d682d5ac31f3cf30c4c38f3554dd13f6b4916f795bc93987edb"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/shop_v73.gd",
+          "sha256": "0a5d3ff04311fe7eeca38218efbf4b95b0f947090a27371b9657c9f89b9267eb"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/tactics_v83.gd",
+          "sha256": "aed498a24799f1d9d7cbc6eb239a50db8bbe1d290844a22974ef5d91168fbd72"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.17/scripts/upgrade.gd",
+          "sha256": "cdbde70e492aa92f08f1f41ea7ebd07cbe69c036e7de4f67360a84492a1a2a4e"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.17/project.godot",
+          "sha256": "10e1e83c9151151835534bdeb4a603c612ef1f536410c606c995c891e0dd01e8"
+        }
+      ],
+      "from": "0.9.16",
+      "to": "0.9.17"
     }
   ]
 }
