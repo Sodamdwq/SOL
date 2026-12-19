@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.23",
+  "version": "0.9.24",
   "updates": [
     {
       "from": "0.2.0",
@@ -7039,6 +7039,60 @@
       ],
       "from": "0.9.22",
       "to": "0.9.23"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.24/project.godot",
+          "sha256": "4a10a22e98a0ce064e52693b8883595c7b4f2c8ff5eb93865c98280de26e4ee9"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.24/scripts/client_ui.gd",
+          "sha256": "ce4f73b1e5aae65e1945602ac32bf0d54320de42c59ccd5350231019f29bc8a1"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.24/scripts/combat.gd",
+          "sha256": "02942c5ac22f44bc9c2151c6269406d82020174734267963d00b5564ae62615c"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.24/scripts/data.gd",
+          "sha256": "d88a85edd576cb5cbd90bfa68e4c7faab536e97ea8dd9443c69c0fc342c7c170"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.24/scripts/kairon923.gd",
+          "sha256": "434a973fa1717ebcc3558897c6e2575759851ec3cbfe1c1e32aba70620d75295"
+        },
+        {
+          "path": "scripts/kairon_art923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.24/scripts/kairon_art923.gd",
+          "sha256": "22d56cab792f5006ed5e428cac1d7d6c224df663827d7af5a0cfa8e0633b740f"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.24/scripts/presentation_v814.gd",
+          "sha256": "713382599f6fe672df245fd8d42a304e1a3687053d37b56a1e2103f865f5a685"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.24/scripts/season.gd",
+          "sha256": "bb96b5759848c34ca71db3ea7ad75308e7893c258bb0775e0fc8745a4c8f32dc"
+        }
+      ],
+      "from": "0.9.23",
+      "to": "0.9.24"
     }
   ]
 }
