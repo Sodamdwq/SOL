@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.20",
+  "version": "0.9.21",
   "updates": [
     {
       "from": "0.2.0",
@@ -6619,6 +6619,126 @@
       ],
       "from": "0.9.19",
       "to": "0.9.20"
+    },
+    {
+      "files": [
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.21/scripts/client_ui.gd",
+          "sha256": "e885d3ecb3334e992299034bbead37dad2f3210da00062777e934bafa8ce65e7"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.21/scripts/data.gd",
+          "sha256": "d37b5e9fffa3f7914d2814c3dfb91b395ebc7a37e5463b7ee67dec5191360d8b"
+        },
+        {
+          "path": "scripts/kane_combat912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.21/scripts/kane_combat912.gd",
+          "sha256": "e99a98a54494fb29b0b65572d73b070990eecb9326915c66ee7779eb8e2d5882"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.21/scripts/main.gd",
+          "sha256": "bce3310b3e1dc88b4540fe91936f6534ab8c1a2699890a18aa3f72467d26b71a"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.21/scripts/presentation_v814.gd",
+          "sha256": "4a9f4d2e85a1d08d94152245bcc9ef2b0d2a14f3fc032624d2896e7f4d5d1517"
+        },
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.21/scripts/reforge_v72.gd",
+          "sha256": "f0e9d699e54aa916c6dd2c0cd2afb8cf2db8a1433f2f3c37539ac3b1cc78480b"
+        },
+        {
+          "path": "scripts/roster921.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.21/scripts/roster921.gd",
+          "sha256": "a3bcff010b924795885cb2a84967b4d8a91fc5bd70dd681073b563d72da8bcd3"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.21/scripts/season.gd",
+          "sha256": "76058b567eaca36bed2e9a82d1f848025d9dca563fa46fcdd347a548481c8c5d"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.21/project.godot",
+          "sha256": "61b4a6c10db34643b09daa53fa265d78d62f45074ce999bb2a38a963ed502473"
+        },
+        {
+          "path": "assets/hero921_10.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.21/assets/hero921_10.b64",
+          "sha256": "6020614001715ad0b8e41ec3d73cc876dcf84e22b7c825f9011f73d485761e9c"
+        },
+        {
+          "path": "assets/hero921_11.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.21/assets/hero921_11.b64",
+          "sha256": "f3297f904ca41f1e31d04576c351f3066a822691429ff9eeea8af5b76d907113"
+        },
+        {
+          "path": "assets/hero921_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.21/assets/hero921_2.b64",
+          "sha256": "4c68d4809a3e7f3cc5d4e58fa71e8f4d20cab8b43c05e0731fe8205a2f575e27"
+        },
+        {
+          "path": "assets/hero921_3.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.21/assets/hero921_3.b64",
+          "sha256": "dd09ac54d9a79cf7092c51b55ed679b64f535c33123e8048af97965b1d39d4d7"
+        },
+        {
+          "path": "assets/hero921_4.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.21/assets/hero921_4.b64",
+          "sha256": "b1415c101878e4f9b2e40b26c6be5eba3b57e849ca66b9a204f9ad09c7101cc7"
+        },
+        {
+          "path": "assets/hero921_5.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.21/assets/hero921_5.b64",
+          "sha256": "b7935063dd986c2c6d8552380395b63c0702bfd9a8df25b44c0e0031eab5494f"
+        },
+        {
+          "path": "assets/hero921_6.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.21/assets/hero921_6.b64",
+          "sha256": "bf6ac4320dc02626a7f8044978cf47fe57ca889e1153d4b38db052a07768183a"
+        },
+        {
+          "path": "assets/hero921_7.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.21/assets/hero921_7.b64",
+          "sha256": "12232be3af5828d00ed92e78e76eb359b78022300d4769691423a1d97af2feee"
+        },
+        {
+          "path": "assets/hero921_8.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.21/assets/hero921_8.b64",
+          "sha256": "f7ac910b2e13756b9f8c86bea799f5c16bc52f1455a5b550db32e0ca8691ea38"
+        },
+        {
+          "path": "assets/hero921_9.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.21/assets/hero921_9.b64",
+          "sha256": "d34c344e33ed2e8a4647a5dd4b3dbf34d29fae2dddfbac848f87103f8f7ba911"
+        }
+      ],
+      "from": "0.9.20",
+      "to": "0.9.21"
     }
   ]
 }
