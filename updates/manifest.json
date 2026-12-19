@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.30",
+  "version": "0.9.31",
   "updates": [
     {
       "from": "0.2.0",
@@ -7441,6 +7441,60 @@
       ],
       "from": "0.9.29",
       "to": "0.9.30"
+    },
+    {
+      "files": [
+        {
+          "path": "assets/akane931.json",
+          "operation": "download",
+          "source": "updates/files/0.9.31/assets/akane931.json",
+          "sha256": "05727cc833e5ef4421fbf4af9280093f034698faaed72a30fb2ccdf1cf2e494e"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.31/project.godot",
+          "sha256": "d81fa93e638d9f1a0715a843b4a1ac391bdefa91c75b70706cf2d505c8153427"
+        },
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.31/scripts/akane_v812.gd",
+          "sha256": "201123ea9808aa5f865a0edc87011f1f183012e37fcfa98c0d5f73fac00c755a"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.31/scripts/audio_siege_v81.gd",
+          "sha256": "6a8f1fda0d8f7eae40b30788ccbdd4cd331413035d19acd2fb0d385555ac6830"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.31/scripts/client_ui.gd",
+          "sha256": "d0d1c20e5a3cb52497adcbf0b9fed8e71e3feabd55da68db2d54f613dd1ef08a"
+        },
+        {
+          "path": "scripts/kairon_art923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.31/scripts/kairon_art923.gd",
+          "sha256": "592cb5eeaaad1a671720d0a6597c725d06d9772aa99dd26bedac56b1f761a87f"
+        },
+        {
+          "path": "scripts/motion930.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.31/scripts/motion930.gd",
+          "sha256": "356190640aa55942bcc46e2f3e28e472dd46164387c4fbf5600a7f117ad41175"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.31/scripts/season.gd",
+          "sha256": "b14d82ce52b013362e31dbaae066f2d418f0625bd29135a00e92fffc0f72e351"
+        }
+      ],
+      "from": "0.9.30",
+      "to": "0.9.31"
     }
   ]
 }
