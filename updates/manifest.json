@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.17",
+  "version": "0.9.18",
   "updates": [
     {
       "from": "0.2.0",
@@ -6463,6 +6463,48 @@
       ],
       "from": "0.9.16",
       "to": "0.9.17"
+    },
+    {
+      "files": [
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.18/scripts/client_ui.gd",
+          "sha256": "795ab04f5ada722543aba06124e1dc68ac2b93e7fa0fa1441b1edfd0083441a7"
+        },
+        {
+          "path": "scripts/combat_art917.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.18/scripts/combat_art917.gd",
+          "sha256": "11e36979718b6c8335a3c0cf889531fd3aab153d2aa0b8f7a80448bcc885d5fd"
+        },
+        {
+          "path": "scripts/practice_v87.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.18/scripts/practice_v87.gd",
+          "sha256": "6a60068fb9b3b6a2b875b01386032128e0d25afe18d928957ddb6cfda21909ad"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.18/scripts/season.gd",
+          "sha256": "4f06c6fb3803a69f989e714d2524e5094ba4dd2344b7a93e46829929380ce162"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.18/scripts/tactics_v83.gd",
+          "sha256": "3b1f70712475771977902756d51846f75152e4f9324d32471cf0a4b552fbb3fc"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.18/project.godot",
+          "sha256": "f875211512188acac805e2777db69d6d8b077ea31f0ed2aa3c5bccb96e5a95a3"
+        }
+      ],
+      "from": "0.9.17",
+      "to": "0.9.18"
     }
   ]
 }
