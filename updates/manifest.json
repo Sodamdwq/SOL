@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.28",
+  "version": "0.9.29",
   "updates": [
     {
       "from": "0.2.0",
@@ -7279,6 +7279,96 @@
       ],
       "from": "0.9.27",
       "to": "0.9.28"
+    },
+    {
+      "files": [
+        {
+          "path": "assets/kairon929.json",
+          "operation": "download",
+          "source": "updates/files/0.9.29/assets/kairon929.json",
+          "sha256": "a385b928f3199e8686a0e31b52510b98c19dbdbb579f8715e39f2982eceebd59"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.29/project.godot",
+          "sha256": "dab960d14789b59a1e27aff28ac37307ccb637e51dd1e6c5ef9ca548fe3be7d3"
+        },
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/akane_v812.gd",
+          "sha256": "5bf11767f003beeaf3b8fecb247e5a684194a116fdc51c1b234fc7a625ae10fc"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/audio_siege_v81.gd",
+          "sha256": "5754b49dce2cee24fe71186d96069c1361b581ea610a606b276448c0369d9713"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/client_ui.gd",
+          "sha256": "60d1a0f50776948bfb45de7a1fe15ec6ecade1b3f355ce6eaca7d67b019664bb"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/combat.gd",
+          "sha256": "312b0d29ecd3e63b95f7996d0f9e05ba4cc3353be6226487a1b10706bb492b25"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/data.gd",
+          "sha256": "18429af032c47339a77e3dc575d9f517acd5420870da16e756b52afc3756ed07"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/kairon923.gd",
+          "sha256": "ba67ef69d6e1f645eb8f8a69a8f8b6f6a44993f265b198452060ba575659d7b2"
+        },
+        {
+          "path": "scripts/kairon_art923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/kairon_art923.gd",
+          "sha256": "7cf7ac56ae2e25fed18e427e41f300cb10460e274384406002e503f4b157b89f"
+        },
+        {
+          "path": "scripts/knight_audio925.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/knight_audio925.gd",
+          "sha256": "93c3b7ada7cc80b5365dfd0e62bd9433b87d80988f0fa2b79fa728f2f2197701"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/presentation_v814.gd",
+          "sha256": "3a2791e4f3186aa49d890b1365e1dbe8ca23354f356c8a48df7a9d9a7b6bd873"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/season.gd",
+          "sha256": "6b226fbf90346f0bac5c4b53b5cee9b5a37d1f93a15d7236f686b9ec26ca22f6"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/tactics_v83.gd",
+          "sha256": "0181665685fd290f60bd3fb259cd190fbe299a10cfd16607823d288f4011e2de"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.29/scripts/upgrade.gd",
+          "sha256": "e89921a1f51f5d129a60245a985ccd4ed23e0e8abb6a53bae4e9a0c6d150274b"
+        }
+      ],
+      "from": "0.9.28",
+      "to": "0.9.29"
     }
   ]
 }
