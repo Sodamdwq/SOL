@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.46",
+  "version": "0.9.47",
   "updates": [
     {
       "from": "0.2.0",
@@ -8587,6 +8587,36 @@
       ],
       "from": "0.9.45",
       "to": "0.9.46"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.47/project.godot",
+          "sha256": "34ea1ce53fdd1b8114f760a283d33f83c95c30d1fc2ab5486b079298cea6adb8"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.47/scripts/shop_v73.gd",
+          "sha256": "483d4c03d71a97fd56333cff9fa2b13f1cced4e93e9828fc18df261dcaf32d95"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.47/scripts/season.gd",
+          "sha256": "78ee43553608de837e8da979f55e18d710c7f1a39130604bb2a23a3d812e2233"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.47/scripts/client_ui.gd",
+          "sha256": "901b3b328381832a1598c32ccd85099d1ce0e6ffab6fd35be41ff4198c3bb85c"
+        }
+      ],
+      "from": "0.9.46",
+      "to": "0.9.47"
     }
   ]
 }
