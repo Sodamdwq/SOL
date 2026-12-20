@@ -1,0 +1,1214 @@
+extends "res://scripts/audio_siege_v81.gd"
+
+# SOL balance pass. Original names and existing art IDs stay stable.
+# [id, price, stats, effect, recipe, category]
+const BALANCE83=[
+ [100,350,{"ad":10},"",[],0],
+ [101,400,{"ap":20},"",[],1],
+ [102,400,{"maxhp":150},"",[],2],
+ [103,300,{"armor":15},"",[],2],
+ [104,400,{"mr":20},"",[],2],
+ [105,250,{"as":.10},"",[],3],
+ [106,350,{"maxmp":250},"",[],5],
+ [107,600,{"crit":.15},"",[],3],
+ [108,250,{"haste":5},"",[],5],
+ [109,300,{"speed":.30},"",[],4],
+ [110,875,{"ad":25},"",[100],0],
+ [111,850,{"ap":42},"",[101],1],
+ [120,900,{"ad":15,"lifesteal":.07},"",[100],0],
+ [121,1000,{"ad":20,"armor_pen":8},"",[100,100],0],
+ [122,1100,{"ad":20,"haste":10},"",[100,100,108],0],
+ [123,900,{"ap":25,"haste":10},"",[101,108],1],
+ [124,1200,{"ap":35,"maxmp":280,"haste":10},"",[101,106,108],1],
+ [125,800,{"maxhp":200,"haste":10},"",[102,108],2],
+ [126,800,{"armor":35},"",[103,103],2],
+ [127,900,{"mr":42},"",[104,104],2],
+ [128,1200,{"as":.18,"crit":.20,"speed":.08},"",[105,107],3],
+ [129,750,{"as":.24},"",[105,105],3],
+ [130,800,{"ap":25},"wound",[101],1],
+ [131,800,{"ad":15},"wound",[100],0],
+ [140,3400,{"ad":58,"crit":.25},"crit_amp",[110,172],0],
+ [141,3200,{"ad":36,"as":.25,"lifesteal":.10},"onhit_hp",[120,129,110],3],
+ [142,3250,{"ad":62,"lifesteal":.15},"ward76",[120,110,110],0],
+ [143,2800,{"as":.34,"mr":40},"magic_hit",[129,127],3],
+ [144,2900,{"ap":66,"maxmp":380,"haste":15},"luden",[124,111],1],
+ [145,3500,{"ap":95},"ap_amp",[111,111],1],
+ [146,3200,{"ap":72,"armor":42},"stasis",[111,126],1],
+ [147,2600,{"maxhp":180,"armor":62},"reflect",[126,102],2],
+ [148,3250,{"maxhp":800},"regen",[102,102,125],2],
+ [149,2800,{"maxhp":360,"mr":48,"haste":10},"heal_amp",[127,125],2],
+ [150,2300,{"maxhp":220,"haste":18},"teamheal76",[125,108],5],
+ [151,3050,{"ad":36,"crit":.25,"armor_pen":10},"wound",[172,121,131],0],
+ [152,2650,{"ap":56,"maxhp":280,"haste":12},"wound",[130,125],1],
+ [153,1100,{"speed":.55,"magic_pen":12},"",[109,101],4],
+ [154,1100,{"speed":.54,"as":.25},"",[109,105],4],
+ [155,1200,{"speed":.49,"armor":25},"plate83",[109,103],4],
+ [156,1250,{"speed":.50,"mr":25},"tenacity83",[109,104],4],
+ [157,3000,{"ap":63,"magic_pen":5},"voidpen83",[111,111],1],
+ [160,1100,{"speed":.56,"haste":12},"",[109,108],4],
+ [161,1050,{"speed":.72},"",[109],4],
+ [162,2800,{"ad":42,"armor_pen":13,"haste":15},"piercer76",[121,122],0],
+ [163,2900,{"ad":32,"as":.30,"crit":.25},"salvo83",[128,129,100],3],
+ [164,2750,{"as":.42,"speed":.16},"rapid83",[129,129],3],
+ [165,2850,{"ap":75,"magic_pen":12},"hexfinish83",[111,123],1],
+ [166,3000,{"maxhp":330,"armor":37,"mr":37},"fortress83",[126,127,102],2],
+ [167,3200,{"ad":35,"maxhp":490},"cleave83",[125,110,102],0],
+ [168,2600,{"ap":33,"maxmp":520,"haste":20},"manawell76",[124,106],5],
+ [169,2300,{"maxhp":200,"armor":24,"mr":24,"haste":10},"groupward83",[125,103,104],5],
+ [170,2300,{"ap":32,"maxmp":260,"mr":18},"blessing76",[124,104],5],
+ [171,2400,{"ap":38,"speed":.24,"haste":17},"teamrush83",[123,108],5],
+ [172,1300,{"ad":20,"crit":.20},"",[100,107],0],
+ [173,3000,{"ad":40,"crit":.25,"haste":12},"spellblade76",[172,122],0],
+ [174,3300,{"ad":66,"crit":.25},"opening83",[172,110,110],0],
+ [175,2800,{"as":.28,"crit":.25,"speed":.18},"fleet83",[128,129],3],
+ [176,3100,{"ad":35,"crit":.25,"armor_pen":5},"giant83",[172,121],0],
+ [177,2900,{"ad":48,"armor_pen":17},"shieldbreak76",[178,121],0],
+ [178,1150,{"ad":22,"armor_pen":9},"",[100,100],0],
+ [179,3050,{"ad":44,"armor_pen":12,"lifesteal":.10},"siphon83",[178,120],0],
+ [180,2950,{"ad":45,"armor_pen":15,"haste":10},"wound",[178,131,108],0],
+ [181,2800,{"ad":32,"armor_pen":9,"maxhp":280,"haste":10},"veil83",[178,125],0],
+ [182,2850,{"as":.25,"crit":.25},"chain",[128,129],3],
+ [183,2850,{"ad":22,"as":.27,"mr":32},"shockguard83",[129,127],3],
+ [184,3100,{"ad":45,"crit":.25,"haste":15},"manaedge83",[172,122],0],
+ [185,1200,{"speed":.56,"armor_pen":6},"",[109,100],4],
+ [186,1250,{"ad":22,"as":.12,"armor_pen":4},"",[100,105],0],
+ [187,3000,{"ap":65,"maxhp":220,"haste":12},"ember83",[111,125],1],
+ [188,3000,{"ad":37,"maxhp":360,"lifesteal":.10},"sustain83",[120,125],0],
+ [189,2700,{"maxhp":380,"armor":38},"bramble83",[126,125],2],
+ [190,2250,{"ap":40,"maxhp":180,"haste":12},"cleanse83",[123,102],5],
+ [191,2800,{"ap":72,"maxmp":320},"reservoir83",[111,124],1],
+ [192,3150,{"ad":43,"crit":.25,"haste":8},"solar822",[172,110],0],
+ [193,2850,{"as":.26,"crit":.25},"frost76",[128,129],3],
+ [194,3050,{"ad":48,"crit":.25},"finish76",[172,110,108],0],
+ [195,2800,{"ad":45,"armor_pen":16},"ambush76",[178,121],0],
+ [196,3100,{"ad":42,"maxhp":370,"haste":10},"rage76",[110,125,100],0],
+ [197,3000,{"ad":37,"maxhp":420},"rootheal76",[120,125,102],0],
+ [198,3200,{"ad":45,"maxhp":380},"bloodguard76",[110,125,100],0],
+ [199,2950,{"ad":35,"maxhp":330,"armor":20},"chill76",[110,102,103],0],
+ [200,2750,{"maxhp":360,"armor":45},"allyguard76",[126,125],2],
+ [201,2950,{"maxhp":280,"armor":30,"mr":45},"bulwark76",[126,127],2],
+ [202,3100,{"ap":70,"magic_pen":18},"void76",[111,130],1],
+ [203,2350,{"maxhp":230,"ap":28,"haste":18},"aid76",[125,123],5],
+ [204,2800,{"as":.35,"crit":.25},"quick76",[128,129],3],
+ [205,3050,{"ad":48,"armor_pen":14},"reap76",[178,120],0],
+ [206,2950,{"ad":40,"crit":.25,"speed":.10},"duel76",[172,110],0],
+ [207,2650,{"ap":47,"maxmp":400,"haste":18},"tide822",[124,123],5]
+]
+const EXTRA_DESC83={
+ "poison822":"독무 탄환: 챔피언 평타 적중 시 3초간 독 중첩을 1개 부여합니다. 최대 4중첩, 중첩당 매초 6 + 공격력 3% 마법 피해.",
+ "solar822":"태양날개: 챔피언 대상 치명타 기본 공격 적중 시 궁극기의 남은 재사용 대기시간 0.5초 감소. 1초.",
+ "tide822":"청해의 축복: 기본 스킬 발동 후 5 거리 내 가장 체력이 낮은 아군 챔피언에게 4초간 공격 속도 20% 증가. 10초.",
+ "charged89":"폭풍 충전: 이동 거리로 충전하여 최대 100 충전 시 다음 기본 공격에 70 + 공격력 20% 추가 마법 피해.",
+ "moonhunt89":"달빛 추격: 체력 40% 미만 적 챔피언에게 기본 공격 물리 피해 12% 증가.",
+ "longshot89":"왕실 사격: 원거리 챔피언의 기본 공격 사거리 0.55 증가.",
+ "tankbolt89":"거인 파쇄: 기본 공격 적중 시 대상 최대 체력 2.2% 추가 물리 피해. 비챔피언은 최대 55.",
+ "shieldshot89":"균열 사격: 보호막이 있는 적에게 기본 공격 물리 피해 25% 증가.",
+ "arcbolt89":"마력 탄환: 기본 공격 적중 시 24 + 주문력 12% 추가 마법 피해.",
+ "venom89":"독니 연사: 같은 적 챔피언에게 세 번째 기본 공격 적중 시 45 + 공격력 20% 추가 마법 피해.",
+ "plate83":"철벽 걸음: 챔피언의 기본 공격 피해 8% 감소.",
+ "tenacity83":"얼음길: 새로 걸리는 기절과 둔화 지속시간 20% 감소.",
+ "voidpen83":"심해의 균열: 적 마법 저항력 30% 관통.",
+ "salvo83":"별조각: 챔피언 대상 기본 공격에 추가 물리 피해 30 + 공격력 15%. 8초.",
+ "rapid83":"유성 연격: 기본 공격 적중 시 마법 피해 18 추가.",
+ "hexfinish83":"침묵의 심판: 체력 40% 미만 챔피언에게 마법 피해 15% 증가.",
+ "fortress83":"장기전: 4초 이상 챔피언과 교전하면 받는 피해 10% 감소.",
+ "cleave83":"용암 파편: 기본 공격 적중 시 대상 주변의 다른 적에게 공격력 30% + 최대 체력 1% 물리 피해.",
+ "groupward83":"수호의 빛: 사용 시 5 거리 내 모든 아군에게 100 + 사용자의 최대 체력 4% 보호막, 3초 지속. 45초.",
+ "teamrush83":"별길: 사용 시 5 거리 내 아군 이동 속도 3초간 증가. 40초.",
+ "opening83":"적련의 선공: 챔피언 첫 기본 공격에 공격력 35% 추가 물리 피해. 대상별 10초.",
+ "fleet83":"바람살: 챔피언 기본 공격 후 1.2초간 이동 속도 증가. 5초.",
+ "giant83":"거인 사냥: 방어력 30% 관통, 적 추가 체력에 따라 챔피언 물리 피해 최대 12% 증가.",
+ "siphon83":"망령: 체력 50% 미만일 때 챔피언 기본 공격 적중 시 25 추가 회복. 4초.",
+ "veil83":"그림자 장막: 챔피언에게 받는 첫 마법 피해 25% 감소. 12초.",
+ "manaedge83":"탄성 충전: 챔피언 기본 공격 적중 시 마나 16 회복. 4초.",
+ "ember83":"별의 잔불: 마법 스킬로 적 챔피언 적중 시 2초 동안 총 최대 체력 2% + 주문력 12% 추가 마법 피해. 대상별 5초.",
+ "sustain83":"핏물: 체력 50% 미만에서 입힌 물리 피해의 5% 추가 회복.",
+ "bramble83":"녹가시: 적 챔피언의 물리 기본 공격을 받으면 공격자가 받는 회복량을 3초간 40% 감소시킵니다.",
+ "cleanse83":"정화의 종: 사용 시 5 거리 내 아군 중 가장 위험한 한 명의 기절·둔화·점화를 제거하고 100 + 주문력 20% 회복. 45초.",
+ "shockguard83":"뇌광 방호: 챔피언에게 마법 피해를 받을 때 75 + 레벨 × 3 보호막, 2초 지속. 15초.",
+ "stasis":"정적: 2초간 모든 피해에 면역, 행동 불가. 90초.",
+ "reservoir83":"항성 충전: 최대 마나의 35% 이하에서 스킬 사용 시 마나 50 회복. 18초."
+}
+const REWORK821=[[130,"독안개 렌즈",800,{"ap":25},"wound_ap821",[101],1,"맹독: 마법 피해로 적 챔피언의 받는 회복량을 3초간 40% 감소."],[131,"흑화의 낫",800,{"ad":15},"wound_ad821",[100],0,"부패: 물리 피해로 적 챔피언의 받는 회복량을 3초간 40% 감소."],[141,"혈맥을 꿰는 창",3200,{"ad":35,"as":0.25,"lifesteal":0.1},"blade821",[120,129,110],3,"혈맥 절단: 기본 공격에 대상 현재 체력의 근접 6% / 원거리 4% 추가 물리 피해. 미니언 최대 60."],[142,"적월의 송곳니",3250,{"ad":60,"lifesteal":0.17},"overheal821",[120,110,110],0,"핏빛 포화: 최대 체력을 초과하는 흡혈 회복을 최대 체력 8%까지 보호막으로 전환. 5초 유지."],[144,"은하의 심층핵",2900,{"ap":65,"maxmp":380,"haste":15},"echo821",[124,111],1,"은하 폭발: 마법 스킬 적중 시 대상과 주변 최대 3명에게 45 + 주문력 18% 마법 피해. 10초."],[147,"녹철 가시갑옷",2650,{"maxhp":250,"armor":60},"thorn821",[126,125],2,"독가시: 챔피언 기본 공격을 받으면 공격자의 회복량을 3초간 40% 감소시키고 10 + 추가 방어력 15% 마법 피해 반격."],[151,"독니 장총",3050,{"ad":35,"crit":0.25},"wound_crit821",[172,121,131],3,"부식 탄환: 방어력 25% 관통. 물리 피해로 3초간 회복량 40% 감소."],[152,"역병의 금서",2650,{"ap":60,"maxhp":200,"haste":15},"wound_ap821",[130,125],1,"맹독: 마법 피해로 적 챔피언의 받는 회복량을 3초간 40% 감소."],[162,"빙하 관통창",3000,{"ad":43,"haste":15},"glacier821",[121,122],0,"빙하 파쇄: 방어력 30% 관통. 체력 50% 미만 챔피언에게 물리 스킬 피해 시 1.2초 둔화."],[163,"별조각 활",2900,{"ad":30,"as":0.3,"crit":0.25},"salvo83",[128,129,100],3,"별조각: 챔피언 기본 공격 시 30 + 공격력 15% 추가 물리 피해. 8초."],[164,"해신의 연사궁",3000,{"ad":30,"as":0.35,"speed":0.1},"third821",[129,110],3,"파도 연사: 매 3번째 기본 공격에 45 + 공격력 30% + 대상 잃은 체력 3% 추가 물리 피해. 미니언 보너스 최대 100."],[166,"화염 용광로 갑옷",2900,{"maxhp":400,"armor":45},"furnace821",[126,125,102],2,"용광로: 교전 중 매초 주변 2.7 거리 적에게 15 + 추가 체력 2% 마법 피해."],[167,"용암 전투도끼",3200,{"ad":35,"maxhp":480},"hydra821",[125,110,102],0,"용암 파편: 평타 적중 시 주변 다른 적에게 공격력 25% + 최대 체력 1.2% 물리 피해."],[174,"혈월 방패검",3200,{"ad":52,"crit":0.25},"lifeline821",[172,110],0,"혈월 방호: 챔피언 피해로 체력 30% 이하가 될 때 140 + 추가 체력 12% 보호막. 3초 지속. 60초. 생명선 공유."],[177,"망각의 독니",2800,{"ad":48,"armor_pen":17},"shieldcut821",[178,121],0,"독니: 물리 피해 시 적 챔피언의 기존 및 새 보호막을 근접 50% / 원거리 35% 감소. 3초."],[179,"일식의 쌍날",3000,{"ad":50,"haste":15},"eclipse821",[178,122],0,"일식: 2초 내 동일 챔피언에게 기본 공격과 스킬을 모두 적중시키면 최대 체력 5% 물리 피해 및 100 + 추가 공격력 30% 보호막. 2초 지속. 8초."],[180,"부식의 전기톱",2800,{"ad":40,"maxhp":300,"haste":15},"wound_ad821",[131,125,122],0,"부패: 물리 피해로 적 챔피언의 받는 회복량을 3초간 40% 감소."],[181,"망령의 면갑",2900,{"ad":35,"armor_pen":11,"maxhp":270},"spellguard821",[178,125],0,"망령 결계: 첫 챔피언 스킬 피해를 무효화하고 동반 기절·둔화를 막음. 40초."],[182,"폭풍 쌍륜",2850,{"as":0.32,"crit":0.25,"speed":0.1},"multishot821",[128,129],3,"쌍륜 산개: 원거리 평타 시 전방 180°의 기본 공격 사거리 안에서 자신과 가까운 다른 적 최대 2명에게 공격력 40%의 물리 피해. 주 공격의 치명타 판정을 공유하며 대상별 적중 효과 적용. 시야 밖 적과 구조물 제외."],[183,"뇌광 건틀릿",3000,{"ad":45,"mr":45,"haste":15},"maw821",[110,127,108],0,"뇌광 생명선: 마법 피해로 체력 30% 이하가 될 때 160 + 추가 공격력 65% 보호막. 3초 지속. 60초. 생명선 공유."],[187,"별무덤 지팡이",3000,{"ap":65,"maxhp":250,"haste":12},"apburn821",[111,125],1,"별의 잔불: 마법 스킬 적중 시 3초 동안 대상 최대 체력 4.5% + 주문력 15% 마법 피해. 재적중 시 지속시간 갱신."],[188,"월은의 검",3000,{"ad":48,"lifesteal":0.12,"haste":12},"raven821",[120,122,110],0,"달빛 파동: 기본 공격 시 대상 주변 다른 적에게 공격력 35% 물리 피해. 챔피언 적중 시 파동 피해의 일부 회복."],[189,"심장석 거갑",3100,{"maxhp":650,"armor":20},"heart821",[125,102,126],2,"심장석 성장: 적 챔피언 4 거리 안에서 3초 충전 후 평타 시 35 + 최대 체력 4% 추가 물리 피해 및 영구 체력 15 증가. 대상별 25초. 최대 300 체력."],[191,"항성의 천구",2850,{"ap":65,"maxmp":450,"haste":10},"manashield821",[111,124],1,"항성 보호막: 체력 30% 이하로 떨어질 때 현재 마나의 20%를 소비해 80 + 소비 마나 100% 보호막. 3초 지속. 60초. 기력 챔피언 제외."],[194,"심판의 권총",3050,{"ad":48,"crit":0.25,"armor_pen":7},"execute821",[172,110,108],0,"최후의 판결: 챔피언 피해 후 체력이 5% 미만이고 보호막이 없으면 처형. 직접 처치 시 추가 25골드."],[195,"흑왕의 왕관",2900,{"ad":43,"armor_pen":13},"glory821",[178,121],0,"흑왕의 위엄: 장착 중 챔피언 처치 +2, 어시스트 +1 영구 공격력. 최대 30."],[196,"흑철 파쇄도끼",3100,{"ad":40,"maxhp":370,"haste":15},"carve821",[110,125,122],0,"파쇄: 물리 피해 적중 시 대상 방어력 5% 감소, 최대 5스택(25%). 4초 지속. 아군도 혜택."],[197,"새벽의 전투망치",3000,{"ad":40,"maxhp":350,"haste":10},"sunder821",[120,125,102],0,"새벽의 일격: 대상별 첫 챔피언 평타에 공격력 35% 추가 물리 피해, 잃은 체력 7% + 20 회복. 대상별 8초."],[198,"용맹의 창",3100,{"ad":43,"maxhp":330,"haste":20},"focus821",[110,125,122],0,"용맹: 챔피언 스킬 피해를 줄 때 4초간 스킬 피해 3% 증가, 최대 4스택(12%). 0.25초마다 최대 1스택."],[199,"천둥 기관갑",3000,{"ad":35,"maxhp":330,"as":0.2},"ultdrive821",[110,125,105],0,"천둥 가동: 궁극기 실제 발동 후 6초간 공격 속도 25% 증가 및 이동 가속. 25초."],[200,"사자의 방벽",2750,{"maxhp":360,"armor":45},"anticrit821",[126,125],2,"왕의 방패: 적 챔피언의 치명타 기본 공격 피해 25% 감소."],[201,"청금의 기사갑",2950,{"maxhp":280,"armor":30,"mr":45},"spellward821",[126,127],2,"청금 결계: 마법 피해를 연속으로 받을수록 해당 공격자의 마법 피해 4% 감소, 최대 4스택. 5초."],[202,"심연의 수정구",3100,{"ap":65,"maxhp":230,"haste":12},"mshred821",[111,125],1,"심연 균열: 마법 피해 시 마법 저항력 5% 감소, 최대 4스택(20%). 4초. 아군도 혜택."],[204,"분광 건틀릿",2900,{"as":0.35,"ad":20,"ap":20},"phantom821",[129,101,100],3,"분광 연격: 기본 공격마다 4초간 공격 속도 6% 증가, 최대 4스택. 최대 스택에서는 매 3번째 평타의 일부 적중 효과가 한 번 더 발동."],[206,"황혼의 균형추",3000,{"ad":30,"as":0.3},"balance821",[129,110],3,"황혼 균형: 평타로 마법 피해 15 추가. 챔피언 평타마다 5초간 방어력·마저 +4 또는 양쪽 관통 5%를 번갈아 획득. 각각 최대 3스택."]]
+var item_burn821:Dictionary={}
+var item_tick821=0.0
+var bot83_shop_clock=0.0
+var burn83={}
+var burn_clock83=0.0
+
+func _ready():
+ super._ready()
+ for row in BALANCE83:
+  var a=item_spec(row[0]).duplicate(true)
+  a[1]=row[1]; a[2]=row[2].duplicate(true); a[3]=row[3]; a[4]=row[4].duplicate(); a[5]=row[5]
+  v71_catalog[row[0]]=a
+ for row in REWORK821:
+  v71_catalog[row[0]]=row.slice(1,7)
+ v71_shop_sig=""
+
+# Shared description format for shop, recipe cards, inventory and HUD.
+func item_details(id:int)->String:
+ var a=item_spec(id)
+ if a.is_empty(): return "빈 슬롯"
+ var lines:Array[String]=["%s  ·  %d G"%[a[0],a[1]],"능력치"]
+ for k in ["ad","ap","maxhp","maxmp","armor","mr","as","crit","lifesteal","haste","armor_pen","magic_pen","speed"]:
+  if not a[2].has(k): continue
+  var value=float(a[2][k])
+  var number="%.0f%%"%(value*100.0) if k in ["as","crit","lifesteal"] else ("%.2f"%value if k=="speed" else "%.0f"%value)
+  lines.append("%s +%s"%[("치명타 확률" if k=="crit" else V71_STATS.get(k,k)),number])
+ var ef:String=str(a[3])
+ if not ef.is_empty():
+  var active=ef in ["stasis","groupward83","teamrush83","cleanse83","teamheal76","heal","barrier","sprint"]
+  lines.append("")
+  lines.append("고유 사용 효과" if active else "고유 지속 효과")
+  var desc:String=str(EXTRA_DESC83.get(ef,EFFECTS76.get(ef,D.EFFECT_NAMES.get(ef,ef))))
+  for row in REWORK821:
+   if row[0]==id: desc=str(row[7]); break
+  if ef=="ap_amp": desc="성운 증폭: 총 주문력 30% 증가."
+  if ef=="crit_amp": desc="치명타 피해 증폭: 치명타 피해가 200%에서 230%로 증가합니다."
+  var colon=desc.find(": ")
+  if colon>=0:
+   lines.append(desc.substr(0,colon))
+   desc=desc.substr(colon+2)
+  for sentence in desc.split(". ",false):
+   var clean=sentence.strip_edges()
+   if clean.is_empty(): continue
+   if clean.ends_with("."): clean=clean.left(-1)
+   var cooldown=RegEx.new()
+   cooldown.compile("^(대상별 )?([0-9]+(?:\\.[0-9]+)?초)(?: 재사용 대기시간)?$")
+   var hit=cooldown.search(clean)
+   if hit!=null:
+    lines.append("재사용 대기시간: "+hit.get_string(2)+(" (대상별)" if not hit.get_string(1).is_empty() else ""))
+   else:
+    lines.append(clean+".")
+ return "\n".join(lines)
+
+func recalc(u:Dictionary,full:bool=false):
+ # These are not reset by the original base-stat rebuild.
+ u.armor_pen=0.0
+ u.magic_pen=0.0
+ super.recalc(u,full)
+ u.armor_pct83=.30 if "giant83" in u.get("v71_effects",[]) or "glacier821" in u.get("v71_effects",[]) else (.25 if "wound_crit821" in u.get("v71_effects",[]) else 0.0)
+ if "glory821" in u.get("v71_effects",[]): u.ad+=float(u.get("glory_count821",0))
+ if "heart821" in u.get("v71_effects",[]):
+  var bonus=float(u.get("heart_growth821",0))
+  u.maxhp+=bonus
+  if full: u.hp=u.maxhp
+  elif not u.dead: u.hp=minf(u.maxhp,u.hp+bonus)
+ u.magic_pct83=.30 if "voidpen83" in u.get("v71_effects",[]) else 0.0
+ if u["range"]>3.0 and "longshot89" in u.get("v71_effects",[]): u["range"]+=.55
+
+func basic_attack(u:Dictionary,v:Dictionary):
+ var before=shots.size()
+ super.basic_attack(u,v)
+ # Only a successfully released ranged basic attack can split.
+ if shots.size()<=before or u.kind!="hero" or u["range"]<=3. or "multishot821" not in u.get("v71_effects",[]): return
+ if v.kind in ["tower","core"] or shots[before].target!=v.id or shots[before].src!=u.id: return
+ var forward:Vector3=v.pos-u.pos
+ if forward.length_squared()<.000001: forward=Vector3(sin(u.yaw),0,cos(u.yaw))
+ var critical=bool(shots[before].get("crit822",false))
+ var bolt=u.ad*.40*(attack_crit_multiplier919(u) if critical else 1.)
+ var first=null
+ var second=null
+ var d1=INF
+ var d2=INF
+ for id in units:
+  var other=units[id]
+  if id==v.id or other.team==u.team or other.dead or other.kind in ["tower","core"]: continue
+  var offset:Vector3=other.pos-u.pos
+  if forward.dot(offset)<0. or other.get("stasis83_until",0.)>match_time: continue
+  var d=offset.length_squared()
+  var reach=attack_distance(u,other)
+  if d>reach*reach: continue
+  if d>=d2 or not visible_to(other,u.team): continue
+  if d<d1:
+   second=first
+   d2=d1
+   first=other
+   d1=d
+  else:
+   second=other
+   d2=d
+ if first==null: return
+ for other in [first,second]:
+  if other==null: break
+  projectile(u,other.pos,bolt,"physical",other.id,false,19.,.12)
+  shots[-1].crit822=critical
+  shots[-1].structure_ok=false
+  shots[-1].item_secondary821=true
+ item_flash917(u,"multishot821")
+
+func damage(id:int,src:int,raw:float,dtype:String):
+ var a:Dictionary=units.get(src,{})
+ var v:Dictionary=units.get(id,{})
+ if not v.is_empty() and float(v.get("stasis83_until",0.0))>match_time: return
+ if a.is_empty() or v.is_empty() or a.dead or v.dead or a.team==v.team or raw<=0.0:
+  super.damage(id,src,raw,dtype)
+  return
+ var ef:Array=a.get("v71_effects",[])
+ var df:Array=v.get("v71_effects",[])
+ var hit=(attack_source or projectile_source) and dtype=="physical"
+ var hero_hit=a.kind=="hero" and v.kind=="hero"
+ var extra=0.0
+ var physical_extra=0.0
+ var before=float(v.hp)+float(v.shield)
+ # Per-target hits apply to every bolt. Attacker counters and primed effects belong to the main attack.
+ if hero_hit and not hit and dtype in ["physical","magic"] and "spellguard821" in df and ready76(v,"spellguard821",40):
+  item_flash917(v,"spellguard821")
+  v.spellblock_frame821=match_time; v.spellblock_stun821=v.stun; v.spellblock_slow821=v.slow
+  effect(v.pos,1.1,Color("b586f5"),.4)
+  return
+ if hero_hit:
+  if (dtype=="magic" and "wound_ap821" in ef) or (dtype=="physical" and ("wound_ad821" in ef or "wound_crit821" in ef)):
+   v.wound71=match_time+3.0
+   item_flash917(v,"wound_ap821" if dtype=="magic" else ("wound_crit821" if "wound_crit821" in ef else "wound_ad821"))
+  if hit and ("thorn821" in df or "bramble83" in df): a.wound71=match_time+3.0
+  if hit and "bramble83" in df: item_flash917(a,"bramble83")
+  if dtype=="physical" and "shieldcut821" in ef:
+   var cut=.50 if a["range"]<=3.0 else .35
+   if float(v.get("shieldcut_until821",0.0))<=match_time:
+    v.shield*=1.0-cut
+    if v.shield>0.: item_flash917(v,"shieldcut821")
+   v.shieldcut_until821=match_time+3.0; v.shieldcut_rate821=cut; v.shieldcut_seen821=v.shield
+  if hit and "anticrit821" in df and item_crit822: raw*=.75; item_flash917(v,"anticrit821")
+  if dtype=="magic" and "spellward821" in df:
+   item_flash917(v,"spellward821")
+   var key="spellward821_"+str(src)
+   var previous:Dictionary=v.get(key,{})
+   var n=mini(4,int(previous.get("count",0))+1) if float(previous.get("until",0.0))>match_time else 1
+   v[key]={"count":n,"until":match_time+5.0}
+   raw*=1.0-.04*n
+  var bonus_ad=maxf(0.0,a.ad-D.HEROES[a.hero].ad-(a.level-1)*3.8)
+  var lifeline=("lifeline821" in df or ("maw821" in df and dtype=="magic"))
+  var defense=v.armor if dtype=="physical" else (v.mr if dtype=="magic" else 0.0)
+  var predicted=raw*100.0/(100.0+maxf(0.0,defense))-v.shield
+  if lifeline and predicted>0.0 and v.hp-predicted<v.maxhp*.30 and ready76(v,"lifeline821",60):
+   var bonus_hp=maxf(0.0,v.maxhp-D.HEROES[v.hero].hp-(v.level-1)*79.0)
+   var vad=maxf(0.0,v.ad-D.HEROES[v.hero].ad-(v.level-1)*3.8)
+   v.shield=maxf(v.shield,160.0+vad*.65 if "maw821" in df and dtype=="magic" else 140.0+bonus_hp*.12)
+   v.shield_time=maxf(v.shield_time,3.0)
+   effect(v.pos,1.0,Color("b398f9"),.35)
+   item_flash917(v,"maw821" if "maw821" in df and dtype=="magic" else "lifeline821")
+  if "manashield821" in df and v.hero!=0 and v.hp-predicted<v.maxhp*.30 and ready76(v,"manashield821",60):
+   item_flash917(v,"manashield821")
+   var spent=v.mp*.20; v.mp-=spent
+   v.shield=maxf(v.shield,80.0+spent); v.shield_time=maxf(v.shield_time,3.0)
+  if dtype=="physical" and not hit and "glacier821" in ef and v.hp<v.maxhp*.5: v.slow=maxf(v.slow,1.2); item_flash917(v,"glacier821")
+  if not hit and dtype in ["physical","magic"] and "focus821" in ef:
+   item_flash917(a,"focus821")
+   var focus=int(a.get("focus_stack821",0)) if float(a.get("focus_until821",0.0))>match_time else 0
+   raw*=1.0+.03*focus
+   if ready76(a,"focus821",.25): a.focus_stack821=mini(4,focus+1)
+   a.focus_until821=match_time+4.0
+  if dtype=="physical" and "carve821" in ef:
+   item_flash917(v,"carve821")
+   var carve=int(v.get("carve_stack821",0)) if float(v.get("carve_until821",0.0))>match_time else 0
+   v.carve_stack821=mini(5,carve+1); v.carve_until821=match_time+4.0
+  if dtype=="magic" and "mshred821" in ef:
+   item_flash917(v,"mshred821")
+   var shred=int(v.get("mshred_stack821",0)) if float(v.get("mshred_until821",0.0))>match_time else 0
+   v.mshred_stack821=mini(4,shred+1); v.mshred_until821=match_time+4.0
+  if "eclipse821" in ef and dtype in ["physical","magic"]:
+   var key="eclipse821_"+str(id)
+   var prev:Dictionary=a.get(key,{})
+   if float(prev.get("until",0.0))>match_time and bool(prev.get("hit",hit))!=hit and ready76(a,"eclipse821",8):
+    raw+=v.maxhp*.05 if dtype=="physical" else 0.0
+    if dtype!="physical": physical_extra+=v.maxhp*.05
+    a.shield=maxf(a.shield,100.0+bonus_ad*.30); a.shield_time=maxf(a.shield_time,2.0)
+    a.erase(key)
+    item_flash917(a,"eclipse821")
+   else: a[key]={"until":match_time+2.0,"hit":hit}
+ if hit and a.kind=="hero" and v.kind not in ["tower","core"]:
+  var phantom=false
+  if not item_secondary821 and "phantom821" in ef:
+   var stacks=int(a.get("phantom_stack821",0)) if float(a.get("phantom_until821",0.0))>match_time else 0
+   a.phantom_stack821=mini(4,stacks+1); a.phantom_until821=match_time+4.0
+   if a.phantom_stack821>=4:
+    a.phantom_hits821=int(a.get("phantom_hits821",0))+1
+    phantom=a.phantom_hits821%3==0
+    if phantom: item_flash917(v,"phantom821")
+   else: a.phantom_hits821=0
+  if "blade821" in ef:
+   item_flash917(v,"blade821")
+   var bonus=v.hp*(.06 if a["range"]<=3.0 else .04)
+   raw+=(bonus if hero_hit else minf(60.0,bonus))*(2.0 if phantom else 1.0)
+  if not item_secondary821 and "third821" in ef:
+   a.third_hits821=int(a.get("third_hits821",0))+1
+   if a.third_hits821%3==0:
+    item_flash917(v,"third821")
+    var bonus=45.0+a.ad*.30+(v.maxhp-v.hp)*.03
+    raw+=bonus if hero_hit else minf(100.0,bonus)
+  if "balance821" in ef:
+   item_flash917(v,"balance821")
+   extra+=15.0*(2.0 if phantom else 1.0)
+   if hero_hit and not item_secondary821:
+    var balance=int(a.get("balance_stack821",0)) if float(a.get("balance_until821",0.0))>match_time else 0
+    a.balance_stack821=mini(6,balance+1); a.balance_until821=match_time+5.0
+  if "sunder821" in ef and hero_hit and ready76(a,"sunder821_"+str(id),8):
+   item_flash917(a,"sunder821")
+   raw+=a.ad*.35; heal(a,20.0+(a.maxhp-a.hp)*.07)
+  if "heart821" in ef and hero_hit and float(a.get("heart_charge821_"+str(id),0.0))>=3.0 and ready76(a,"heart821_"+str(id),25):
+   item_flash917(a,"heart821")
+   raw+=35.0+a.maxhp*.04
+   var gain=minf(15.0,300.0-float(a.get("heart_growth821",0.0)))
+   a.heart_growth821=float(a.get("heart_growth821",0.0))+gain; a.maxhp+=gain; a.hp+=gain
+   a["heart_charge821_"+str(id)]=0.0
+  if phantom and "magic_hit" in ef: extra+=35.0
+  if phantom and "arcbolt89" in ef: extra+=24.0+a.ap*.12
+ if hero_hit and hit and "poison822" in ef:
+  item_flash917(v,"poison822")
+  var poison_key="poison:"+str(src)+":"+str(id)
+  var previous:Dictionary=item_burn821.get(poison_key,{})
+  var count=mini(4,int(previous.get("count",0))+1)
+  item_burn821[poison_key]={"src":src,"id":id,"left":6,"raw":(6.0+a.ad*.03)*count*.5,"count":count}
+ if hero_hit and hit and not item_secondary821 and "solar822" in ef and item_crit822 and ready76(a,"solar822",1): a.cd[3]=maxf(0.0,a.cd[3]-.5); item_flash917(a,"solar822")
+ if hero_hit and dtype=="magic" and not hit and "apburn821" in ef:
+  item_flash917(v,"apburn821")
+  var burn_key=str(src)+":"+str(id)
+  if item_burn821.has(burn_key):
+   item_burn821[burn_key].left=6
+  else: item_burn821[burn_key]={"src":src,"id":id,"left":6,"raw":(v.maxhp*.045+a.ap*.15)/6.0}
+ if hero_hit:
+  for unit in [a,v]:
+   if match_time-float(unit.get("combat_end83",-100.0))>2.5: unit.combat_start83=match_time
+   unit.combat_end83=match_time
+  if "fortress83" in df and match_time-float(v.get("combat_start83",match_time))>=4.0: raw*=.90; item_flash917(v,"fortress83")
+  if hit and "plate83" in df: raw*=.92; item_flash917(v,"plate83")
+  if dtype=="magic" and "veil83" in df and ready76(v,"veil83",12): raw*=.75; item_flash917(v,"veil83")
+  if dtype=="magic" and "shockguard83" in df and ready76(v,"shockguard83",15):
+   item_flash917(v,"shockguard83")
+   v.shield=maxf(v.shield,75+v.level*3.0); v.shield_time=maxf(v.shield_time,2.0)
+  if dtype=="magic" and "hexfinish83" in ef and v.hp<v.maxhp*.4: raw*=1.15; item_flash917(v,"hexfinish83")
+  if dtype=="physical" and "giant83" in ef:
+   var base_hp=D.HEROES[v.hero].hp+(v.level-1)*79.0
+   if v.maxhp>base_hp: item_flash917(v,"giant83")
+   raw*=1.0+clampf((v.maxhp-base_hp)/1250.0,0,1)*.12
+  if hit:
+   if not item_secondary821 and "salvo83" in ef and ready76(a,"salvo83",8): raw+=30+a.ad*.15; item_flash917(v,"salvo83")
+   if "opening83" in ef and ready76(a,"opening83_"+str(id),10): raw+=a.ad*.35; item_flash917(v,"opening83")
+   if not item_secondary821 and "fleet83" in ef and ready76(a,"fleet83",5): a.buff=maxf(a.buff,1.2); item_flash917(a,"fleet83")
+   if not item_secondary821 and "manaedge83" in ef and ready76(a,"manaedge83",4): a.mp=minf(a.maxmp,a.mp+16); item_flash917(a,"manaedge83")
+ if hit and a.kind=="hero" and v.kind not in ["tower","core"]:
+  if "rapid83" in ef: extra+=18.0; item_flash917(v,"rapid83")
+  if not item_secondary821 and "charged89" in ef and float(a.get("charge89",0.0))>=99.9:
+   item_flash917(v,"charged89")
+   a.charge89=0.0
+   extra+=70+a.ad*.20
+  if "moonhunt89" in ef and hero_hit and v.hp<v.maxhp*.4: raw*=1.12; item_flash917(v,"moonhunt89")
+  if "tankbolt89" in ef: raw+=v.maxhp*.022 if hero_hit else minf(55.0,v.maxhp*.022); item_flash917(v,"tankbolt89")
+  if "shieldshot89" in ef and v.shield>0: raw*=1.25; item_flash917(v,"shieldshot89")
+  if "arcbolt89" in ef: extra+=24+a.ap*.12; item_flash917(v,"arcbolt89")
+  if "venom89" in ef and hero_hit:
+   var counter="venom89_"+str(id)
+   a[counter]=int(a.get(counter,0))+1
+   if int(a[counter])>=3:
+    item_flash917(v,"venom89")
+    a[counter]=0
+    extra+=45+a.ad*.20
+ if hero_hit and dtype=="magic" and not attack_source and not projectile_source and "ember83" in ef and ready76(a,"ember83_"+str(id),5):
+  item_flash917(v,"ember83")
+  burn83[id]={"src":src,"left":4,"damage":(v.maxhp*.02+a.ap*.12)/4.0}
+ super.damage(id,src,raw,dtype)
+ var dealt=maxf(0.0,before-float(v.hp)-float(v.shield))
+ if dealt<=0.0: return
+ if hero_hit and hit and "thorn821" in df and not a.dead:
+  var extra_armor=maxf(0.0,v.armor-D.HEROES[v.hero].armor-(v.level-1)*3.0)
+  item_damage821(src,id,10.0+extra_armor*.15,"magic")
+  item_flash917(a,"thorn821")
+ if hero_hit and "execute821" in ef:
+  if not v.dead and not v.get("practice_dummy87",false) and v.shield<=0.0 and v.hp<v.maxhp*.05:
+   v.hp=0.0; kill(v,src)
+   item_flash917(v,"execute821")
+   effect(v.pos,1.0,Color("f5c354"),.4)
+ if hero_hit and dtype=="magic" and not hit and "echo821" in ef and ready76(a,"echo821",10):
+  item_flash917(v,"echo821")
+  var count=0
+  for other in neighbors78(v.pos,2.5):
+   if other.dead or other.team==a.team or other.kind in ["tower","core"]: continue
+   item_damage821(other.id,src,45.0+a.ap*.18,"magic"); count+=1
+   if count>=4: break
+ if hit and a.kind=="hero" and v.kind not in ["tower","core"]:
+  if "hydra821" in ef or "raven821" in ef:
+   var splash=0.0
+   if "hydra821" in ef: splash+=a.ad*.25+a.maxhp*.012; item_flash917(v,"hydra821")
+   if "raven821" in ef: splash+=a.ad*.35; item_flash917(v,"raven821")
+   for other in neighbors78(v.pos,2.0):
+    if other.id==id or other.dead or other.team==a.team or other.kind in ["tower","core"]: continue
+    item_damage821(other.id,src,splash,"physical")
+    if "raven821" in ef and other.kind=="hero": heal(a,splash*.12)
+ if hero_hit and hit and not a.dead and "siphon83" in ef and a.hp<a.maxhp*.5 and ready76(a,"siphon83",4): heal(a,25); item_flash917(a,"siphon83")
+ if hero_hit and dtype=="physical" and not a.dead and "sustain83" in ef and a.hp<a.maxhp*.5: heal(a,dealt*.05); item_flash917(a,"sustain83")
+ if physical_extra>0 and not v.dead: item_damage821(id,src,physical_extra,"physical")
+ if extra>0 and not v.dead: item_damage821(id,src,extra,"magic")
+ if hit and a.kind=="hero" and "cleave83" in ef and v.kind not in ["tower","core"]:
+  for other in neighbors78(v.pos,2.0):
+   if other.id!=id and not other.dead and other.team!=a.team and other.pos.distance_to(v.pos)<=1.85:
+    super.damage(other.id,src,a.ad*.30+a.maxhp*.01,"physical")
+    item_flash917(v,"cleave83")
+
+func item_damage821(id:int,src:int,raw:float,dtype:String):
+ var old_attack=attack_source; var old_proj=projectile_source
+ attack_source=false; projectile_source=false
+ super.damage(id,src,raw,dtype)
+ attack_source=old_attack; projectile_source=old_proj
+
+func item_ult821(u:Dictionary):
+ if "ultdrive821" in u.get("v71_effects",[]) and ready76(u,"ultdrive821",25):
+  u.ultdrive_until821=match_time+6.0; u.buff=maxf(u.buff,6.0)
+  item_flash917(u,"ultdrive821")
+
+func kill(v:Dictionary,src:int):
+ var was_alive=not v.dead
+ super.kill(v,src)
+ if not was_alive or not v.dead or v.kind!="hero" or v.get("practice_dummy87",false): return
+ for a in units.values():
+  if a.kind!="hero" or a.dead or a.team==v.team: continue
+  var ef:Array=a.get("v71_effects",[])
+  if a.id==src and "execute821" in ef: a.gold+=25.0
+  if "glory821" in ef and (a.id==src or a.pos.distance_to(v.pos)<8.0):
+   item_flash917(a,"glory821")
+   var gain=mini(2 if a.id==src else 1,30-int(a.get("glory_count821",0)))
+   a.glory_count821=int(a.get("glory_count821",0))+gain; a.ad+=gain
+
+func cast(u:Dictionary,i:int,p:Vector3):
+ if i<0 or i>=6 or float(u.get("stasis83_until",0.0))>match_time: return
+ var before=float(u.cd[i])
+ super.cast(u,i,p)
+ if i==3 and u.cd[i]>before: item_ult821(u)
+ if i<3 and u.cd[i]>before and "tide822" in u.get("v71_effects",[]):
+  var target:Dictionary={}
+  for ally in neighbors78(u.pos,5.0):
+   if ally.id==u.id or ally.dead or ally.team!=u.team or ally.kind!="hero": continue
+   if target.is_empty() or ally.hp/ally.maxhp<target.hp/target.maxhp: target=ally
+  if not target.is_empty() and ready76(u,"tide822",10):
+   target.tide_until822=match_time+4.0
+   item_flash917(target,"tide822")
+   effect(target.pos,.8,Color("73e9de"),.35)
+ if i<4 and u.cd[i]>before and "reservoir83" in u.get("v71_effects",[]) and u.mp<u.maxmp*.35 and ready76(u,"reservoir83",18):
+  u.mp=minf(u.maxmp,u.mp+50)
+  item_flash917(u,"reservoir83")
+
+func item_active(u:Dictionary,i:int):
+ if i<0 or i>=6 or u.dead or u.item_cd[i]>0 or inv(u)[i]<0: return
+ var ef=item_spec(inv(u)[i])[3]
+ if float(u.get("stasis83_until",0.0))>match_time: return
+ if ef=="stasis":
+  cancel_attack(u); cancel_skill75(u); pending_casts.erase(u.id)
+  u.stasis83_until=match_time+2.0; u.stun=maxf(u.stun,2.0); u.target=0; u.dest=u.pos; u.attack_move=false
+  u.item_cd[i]=90.0; effect(u.pos,1.2,Color("f5d985"),2.0)
+  item_flash917(u,"stasis")
+  return
+ if ef not in ["groupward83","teamrush83","cleanse83"]:
+  super.item_active(u,i)
+  return
+ var target:Dictionary=u
+ var worst=-INF
+ for v in neighbors78(u.pos,5.0):
+  if v.kind!="hero" or v.dead or v.team!=u.team or v.pos.distance_to(u.pos)>5.0: continue
+  if ef!="cleanse83": item_flash917(v,ef)
+  if ef=="groupward83":
+   v.shield=maxf(v.shield,100+u.maxhp*.04); v.shield_time=maxf(v.shield_time,3.0)
+  elif ef=="teamrush83": v.buff=maxf(v.buff,3.0)
+  else:
+   var urgency=1.0-v.hp/v.maxhp+float(v.stun>0)*2.0+float(v.ignite>0)*.5
+   if urgency>worst: worst=urgency; target=v
+ if ef=="groupward83":
+  u.shield=maxf(u.shield,100+u.maxhp*.04); u.shield_time=maxf(u.shield_time,3.0)
+ elif ef=="teamrush83": u.buff=maxf(u.buff,3.0)
+ else:
+  target.stun=0.0; target.slow=0.0; target.ignite=0.0
+  heal(target,100+u.ap*.2)
+ u.item_cd[i]=40.0 if ef=="teamrush83" else 45.0
+ item_flash917(target if ef=="cleanse83" else u,ef)
+ effect(u.pos,5.0,Color("b5e8bc"),.35)
+
+func simulate(dt:float):
+ # Recheck portal decisions during approach and channel; players are unaffected.
+ for bot in units.values():
+  if bot.dead or bot.kind!="hero" or bot.owner!=0: continue
+  if not bot.get("portal70",false) and float(bot.get("portal_until",0.0))<=0.0: continue
+  var finishes_now=float(bot.get("portal_until",0.0))>0.0 and float(bot.get("portal_until",0.0))<=match_time+dt
+  if not finishes_now and float(bot.get("portal_check829",0.0))>match_time: continue
+  bot.portal_check829=match_time+.35
+  if not bot_portal829(bot):
+   bot.portal70=false; bot.portal_until=0.0
+   bot.dest=bot.pos; bot.target=0; bot.attack_move=false
+   bot.portal_retry829=match_time+3.0
+ # Capture previous CC before the simulation, so tenacity reduces applications once, not every frame.
+ var cc={}
+ for v in units.values():
+  if v.kind=="hero" and not v.dead and "tenacity83" in v.get("v71_effects",[]): cc[v.id]=[v.stun,v.slow]
+ super.simulate(dt)
+ item_tick821-=dt
+ var tick=item_tick821<=0.0
+ if tick: item_tick821=.5
+ for hero in units.values():
+  if hero.kind!="hero" or hero.dead: continue
+  if float(hero.get("spellblock_frame821",-1.0))==match_time:
+   hero.stun=minf(hero.stun,float(hero.get("spellblock_stun821",0.0))); hero.slow=minf(hero.slow,float(hero.get("spellblock_slow821",0.0)))
+  if float(hero.get("shieldcut_until821",0.0))>match_time:
+   var seen=float(hero.get("shieldcut_seen821",0.0))
+   if hero.shield>seen: hero.shield=seen+(hero.shield-seen)*(1.0-float(hero.get("shieldcut_rate821",.5)))
+   hero.shieldcut_seen821=hero.shield
+  var ef:Array=hero.get("v71_effects",[])
+  if tick and "heart821" in ef:
+   for enemy in units.values():
+    if enemy.kind!="hero" or enemy.team==hero.team or enemy.dead: continue
+    var key="heart_charge821_"+str(enemy.id)
+    hero[key]=minf(3.0,float(hero.get(key,0.0))+.5) if enemy.pos.distance_to(hero.pos)<=4.0 else 0.0
+  if tick and "furnace821" in ef and match_time-float(hero.get("combat_end83",-100.0))<5.0:
+   var extra_hp=maxf(0.0,hero.maxhp-D.HEROES[hero.hero].hp-(hero.level-1)*79.0)
+   for enemy in neighbors78(hero.pos,2.7):
+    if enemy.dead or enemy.team==hero.team or enemy.kind in ["tower","core"]: continue
+    item_damage821(enemy.id,hero.id,(15.0+extra_hp*.02)*.5,"magic")
+    item_flash917(hero,"furnace821")
+ if tick:
+  for key in item_burn821.keys():
+   var burn:Dictionary=item_burn821[key]
+   if not units.has(burn.id) or units[burn.id].dead or not units.has(burn.src):
+    item_burn821.erase(key); continue
+   item_damage821(burn.id,burn.src,burn.raw,"magic")
+   burn.left-=1
+   if burn.left<=0: item_burn821.erase(key)
+ for hero in units.values():
+  if hero.kind=="hero" and not hero.get("shop_undo86",[]).is_empty() and not shop_undo_valid86(hero):
+   hero.shop_undo86=[]
+ for id in cc:
+  if not units.has(id): continue
+  var v=units[id]
+  if float(v.get("stasis83_until",0.0))>match_time: continue
+  if v.stun>cc[id][0]+.005 or v.slow>cc[id][1]+.005: item_flash917(v,"tenacity83")
+  if v.stun>cc[id][0]+.005: v.stun*=.8
+  if v.slow>cc[id][1]+.005: v.slow*=.8
+ burn_clock83-=dt
+ if burn_clock83<=0.0:
+  burn_clock83=.5
+  for id in burn83.keys():
+   var b=burn83[id]
+   if not units.has(id) or units[id].dead or not units.has(b.src):
+    burn83.erase(id)
+    continue
+   if float(units[id].get("stasis83_until",0.0))<=match_time: super.damage(id,b.src,b.damage,"magic")
+   b.left-=1
+   if b.left<=0: burn83.erase(id)
+ bot83_shop_clock-=dt
+ if bot83_shop_clock<=0.0:
+  bot83_shop_clock=1.0
+  for u in units.values():
+   if u.kind=="hero" and u.owner==0 and u.dead: bot_shop(u)
+
+func clear_match():
+ burn83.clear()
+ item_burn821.clear(); item_tick821=0.0
+ burn_clock83=0.0
+ bot83_shop_clock=0.0
+ super.clear_match()
+
+func recommended73(hero:int)->Array:
+ if hero in [1,10]: return [163,154,140,176,193,142]
+ if hero in [4,8]: return [195,185,177,205,162,181]
+ if hero in [3,9]: return [144,153,187,145,157,146]
+ if hero in [2,6]: return [200,155,166,149,148,147]
+ if hero in [5,11]: return [203,160,169,170,207,150]
+ return [196,155,197,198,167,199]
+
+func bot_shop(u:Dictionary):
+ if not shop_allowed(u): return
+ var plan=recommended73(int(u.hero))
+ var magic=0
+ var tank=0
+ for v in units.values():
+  if v.kind!="hero" or v.team==u.team: continue
+  if v.hero in [3,5,9,11]: magic+=1
+  if v.hero in [2,6,7]: tank+=1
+ if u.hero in [2,6,0,7] and magic>=3 and not 155 in inv(u): plan[1]=156
+ if u.hero in [1,10] and tank==0 and not 176 in inv(u): plan[3]=194
+ if u.hero in [3,9] and magic>=3 and not 146 in inv(u): plan[5]=202
+ # Do not change a completed slot or buy multiple types of boots.
+ for id in plan:
+  if id in inv(u): continue
+  if item_spec(id)[5]==4:
+   var has_boot=false
+   for held in inv(u):
+    if held>=0 and held!=109 and item_spec(held)[5]==4: has_boot=true
+   if has_boot: continue
+  purchase_path75(u,id)
+  return
+
+func bot_power83(v:Dictionary)->float:
+ return (.40+.60*clampf((v.hp+v.shield)/maxf(v.maxhp,1.0),0,1.2))*(.65+v.level*.035+v.ad*.003+v.ap*.0017)
+
+func bot_move83(u:Dictionary,p:Vector3,state:String):
+ var goal=clamp_pos(p)
+ var old_state=str(u.get("bot83_state",""))
+ u.target=0
+ u.attack_move=false
+ # Hold stable formation goals instead of chasing centimeter changes.
+ if old_state==state and state in ["대형 유지","웨이브 동행","포탑 진입 준비"] and u.dest.distance_to(goal)<.45:
+  return
+ if old_state!=state or u.dest.distance_to(goal)>1.4:
+  u.nav_stuck827=0.0
+  u.nav_obstacle827=0
+ u.dest=u.pos if u.pos.distance_to(goal)<.30 else goal
+ u.bot83_state=state
+
+func bot_attack83(u:Dictionary,v:Dictionary,state:String):
+ if u.target!=v.id:
+  u.nav_stuck827=0.0
+  u.nav_obstacle827=0
+ u.target=v.id
+ u.attack_move=false
+ u.dest=u.pos if u.pos.distance_to(v.pos)<=attack_distance(u,v) else v.pos
+ u.bot83_state=state
+
+func bot_ready83(u:Dictionary,i:int)->bool:
+ return not u.dead and u.cd[i]<=0 and not u.has("cast75") and (i>=4 or (skill_rank(u,i)>0 and u.mp>=D.HEROES[u.hero].cost[i]))
+
+func bot_cast83(u:Dictionary,i:int,p:Vector3)->bool:
+ if not bot_ready83(u,i) or float(u.get("stasis83_until",0.0))>match_time: return false
+ var before=float(u.cd[i])
+ cast(u,i,clamp_pos(p))
+ return u.has("cast75") or u.cd[i]>before
+
+func bot_use_spell83(u:Dictionary,sp:int,p:Vector3)->bool:
+ for i in range(2):
+  if u.spells[i]==sp and bot_cast83(u,i+4,p): return true
+ return false
+
+func bot_item83(u:Dictionary,allies:Array,enemy:Dictionary):
+ var hp=u.hp/u.maxhp
+ for i in range(6):
+  var id=int(inv(u)[i])
+  if id<0 or u.item_cd[i]>0: continue
+  var ef=item_spec(id)[3]
+  var urgent=0
+  var wounded=0
+  for v in allies:
+   if v.pos.distance_to(u.pos)>4.5: continue
+   if v.hp/v.maxhp<.6: wounded+=1
+   if v.hp/v.maxhp<.35 or v.stun>.3: urgent+=1
+  if (ef=="stasis" and hp<.16 and not enemy.is_empty()) or (ef in ["heal","barrier"] and hp<.40) or (ef=="teamheal76" and (wounded>=2 or hp<.38)) or (ef=="groupward83" and (urgent>=1 or hp<.42) and not enemy.is_empty()) or (ef=="cleanse83" and urgent>=1) or (ef=="teamrush83" and not enemy.is_empty() and hp<.40):
+   item_active(u,i)
+   return
+
+# Decisions use only visible enemies, allied units and actual incoming attacks.
+func bot_threat829(u:Dictionary,window:float=.65)->Dictionary:
+ var best={}
+ var soon=window+.001
+ for shot in shots:
+  if int(shot.get("team",u.team))==u.team or float(shot.get("life",0.0))<=0.0: continue
+  var speed=maxf(.1,float(shot.get("speed",16.0)))
+  var offset:Vector3=u.pos-shot.pos
+  var eta=offset.length()/speed
+  if eta>soon or eta>float(shot.life): continue
+  if int(shot.get("target",0))==u.id or (offset.dot(shot.dir)>=0.0 and (offset-shot.dir*offset.dot(shot.dir)).length()<radius(u)+float(shot.width)+.18):
+   best={"point":shot.pos,"eta":eta,"raw":float(shot.damage)}
+   soon=eta
+ for v in neighbors78(u.pos,9.0):
+  if v.dead or v.team==u.team or not visible_to(v,u.team): continue
+  if pending.has(v.id):
+   var attack:Dictionary=pending[v.id]
+   if int(attack.target)==u.id and float(attack.time)<=soon:
+    var travel=v.pos.distance_to(u.pos)/16.0 if v["range"]>3.0 else 0.0
+    var eta=maxf(0.0,float(attack.time))+travel
+    if eta<=soon:
+     best={"point":v.pos,"eta":eta,"raw":float(v.ad)}
+     soon=eta
+  if v.kind=="hero" and v.has("cast75"):
+   var cast_info:Dictionary=v.cast75
+   var slot=int(cast_info.i)
+   var eta=maxf(0.0,float(cast_info.end)-match_time)
+   if slot<0 or slot>=4 or eta>soon: continue
+   var mode=str(AIM_KIND[v.hero][slot])
+   var r=float(RANGES[v.hero][slot])
+   var hit=int(cast_info.target)==u.id
+   if mode=="area": hit=hit or u.pos.distance_to(cast_info.p)<2.4
+   elif mode=="line":
+    var dir:Vector3=(cast_info.p-v.pos).normalized()
+    hit=hit or (dir.length_squared()>.1 and segment_dist(u.pos,v.pos,v.pos+dir*r)<radius(u)+.55)
+   elif mode=="cone": hit=hit or (u.pos.distance_to(v.pos)<=r and (u.pos-v.pos).normalized().dot((cast_info.p-v.pos).normalized())>.65)
+   elif mode=="self" and r>0: hit=hit or u.pos.distance_to(v.pos)<r
+   if hit:
+    best={"point":v.pos,"eta":eta,"raw":v.ad+v.ap*.5+55.0}
+    soon=eta
+ return best
+
+# Return to the lane quickly unless a real defensive or landing risk overrides it.
+func bot_base_threat830(u:Dictionary,landing:Vector3)->Dictionary:
+ var side=1.0 if u.team==0 else -1.0
+ var core:Dictionary={}
+ var twins_alive=0
+ for v in units.values():
+  if v.team!=u.team: continue
+  if v.kind=="core": core=v
+  elif v.kind=="tower" and not v.dead and tier81(v)==3: twins_alive+=1
+ var best:Dictionary={}
+ var best_score=-INF
+ for v in units.values():
+  if v.dead or v.team==u.team or v.kind not in ["hero","melee","caster","siege"] or not visible_to(v,u.team): continue
+  var behind_exit=(v.pos.x-landing.x)*side< -2.0
+  var core_dist=INF if core.is_empty() else v.pos.distance_to(core.pos)
+  var near_base=core_dist<(18.0 if twins_alive==0 else 10.0)
+  # Enemy units behind the destination should not be skipped during a push into base.
+  if not near_base and not (behind_exit and absf(v.pos.z)<12.0 and v.pos.distance_to(u.pos)<16.0): continue
+  var score=20.0-minf(20.0,core_dist)*.55-v.pos.distance_to(u.pos)*.18
+  if v.kind=="hero": score+=5.0
+  if v.kind=="siege": score+=2.0
+  if score>best_score: best=v; best_score=score
+ return best
+
+func bot_portal829(u:Dictionary)->bool:
+ if u.dead or u.stun>0 or not portal_access(u) or portals.size()<=u.team or not is_instance_valid(portals[u.team]): return false
+ if u.hp/u.maxhp<.40: return false
+ var landing=portal_destination(u.team)
+ var gate:Vector3=portals[u.team].position
+ if not unsafe_tower(u,landing).is_empty() or not unsafe_tower(u,gate).is_empty(): return false
+ var side=1.0 if u.team==0 else -1.0
+ var forward=(landing.x-u.pos.x)*side
+ if forward<5.0: return false
+ if not bot_base_threat830(u,landing).is_empty(): return false
+ var friendly=bot_power83(u)
+ var hostile=0.0
+ var nearest_enemy=INF
+ var nearest_minion=INF
+ var enemy_wave=0
+ var allied_wave=0
+ var enemy_ahead=0
+ var allies_ahead=0
+ var frontline=-INF
+ for v in units.values():
+  if v.dead or v.id==u.id: continue
+  var at_landing=v.pos.distance_to(landing)
+  var ahead=(v.pos.x-landing.x)*side
+  var exit_zone=ahead>=-4.0 and ahead<=15.0 and absf(v.pos.z-landing.z)<9.0
+  if v.team==u.team:
+   if v.kind=="hero" and (at_landing<11.0 or exit_zone):
+    friendly+=bot_power83(v)
+    allies_ahead+=1
+   if v.kind in MINIONS72:
+    frontline=maxf(frontline,v.pos.x*side)
+    if at_landing<12.0 or exit_zone: allied_wave+=1
+  elif visible_to(v,u.team):
+   if v.kind=="hero":
+    if v.pos.distance_to(u.pos)<6.0 or v.pos.distance_to(gate)<5.0: return false
+    nearest_enemy=minf(nearest_enemy,at_landing)
+    if at_landing<11.0 or exit_zone:
+     hostile+=bot_power83(v)
+     enemy_ahead+=1
+   elif v.kind in MINIONS72:
+    nearest_minion=minf(nearest_minion,at_landing)
+    if at_landing<9.0 or exit_zone: enemy_wave+=1
+ # An enemy at the exit requires a favorable local fight, not an automatic ban.
+ if nearest_enemy<3.5 and (allies_ahead==0 or hostile>friendly*.75): return false
+ if enemy_ahead>0 and (hostile>friendly*1.10 or (allies_ahead==0 and allied_wave==0 and u.hp/u.maxhp<.70)): return false
+ if enemy_wave>allied_wave+3 and enemy_ahead>0 and hostile>friendly*.7: return false
+ if nearest_minion<2.4 and enemy_wave>=5 and allied_wave==0 and u.hp/u.maxhp<.65: return false
+ # Empty exit: advance directly even before the first allied wave reaches it.
+ # A friendly wave behind the exit is not a reason to walk the entire lane.
+ var goal=landing+Vector3(side*8.0,0,0)
+ if frontline>landing.x*side: goal.x=maxf(goal.x*side,frontline-1.5)*side
+ if enemy_wave>0 or enemy_ahead>0: goal.x=landing.x+side*4.0
+ goal=clamp_pos(goal)
+ var speed=maxf(1.0,float(u.speed))
+ var walk=u.pos.distance_to(goal)/speed
+ var remaining=2.0
+ var channel=float(u.get("portal_until",0.0))
+ if channel>0.0: remaining=maxf(0.0,channel-match_time)
+ var teleport=(0.0 if channel>0.0 else u.pos.distance_to(gate)/speed)+remaining+landing.distance_to(goal)/speed
+ return walk-teleport>.25
+
+func bot_support83(u:Dictionary,allies:Array,enemies:Array)->bool:
+ if u.hero not in [5,11]: return false
+ var target:Dictionary={}
+ var shield_target:Dictionary={}
+ var heal_score=0.0
+ var shield_score=0.0
+ var injured=0
+ var pressured=0
+ var critical=false
+ var missing=0.0
+ for v in allies:
+  if v.dead: continue
+  var dist=u.pos.distance_to(v.pos)
+  if dist>7.0: continue
+  var loss=1.0-v.hp/v.maxhp
+  var enemy_near=false
+  for e in enemies:
+   if e.pos.distance_to(v.pos)<maxf(3.8,attack_distance(e,v)+.4): enemy_near=true; break
+  var threat=bot_threat829(v,.6)
+  var pressure=enemy_near or not threat.is_empty()
+  if dist<=6.0:
+   if loss>.32: injured+=1
+   if pressure: pressured+=1
+   missing+=maxf(0.0,v.maxhp-v.hp)
+   if (loss>.60 and pressure) or v.stun>.5: critical=true
+  var hs=loss+(.18 if pressure else 0.0)+(.1 if v.id!=u.id else 0.0)
+  if loss>.16 and hs>heal_score:
+   heal_score=hs; target=v
+  var ss=loss*.7+(.55 if pressure else 0.0)+(.15 if v.id!=u.id else 0.0)
+  if pressure and v.shield<35 and ss>shield_score:
+   shield_score=ss; shield_target=v
+ if u.hero==5 and (critical or (injured>=2 and missing>360.0)) and bot_cast83(u,3,u.pos): return true
+ if u.hero==11 and (critical or pressured>=2) and bot_cast83(u,3,u.pos): return true
+ if not target.is_empty() and heal_score>.30 and bot_cast83(u,1,target.pos): return true
+ if u.hero==5 and not shield_target.is_empty() and shield_score>.64 and bot_cast83(u,2,shield_target.pos): return true
+ if u.hero==11:
+  for e in enemies:
+   if e.pos.distance_to(u.pos)<3.3 and (u.hp/u.maxhp<.6 or not shield_target.is_empty() or e["range"]<3.0):
+    if bot_cast83(u,2,u.pos): return true
+ return false
+
+func bot_dash_safe829(u:Dictionary,point:Vector3,distance:float,enemies:Array,advantage:float)->bool:
+ var landing=clamp_pos(u.pos.move_toward(point,distance))
+ if not unsafe_tower(u,landing).is_empty() or not hard_clear78(u,landing): return false
+ var hostile=0
+ var friendly=0
+ for v in enemies:
+  if not v.dead and v.pos.distance_to(landing)<5.0: hostile+=1
+ for v in neighbors78(landing,6.0):
+  if not v.dead and v.kind=="hero" and v.team==u.team and v.id!=u.id and v.pos.distance_to(landing)<6.0: friendly+=1
+ if hostile>friendly+1 and advantage<.65: return false
+ return u.hp/u.maxhp>.40 and (advantage>-.15 or hostile<=1)
+
+func bot_aim829(u:Dictionary,e:Dictionary,i:int)->Vector3:
+ var dist=u.pos.distance_to(e.pos)
+ var speed=31.0 if u.hero==1 and i==0 else (26.0 if u.hero==10 else (22.0 if u.hero in [1,8] else 16.0))
+ var mode=str(AIM_KIND[u.hero][i])
+ var lead=skill_cast_time75(int(u.hero),i)
+ if mode in ["line","cone"] and (u.hero not in [0,2] or mode=="line"): lead+=dist/speed
+ var aim:Vector3=e.pos
+ if e.moving and e.stun<=0 and difficulty>=1:
+  aim+=Vector3(sin(e.yaw),0,cos(e.yaw))*e.speed*clampf(lead,.03,.80)*.80
+ return clamp_pos(aim)
+
+func bot_line_clear829(u:Dictionary,e:Dictionary,aim:Vector3)->bool:
+ # Non-piercing Q skills should not be wasted on an intervening minion.
+ if u.hero not in [1,3,5,6,11]: return true
+ for v in neighbors78(u.pos,u.pos.distance_to(aim)+1.0):
+  if v.dead or v.team==u.team or v.id==e.id or v.kind in ["tower","core"]: continue
+  if v.pos.distance_to(u.pos)<e.pos.distance_to(u.pos)-.6 and segment_dist(v.pos,u.pos,aim)<radius(v)+.30: return false
+ return true
+
+func bot_aoe829(u:Dictionary,e:Dictionary,enemies:Array,i:int,r:float)->Dictionary:
+ var best={"point":bot_aim829(u,e,i),"count":0,"score":-INF}
+ for v in enemies:
+  if v.dead: continue
+  var center=bot_aim829(u,v,i)
+  if center.distance_to(u.pos)>float(RANGES[u.hero][i]): continue
+  var count=0
+  var score=0.0
+  for other in enemies:
+   if not other.dead and bot_aim829(u,other,i).distance_to(center)<=r:
+    count+=1; score+=1.0+(1.0-other.hp/other.maxhp)*.35
+  if score>float(best.score): best={"point":center,"count":count,"score":score}
+ return best
+
+func bot_escape83(u:Dictionary,enemy:Dictionary,allies:Array,danger:Dictionary):
+ var side=1.0 if u.team==0 else -1.0
+ var p=u.pos+Vector3(-side*5.0,0,clampf(u.pos.z*.15,-1,1))
+ if not enemy.is_empty() and u.pos.distance_to(enemy.pos)<7.0:
+  var away=(u.pos-enemy.pos).normalized()
+  p=u.pos+(away+Vector3(-side*.9,0,0)).normalized()*5.0
+ if not danger.is_empty():
+  p=danger.pos+(u.pos-danger.pos+Vector3(-side*.1,0,0)).normalized()*(danger["range"]+2.2)
+ # Prefer the ally-side route, but never stop next to a threat to regroup.
+ var best=clamp_pos(p)
+ var best_score=-INF
+ for offset in [Vector3.ZERO,Vector3(0,0,2.8),Vector3(0,0,-2.8),Vector3(-side*3.0,0,0)]:
+  var q=clamp_pos(p+offset)
+  if not unsafe_tower(u,q).is_empty(): continue
+  var score=(u.pos.x-q.x)*side*.35
+  if not enemy.is_empty(): score+=q.distance_to(enemy.pos)
+  if score>best_score: best_score=score; best=q
+ if u.hp/u.maxhp<.30 or (not danger.is_empty() and danger.target==u.id):
+  if bot_use_spell83(u,3,u.pos): return
+  if bot_use_spell83(u,1,u.pos): return
+ if not enemy.is_empty() and u.pos.distance_to(enemy.pos)<4.0:
+  if bot_use_spell83(u,6,enemy.pos): return
+ if u.hero in [0,1,2,3,4,6,7,8,10] and (not enemy.is_empty() or not danger.is_empty()):
+  var landing=clamp_pos(u.pos.move_toward(best,float(RANGES[u.hero][2])))
+  if not blocked(u,landing,u.pos) and unsafe_tower(u,landing).is_empty() and (enemy.is_empty() or landing.distance_to(enemy.pos)>u.pos.distance_to(enemy.pos)+.9):
+   var aim_at=u.pos-(best-u.pos) if u.hero==10 else best
+   if bot_cast83(u,2,aim_at): return
+ if u.hp/u.maxhp<.18 and (not enemy.is_empty() or not danger.is_empty()):
+  if bot_use_spell83(u,0,best): return
+ bot_move83(u,best,"후퇴")
+
+# The roll always travels the full distance. Score the actual endpoint, not the cursor.
+func reload_angle934(u,e,enemies,reach):
+ if not bot_ready83(u,2) or u.get("reload_end",0.)>match_time and u.reload_end-match_time<=.5:return false
+ var aim=(e.pos-u.pos).normalized()
+ var best=INF
+ var goal=u.pos
+ for angle in [1.13,-1.13,1.52,-1.52,1.90,-1.90,PI]:
+  var dir=aim.rotated(Vector3.UP,angle)
+  var landing=kane_landing913(u,dir)
+  var distance=landing.distance_to(e.pos)
+  if distance<3.2 or distance>reach-.16 or landing.distance_to(u.pos)<1.:continue
+  var score=absf(distance-(reach-.8))+.07*absf(landing.z)
+  if score>=best or not unsafe_tower(u,landing).is_empty():continue
+  var clear=true
+  for foe in enemies:
+   if foe.dead:continue
+   if foe.pos.distance_squared_to(landing)<9. or segment_dist(foe.pos,u.pos,landing)<1.1:
+    clear=false
+    break
+  if clear:
+   best=score
+   goal=landing
+ return best<INF and bot_cast83(u,2,goal)
+
+func bot_fight83(u:Dictionary,e:Dictionary,enemies:Array,advantage:float)->bool:
+ var dist=u.pos.distance_to(e.pos)
+ var hp=u.hp/u.maxhp
+ var target_hp=e.hp/e.maxhp
+ var hero=int(u.hero)
+ var attack_range=attack_distance(u,e)
+ var approach=e.pos+(u.pos-e.pos).normalized()*maxf(.4,attack_range-.15)
+ var safe=unsafe_tower(u,approach).is_empty()
+ var threat=bot_threat829(u)
+ var pressure=not threat.is_empty() or (dist<=attack_distance(e,u)+.4 and e.target==u.id)
+ var close_count=0
+ for v in enemies:
+  if v.pos.distance_to(u.pos)<maxf(3.5,float(RANGES[hero][3])): close_count+=1
+ var finish=target_hp<.26
+ var aim_at=bot_aim829(u,e,0)
+ var resource=float(u.mp)/maxf(1.0,float(u.maxmp))
+ # Defensive abilities only when damage is imminent or the fight is committed.
+ if hero in [2,4,6,8] and pressure and dist<7.0 and u.shield<30 and u.guard<=0 and (hp<.78 or advantage<.1 or not threat.is_empty()):
+  if bot_cast83(u,1,u.pos): return true
+ if hero==7 and dist<3.7 and (hp<.58 or close_count>=2) and bot_cast83(u,3,u.pos): return true
+ if safe and target_hp<.18 and e.ignite<=0 and dist<5.3 and bot_use_spell83(u,2,e.pos): return true
+ if pressure and hp<.52 and dist<5.3 and e.exhaust<=0 and bot_use_spell83(u,6,e.pos): return true
+ if hero==1 and safe and dist<=attack_range and not pending.has(u.id):
+  if u.get("fan_end",0.)>match_time and u.get("ammo",6)>0:
+   bot_attack83(u,e,"패닝")
+   return true
+  if u.get("ammo",6)==0 and reload_angle934(u,e,enemies,attack_range): return true
+  if u.get("ammo",6)>=3 and not (dist<2.7 and pressure) and bot_cast83(u,1,u.pos):
+   bot_attack83(u,e,"패닝")
+   return true
+ # Ultimate use is role-specific: engage, burst, execute, or sustain.
+ if hero==2 and dist<=7.5 and (close_count>=2 or pressure or finish or advantage>.12):
+  var banner=bot_aoe829(u,e,enemies,3,D.K_BANNER930)
+  if bot_cast83(u,3,banner.point if banner.count>0 else e.pos): return true
+ if hero==6 and dist<=float(RANGES[hero][3]) and safe and hp>.35 and (close_count>=2 or (advantage>.25 and finish)):
+  if bot_cast83(u,3,u.pos): return true
+ if hero==3 and hp>.30:
+  var aoe=bot_aoe829(u,e,enemies,3,4.3)
+  if int(aoe.count)>=2 or (int(aoe.count)>=1 and (finish or e.stun>.35)):
+   if bot_cast83(u,3,aoe.point): return true
+ if hero==9 and dist<=5.2 and hp>.22 and (close_count>=2 or hp<.55 or finish):
+  if bot_cast83(u,3,u.pos): return true
+ if hero==4 and dist<=6.0 and (finish or (target_hp<.48 and advantage>.5)) and bot_dash_safe829(u,e.pos,6.0,enemies,advantage):
+  if bot_cast83(u,3,e.pos): return true
+ if hero==8 and dist<=8.0 and hp>.27 and (target_hp<.45 or (advantage>.4 and u.stack%3==2)):
+  if bot_cast83(u,3,e.pos): return true
+ if hero in [1,10] and hp>.23 and dist<=float(RANGES[hero][3]) and (finish or e.stun>.25 or (hero==1 and close_count>=2 and dist<10.0)):
+  if bot_cast83(u,3,bot_aim829(u,e,3)): return true
+ # Crowd control sets up damage instead of being cast blindly.
+ if hero in [3,9,10] and dist<=float(RANGES[hero][1]) and (pressure or e.stun>.08 or advantage>-.05):
+  var cc=bot_aoe829(u,e,enemies,1,2.7 if hero==3 else (2.2 if hero==9 else 1.7))
+  if int(cc.count)>=1 and (e.stun<.6 or int(cc.count)>=2):
+   if bot_cast83(u,1,cc.point): return true
+ if hero==2 and e.stun<.25:
+  if dist<D.K_SWEEP925-.05 and bot_cast83(u,0,e.pos): return true
+  if finish and dist<D.K_JAB925-.10 and bot_cast83(u,0,aim_at): return true
+ if hero==1 and dist<=attack_range and safe and u.atk>0. and not pending.has(u.id) and bot_line_clear829(u,e,aim_at) and bot_cast83(u,0,aim_at):
+  bot_attack83(u,e,"더블 액션")
+  return true
+ if hero==9 and dist<=6.0 and e.slow<.45 and (pressure or advantage>-.1):
+  var slow_aoe=bot_aoe829(u,e,enemies,2,2.6)
+  if int(slow_aoe.count)>0 and bot_cast83(u,2,slow_aoe.point): return true
+ if hero==11 and dist<3.2 and (pressure or e["range"]<3.0) and bot_cast83(u,2,u.pos): return true
+ if hero==7 and dist<9.5 and e.slow<.5 and bot_cast83(u,1,bot_aim829(u,e,1)): return true
+ # Keep escape skills for a threat; only commit if the landing and team support are good.
+ if hero in [2,4,6,7,8] and safe and dist>attack_range+.45 and dist<=float(RANGES[hero][2])+.9 and bot_dash_safe829(u,e.pos,float(RANGES[hero][2]),enemies,advantage) and (resource>.32 or finish):
+  if bot_cast83(u,2,e.pos): return true
+ if hero in [1,3,10] and dist<2.7 and pressure:
+  var away:Vector3=(u.pos-e.pos).normalized()
+  var landing=clamp_pos(u.pos+away*float(RANGES[hero][2]))
+  if not blocked(u,landing,u.pos) and unsafe_tower(u,landing).is_empty() and landing.distance_to(e.pos)>dist+1.0:
+   if bot_cast83(u,2,e.pos if hero==10 else landing): return true
+ # Reserve mana for an escape/heal if already in a poor fight.
+ if (hero!=1 or (dist>attack_range and not pending.has(u.id))) and dist<=float(RANGES[hero][0]) and (safe or hero in [1,3,5,9,10,11]) and (resource>.24 or finish or dist<=attack_range) and bot_line_clear829(u,e,aim_at):
+  if bot_cast83(u,0,aim_at if AIM_KIND[hero][0]=="line" else e.pos): return true
+ if u["range"]>3.5 and dist<2.35 and u.atk>.35 and float(u.get("kite_lock827",0.0))<=match_time:
+  var away:Vector3=(u.pos-e.pos).normalized()
+  var lane_side=1.0 if u.team==0 else -1.0
+  var kite=clamp_pos(u.pos+(away+Vector3(-lane_side*.45,0,0)).normalized()*1.6)
+  if unsafe_tower(u,kite).is_empty() and hard_clear78(u,kite):
+   u.kite_lock827=match_time+.7
+   bot_move83(u,kite,"카이팅")
+   return true
+ if dist<=attack_range and safe:
+  bot_attack83(u,e,"교전")
+  return true
+ if safe and hp>.38 and (advantage>-.15 or target_hp<.20) and dist<attack_range+3.0:
+  bot_attack83(u,e,"추격")
+  return true
+ return false
+
+func hero_ai(u:Dictionary):
+ if u.dead or u.has("cast75") or u.get("portal70",false) or u.get("portal_until",0.0)>match_time: return
+ if match_time<5.0:
+  bot_shop(u); bot_move83(u,u.pos,"준비")
+  return
+ if u.stun>0:
+  if float(u.get("stasis83_until",0.0))<=match_time: bot_use_spell83(u,4,u.pos)
+  return
+ if pending.has(u.id) or pending_casts.has(u.id): return
+ if in_base(u): bot_shop(u)
+ if portal_access(u) and portals.size()>u.team and is_instance_valid(portals[u.team]):
+  if float(u.get("portal_retry829",0.0))<=match_time and bot_portal829(u):
+   apply_action(u,"move",portals[u.team].position)
+   u.bot83_state="빠른 라인 복귀"
+   return
+ if not indexed78: rebuild_cells78()
+ var allies=[]
+ var enemies=[]
+ var nearby=neighbors78(u.pos,17.0)
+ var own_power=bot_power83(u)
+ var enemy_power=0.0
+ var side=1.0 if u.team==0 else -1.0
+ var e:Dictionary={}
+ var best=-INF
+ var nearest_enemy:Dictionary={}
+ var near_dist=INF
+ var frontline:Dictionary={}
+ var front=-INF
+ for v in nearby:
+  if v.dead or v.id==u.id: continue
+  var d=u.pos.distance_to(v.pos)
+  if v.team==u.team:
+   if v.kind=="hero" and d<12.0:
+    allies.append(v)
+    own_power+=bot_power83(v)*clampf(1.15-d/16.0,.2,1)
+   elif v.kind in MINIONS72 and d<13.0 and v.pos.x*side>front:
+    front=v.pos.x*side; frontline=v
+   continue
+  if v.kind!="hero" or d>15.0 or not visible_to(v,u.team): continue
+  enemies.append(v)
+  if d<near_dist: near_dist=d; nearest_enemy=v
+  if d<11.0: enemy_power+=bot_power83(v)*clampf(1.2-d/16.0,.25,1)
+  var score=(1.0-v.hp/v.maxhp)*4.0-d*.24+float(v.id==u.target)*.65
+  if u.hero in [4,8] and v["range"]>3.5: score+=1.4
+  if portal_access(u) and v.pos.x*side<portal_destination(u.team).x*side-2.0: score+=2.0
+  if v.stun>.15: score+=.6
+  if not unsafe_tower(u,v.pos).is_empty(): score-=2.4
+  if score>best: best=score; e=v
+ allies.append(u)
+ var hp=u.hp/u.maxhp
+ var advantage=own_power-enemy_power
+ var danger=unsafe_tower(u,u.pos)
+ var retreat_threshold=.26 if difficulty>=2 else .20
+ if u.hero in [2,6,7]: retreat_threshold-=.05
+ if u.hero in [1,3,5,9,10,11]: retreat_threshold+=.04
+ bot_item83(u,allies,nearest_enemy)
+ if u.stun>0: return
+ if not danger.is_empty() or (near_dist<7.0 and (hp<retreat_threshold or (advantage<-.75 and hp<.72))):
+  u.bot_retreat83=match_time+1.15
+  bot_escape83(u,nearest_enemy,allies,danger)
+  return
+ if float(u.get("bot_retreat83",0.0))>match_time and near_dist<6.5 and hp<.55:
+  bot_escape83(u,nearest_enemy,allies,danger)
+  return
+ if u.mp<u.maxmp*.23 and near_dist>4.0:
+  if bot_use_spell83(u,8,u.pos): return
+ if bot_support83(u,allies,enemies): return
+ if not e.is_empty() and (advantage>-.55 or near_dist<4.5 or e.hp/e.maxhp<.20):
+  if bot_fight83(u,e,enemies,advantage): return
+ # Health relics: heal safely instead of needlessly walking into the enemy.
+ if hp<.68 and near_dist>5.5:
+  var best_relic=INF
+  var goal=u.pos
+  for i in range(relics.size()):
+   if relics[i]>0: continue
+   var p:Vector3=relic_nodes[i].position
+   var d=u.pos.distance_to(p)
+   if d<best_relic and d<12.0 and unsafe_tower(u,p).is_empty():
+    best_relic=d; goal=p
+  if best_relic<INF:
+   bot_move83(u,goal,"회복 유물")
+   return
+ # Last hit, protect allied structures and clear a wave. Never use fog-hidden targets.
+ var farm:Dictionary={}
+ var farm_score=-INF
+ for v in nearby:
+  if v.dead or v.team==u.team or v.kind not in MINIONS72 or not visible_to(v,u.team): continue
+  var d=u.pos.distance_to(v.pos)
+  if d>11.5: continue
+  var approach=v.pos+(u.pos-v.pos).normalized()*maxf(.4,attack_distance(u,v)-.1)
+  if not unsafe_tower(u,approach).is_empty(): continue
+  var damage_est=u.ad*100.0/(100.0+maxf(0.0,v.armor-u.get("armor_pen",0.0)))
+  var value=-d*.30+float(v.hp<=damage_est)*4.5+float(v.kind=="siege")*.5
+  if portal_access(u) and v.pos.x*side<portal_destination(u.team).x*side-2.0: value+=3.0
+  if v.id==u.target: value+=1.25 if d<=attack_distance(u,v) else (-2.0 if float(u.get("nav_stuck827",0.0))>.8 else .55)
+  if value>farm_score: farm_score=value; farm=v
+ var obj=objective81(u,true)
+ if not obj.is_empty() and u.pos.distance_to(obj.pos)<15.0 and near_dist>6.0:
+  if obj.kind=="core" or farm.is_empty() or (u.pos.x*side>48.0 and obj.hp/obj.maxhp<.30):
+   bot_attack83(u,obj,"공성")
+   return
+ if not farm.is_empty():
+  bot_attack83(u,farm,"미니언 정리")
+  return
+ if not obj.is_empty() and u.pos.distance_to(obj.pos)<18.0 and near_dist>6.0:
+  bot_attack83(u,obj,"공성")
+  return
+ # Follow the actual allied wave even if it is outside the local search.
+ # Keep the next structure as a strategic goal while its firing zone is unsafe.
+ var strategic=objective81(u,false)
+ var escort=frontline
+ var wave_score=-INF
+ for v in units.values():
+  if v.dead or v.team!=u.team or v.kind not in MINIONS72: continue
+  var dx=(v.pos.x-u.pos.x)*side
+  if dx>26.0 or dx< -32.0: continue
+  var score=-absf(dx)*.20+float(v.kind=="melee")*.7+clampf(dx,-8.0,8.0)*.15
+  if not strategic.is_empty() and v.pos.x*side>strategic.pos.x*side+4.0: score-=5.0
+  if score>wave_score:
+   wave_score=score; escort=v
+ var lane_z=float((u.id%5)-2)*.82
+ var anchor=Vector3(u.pos.x+side*4.0,0,lane_z)
+ var state="대형 유지"
+ if not escort.is_empty():
+  var lead=float(escort.pos.x)
+  var center_z=float(escort.pos.z)
+  # Use the front of this wave, not a distant single minion.
+  for v in units.values():
+   if v.dead or v.team!=u.team or v.kind not in MINIONS72: continue
+   if absf(v.pos.x-escort.pos.x)>6.0: continue
+   if v.pos.x*side>lead*side:
+    lead=v.pos.x; center_z=v.pos.z
+  var back=2.4 if u["range"]>3.5 else .9
+  anchor=Vector3(lead-side*back,0,clampf(center_z+lane_z,-6.0,6.0))
+  state="웨이브 동행"
+  # The bot should not run back through a nearby enemy just to meet a wave.
+  if near_dist<7.0 and (u.pos.x-anchor.x)*side>4.0: anchor.x=u.pos.x-side*2.0
+ elif not strategic.is_empty():
+  if strategic.kind=="tower" and not strategic.get("inhibitor",false):
+   var staging=strategic.pos.x-side*(float(strategic["range"])+2.1)
+   anchor.x=minf(anchor.x*side,staging*side)*side
+   state="포탑 진입 준비"
+  else: anchor.x=strategic.pos.x-side*3.0
+ # Real tower cover is checked at the destination, not merely at the objective.
+ if not strategic.is_empty() and strategic.kind=="tower" and not strategic.get("inhibitor",false):
+  var cover=false
+  for v in units.values():
+   if v.dead or v.team!=u.team or v.kind not in MINIONS72: continue
+   if v.pos.distance_to(strategic.pos)<float(strategic["range"])-.3:
+    cover=true; break
+  if cover and near_dist>6.0 and u.pos.distance_to(strategic.pos)<18.0:
+   var approach=strategic.pos+(u.pos-strategic.pos).normalized()*maxf(.5,attack_distance(u,strategic)-.1)
+   if unsafe_tower(u,approach).is_empty():
+    bot_attack83(u,strategic,"웨이브 공성")
+    return
+ var danger_at_goal=unsafe_tower(u,anchor)
+ if not danger_at_goal.is_empty():
+  anchor.x=danger_at_goal.pos.x-side*(float(danger_at_goal["range"])+1.9)
+  state="포탑 진입 준비"
+ if near_dist<8.0 and advantage<-.25:
+  anchor=Vector3(u.pos.x-side*2.5,0,lane_z)
+  state="대형 유지"
+ bot_move83(u,anchor,state)
