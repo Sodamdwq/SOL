@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.34",
+  "version": "0.9.35",
   "updates": [
     {
       "from": "0.2.0",
@@ -7801,6 +7801,120 @@
       ],
       "from": "0.9.33",
       "to": "0.9.34"
+    },
+    {
+      "files": [
+        {
+          "path": "assets/spells935.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.35/assets/spells935.b64",
+          "sha256": "0bfc9da3c67e46114e9dc4db0cc123f2322ebe6cc0aca6a75e86cbb58eef45c5"
+        },
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.35/project.godot",
+          "sha256": "db94f2b4f8c33a4ce5eca4bf8c4fa161b96fd9f0726830ea0df86d7811fa8ba0"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/arena_v70.gd",
+          "sha256": "fad9066666e198304df32e0012c9616542fbef84ba1c26fe3da6e3185091706f"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/audio_siege_v81.gd",
+          "sha256": "d3f3eff9802326dd59a450e320acab962853e8c0fa5c5b9ff256a4d27596559d"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/client_ui.gd",
+          "sha256": "d22c93b1ea788a056bb4bf038ffc6bab0f187146234486c882fe54cd72feae71"
+        },
+        {
+          "path": "scripts/combat_art917.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/combat_art917.gd",
+          "sha256": "7013be6dd85451cb9f816d51f8e6a00b3bb49bd878991012ae5d2d6914ff519f"
+        },
+        {
+          "path": "scripts/hud_v62.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/hud_v62.gd",
+          "sha256": "4c6d94637daf23d58d95208f4e6670d66b26e6a20c30d06e0403174a964102b8"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/kairon923.gd",
+          "sha256": "c59b05d0d0b2fa080de6110a27df46ef687798bb19453cadb2eeec0e5f9ffc9b"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/main.gd",
+          "sha256": "184c8817c82e96c9c41439653aa1ccd0b5bdbe5529563771599ff08e85e41584"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/minimap.gd",
+          "sha256": "11b6311bbfccebf8b00194307815951ec1cf3b8f988fca6e471aa81d005eba00"
+        },
+        {
+          "path": "scripts/ping_wheel935.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/ping_wheel935.gd",
+          "sha256": "1754f4e2504a473e78b00a3ecaf188b61ba9b013bdfe32a819aab2391b29aa03"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/presentation_v814.gd",
+          "sha256": "f6bb3d651edae041721927e771d31bdf100ae7984d6d1bd578b73aad1a7d945b"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/season.gd",
+          "sha256": "057d9077012f66435dc2c47f46c5db67196616848f44829a3de85766b80ac5d7"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/shop_v73.gd",
+          "sha256": "6675d9b41ffad5b56945bf9ec16eb2a0741ba051088d0d01cf39738974180606"
+        },
+        {
+          "path": "scripts/spell_art935.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/spell_art935.gd",
+          "sha256": "7df85349faa744c87a8a94a65c83ee59a7fd7239a32cbcbd43b040ecafd37a21"
+        },
+        {
+          "path": "scripts/spells935.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/spells935.gd",
+          "sha256": "2dd83c85c4b4a47c2604d954a334972edbf499847825099c87896644d190de34"
+        },
+        {
+          "path": "scripts/summon_audio935.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/summon_audio935.gd",
+          "sha256": "067ea3ad09bf33992dab2453f2bc110a2677076757ff8599d53da622a84a58f3"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.35/scripts/upgrade.gd",
+          "sha256": "9dd9049caeea31d89a45cc76c1cffcac84ba0053d5f9a4d2ef9b98addf12f71c"
+        }
+      ],
+      "from": "0.9.34",
+      "to": "0.9.35"
     }
   ]
 }
