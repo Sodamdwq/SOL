@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.45",
+  "version": "0.9.46",
   "updates": [
     {
       "from": "0.2.0",
@@ -8545,6 +8545,48 @@
       ],
       "from": "0.9.44",
       "to": "0.9.45"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.46/project.godot",
+          "sha256": "7da9883b26f5105f55c25e3b7812b3ffe2680c13541c42e0364a0d049f8be1a0"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.46/scripts/items_v89.gd",
+          "sha256": "1db11f66337131239d91ab5e081894ad6940e121c298f67dd1d07b8a6e6a2643"
+        },
+        {
+          "path": "scripts/hud_v62.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.46/scripts/hud_v62.gd",
+          "sha256": "74423655924dceff7fc20c5737fee33404b786202ced705441bd26468b0141c6"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.46/scripts/upgrade.gd",
+          "sha256": "64bd81f7dd54a7d5897dbc8cdfa6948f1577e045b21557bdb2e06d3f7840e383"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.46/scripts/season.gd",
+          "sha256": "6bb2af4c2c41e74d1e194cde0a25db2cd3d408ee35d0aa71c65b17c48bf42d04"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.46/scripts/client_ui.gd",
+          "sha256": "c3a5e32a709970d837786f473e86a6ff838ab8541b23ac2604ecbf97452a1001"
+        }
+      ],
+      "from": "0.9.45",
+      "to": "0.9.46"
     }
   ]
 }
