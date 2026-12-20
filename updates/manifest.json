@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.37",
+  "version": "0.9.38",
   "updates": [
     {
       "from": "0.2.0",
@@ -7999,6 +7999,54 @@
       ],
       "from": "0.9.36",
       "to": "0.9.37"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.38/project.godot",
+          "sha256": "e1aad29ed055a4d4c2d5dad1d2ad5f3242c0f360a6bae877711544cfbe624375"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.38/scripts/client_ui.gd",
+          "sha256": "087bbe50e0fed94c9388cac13e8f88829d750fc3fec081f05e67779bd6460f0a"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.38/scripts/data.gd",
+          "sha256": "fcbf722c7d976a238785850a92bb1f7b54087438fd7ca2bee15219a7101f13fe"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.38/scripts/items_v89.gd",
+          "sha256": "f8afb5340216296247027c55e20ecfb9e4f315ee97967434da29a70afb26c42d"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.38/scripts/season.gd",
+          "sha256": "f8a5b5662feffd4e0603e8da8b5df6b37b3b81ace9b8c2b60e69b6a16df96238"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.38/scripts/shop_v73.gd",
+          "sha256": "333f2072bb7ac81d8e051624b8b661768702dea5200ed9cfcfc75c9ce97ea83b"
+        },
+        {
+          "path": "scripts/starter938.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.38/scripts/starter938.gd",
+          "sha256": "dfafe7f4a422cb6803daca7f7020a715bc73cc6a860b809255e38f82f98e7af3"
+        }
+      ],
+      "from": "0.9.37",
+      "to": "0.9.38"
     }
   ]
 }
