@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.32",
+  "version": "0.9.33",
   "updates": [
     {
       "from": "0.2.0",
@@ -7675,6 +7675,84 @@
       ],
       "from": "0.9.31",
       "to": "0.9.32"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.33/project.godot",
+          "sha256": "2e4f3be2ab0011ad17759f64adb630fe2ec9d6bfec759beff57c9ef990ba8d3f"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/aram_v71.gd",
+          "sha256": "ce9aaeae57057e332866375c0aabae01af78f3f37a5d38ec5340d640f33841e2"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/audio_siege_v81.gd",
+          "sha256": "63e10f12dbffcff11df4a7e9d54521c900a4c99039925952bdc9e6e902263a9c"
+        },
+        {
+          "path": "scripts/causeway933.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/causeway933.gd",
+          "sha256": "a4d7c2770c170c51dd1ff4346cb9ababe8c61c93a96061d4e64fc3a569b8a41d"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/client_ui.gd",
+          "sha256": "28b1cb9e4009b8295151b2223663d17b3a6b0a4d412e8f82b5b3f8dc705c3c72"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/combat.gd",
+          "sha256": "bbca4a53ab2b93002e749383ee6dc7a1653b67612fda5e30dd6ff419371ba8a0"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/data.gd",
+          "sha256": "86c78f5ff3ade58159a83a4fc16f36efc2583ced9fe7924932e988c730f58a8a"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/kairon923.gd",
+          "sha256": "13281d42c76ccc94bef950e12c83c61c96d4f04582a39a0d7fcb77b252286db3"
+        },
+        {
+          "path": "scripts/kairon_art923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/kairon_art923.gd",
+          "sha256": "bf93410f6c593f0479aba3db027525b64f1823c9d5068d9d20eda93db2b753f8"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/main.gd",
+          "sha256": "b8c255fac631d09bdf39b773418682ddf44f766a48b4d1f1377e123f0a73fc1c"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/season.gd",
+          "sha256": "46edb6bde1bae1d2f6f2809349f054e055ba7a7bf2b535eb01d0e18cea189d88"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.33/scripts/shop_v73.gd",
+          "sha256": "94d356d16b7bbfa9bdf074f34d9472c6d050c1869e0ba4bab1564cf628a46090"
+        }
+      ],
+      "from": "0.9.32",
+      "to": "0.9.33"
     }
   ]
 }
