@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.44",
+  "version": "0.9.45",
   "updates": [
     {
       "from": "0.2.0",
@@ -8509,6 +8509,42 @@
       ],
       "from": "0.9.43",
       "to": "0.9.44"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.45/project.godot",
+          "sha256": "d2cb36274eb564f458e9b89d80ee5d2a178a80e49971aca63111305d21f6bebb"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.45/scripts/items_v89.gd",
+          "sha256": "205ada7920bd8c4b912329a19aed2abdcbc002fd556c9e9400e0bc5edb014b97"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.45/scripts/shop_v73.gd",
+          "sha256": "e0d0497d30ac421e340ad474e43971fcbc5ff648b7973a0db317e4596403bb78"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.45/scripts/season.gd",
+          "sha256": "d7ac2a8e627be48ae120183eefcf51bc77bad7240b89106dd2f2257176303069"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.45/scripts/client_ui.gd",
+          "sha256": "8e38a52cffb208e97ce2e45e41baaa8b773e693cce6ff4fceb31945d02659e6d"
+        }
+      ],
+      "from": "0.9.44",
+      "to": "0.9.45"
     }
   ]
 }
