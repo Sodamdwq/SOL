@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.36",
+  "version": "0.9.37",
   "updates": [
     {
       "from": "0.2.0",
@@ -7945,6 +7945,60 @@
       ],
       "from": "0.9.35",
       "to": "0.9.36"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.37/project.godot",
+          "sha256": "037a40acecefc2143ec80c1a65ed11b8047ddd68057593f85edce2d10d50953d"
+        },
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.37/scripts/akane_v812.gd",
+          "sha256": "180e1003866565d1a17259b8197e213b946518464cbbb8d0f59c79eb429ae3fc"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.37/scripts/client_ui.gd",
+          "sha256": "49e8c4e270aaf2523a2f3f5daeacea481379f70e12de616ade57a190e6ab5184"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.37/scripts/data.gd",
+          "sha256": "15df211fe83de75061fcfc478049fea506dbd34d4a1fbd9c243fc6ce46609331"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.37/scripts/presentation_v814.gd",
+          "sha256": "7477e87bb3b4214ef67ef782bd545adf7424c5b9296d92d0392ff29270c7a75c"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.37/scripts/season.gd",
+          "sha256": "85b5dbb7144d8efa6f11daabf8c6decc461fd45840a5db3d50d7ed4d35ea3631"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.37/scripts/shop_v73.gd",
+          "sha256": "2749f987995c1981f92b3f143feeee40990ac35d66bfcdd799ae2ec3190bf026"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.37/scripts/upgrade.gd",
+          "sha256": "18c28bf4b1ab02ab80ee412355b1bc8a716aeb4ec9210c907f0a2a0706315c1c"
+        }
+      ],
+      "from": "0.9.36",
+      "to": "0.9.37"
     }
   ]
 }
