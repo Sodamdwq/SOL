@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.70",
+  "version": "0.9.71",
   "updates": [
     {
       "from": "0.2.0",
@@ -9901,6 +9901,60 @@
       ],
       "from": "0.9.69",
       "to": "0.9.70"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.71/project.godot",
+          "sha256": "84dc2715c020248fbaff72f8f64a45c61c7e9e18f6b0124d881a7a76ac6ca62f"
+        },
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.71/scripts/akane_v812.gd",
+          "sha256": "0ce537ded52fd6084869e09b8298dca7e8fd96b55a81dbabfd097867a7a6f18b"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.71/scripts/client_ui.gd",
+          "sha256": "8dad3189e6f9aadfa49e85e667019b3ee6fd7cb0d32a8c8c23962719b4d32061"
+        },
+        {
+          "path": "scripts/duel971.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.71/scripts/duel971.gd",
+          "sha256": "ebfad7fa1c48544fcdcbe2db029dcf85022733a2c69fdf838d8c43a1c4617c1f"
+        },
+        {
+          "path": "scripts/kane_combat912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.71/scripts/kane_combat912.gd",
+          "sha256": "c91ef953a5275688318c9b5ccc7805d6917a9dddea77ebdb9943e19d2ca1aa0f"
+        },
+        {
+          "path": "scripts/kane_fx913.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.71/scripts/kane_fx913.gd",
+          "sha256": "23b962d0c81a4955b8e5dbd7b8d162a01e586bb5444c33bd8bdf1d128143ee0b"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.71/scripts/main.gd",
+          "sha256": "53bb4d9a81999b91d39b2f574265484d7dbc60c9ae1225e19bd01f3ce8b8b90b"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.71/scripts/season.gd",
+          "sha256": "372a338df78ef587b90bae62d64ba0379172b9c49b3e413cc237433ef23296fb"
+        }
+      ],
+      "from": "0.9.70",
+      "to": "0.9.71"
     }
   ]
 }
