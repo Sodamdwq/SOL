@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.73",
+  "version": "0.9.74",
   "updates": [
     {
       "from": "0.2.0",
@@ -10105,6 +10105,108 @@
       ],
       "from": "0.9.72",
       "to": "0.9.73"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.74/project.godot",
+          "sha256": "c07444291e7fad96946db4287f6264371f75335c60a7631f02b6ef97d90fe2c3"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.74/scripts/audio_siege_v81.gd",
+          "sha256": "db23fc017cc0f9ba8dee04de0e01ceb5dccc35a1fdb42883358dbf3e45a64f0c"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.74/scripts/client_ui.gd",
+          "sha256": "e05b945ff6ef1c84515d67e9817035b4e6c8f29e494727839a6fec46f4d2b095"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.74/scripts/season.gd",
+          "sha256": "e976de235150ac249a11ff729ff672b8a8514b1d0f17c70fc53e2d67801b13ac"
+        },
+        {
+          "path": "assets/battle974_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/battle974_0.b64",
+          "sha256": "4c5cd9847d5f89f076724a99b9e0c094eddede0e01f796e8cac77204ec605594"
+        },
+        {
+          "path": "assets/battle974_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/battle974_1.b64",
+          "sha256": "b35fe49d3b7334aa84e3ce5be04c45c59870c7fca16d3033af776117029aaedd"
+        },
+        {
+          "path": "assets/battle974_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/battle974_2.b64",
+          "sha256": "2eb84ac64ef2977cc2bb16ab1f618fa28ca75da58aa30212585fb24d751208aa"
+        },
+        {
+          "path": "assets/battle974_3.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/battle974_3.b64",
+          "sha256": "afdaf68e97d1325807d4b307b0907150351611322d9ea0455a4a1f23c2513ae5"
+        },
+        {
+          "path": "assets/battle974_4.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/battle974_4.b64",
+          "sha256": "a37b51a72181bd3aaf6bb58af1f7e5e32ea63059087d7905d695be31a7c94e08"
+        },
+        {
+          "path": "assets/battle974_5.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/battle974_5.b64",
+          "sha256": "ca711cf6d42c50cc6c1a955ec8c8d4d542d718997be941fefc77e665d26fc452"
+        },
+        {
+          "path": "assets/battle974_6.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/battle974_6.b64",
+          "sha256": "6a4150f9e3fefb4a18a4b32685510c773f926d49b35797b7d6ef115c377ee8d9"
+        },
+        {
+          "path": "assets/menu974_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/menu974_0.b64",
+          "sha256": "76fa7b0d57432a89257e95b8f194c70248c9053565067210f2fe3ad434703cb8"
+        },
+        {
+          "path": "assets/menu974_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/menu974_1.b64",
+          "sha256": "8f77f5b1fdd93d28bc4acaf8ded453ee010d29ab22adcd37061c09f3d01d662a"
+        },
+        {
+          "path": "assets/menu974_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/menu974_2.b64",
+          "sha256": "6246e07443cfb7c1570b22fddfd1a51c293d635757453cd4a3fbf4837ca5d64f"
+        },
+        {
+          "path": "assets/menu974_3.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/menu974_3.b64",
+          "sha256": "bab892b5cd386f51c38228f8d17ce11e511964f3ac2aa17a84a338496549bed3"
+        },
+        {
+          "path": "assets/menu974_4.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.74/assets/menu974_4.b64",
+          "sha256": "01fb49172a3460807e0be2aaef633b7f08cff4c3837a0f9b416b9ca5355217df"
+        }
+      ],
+      "from": "0.9.73",
+      "to": "0.9.74"
     }
   ]
 }
