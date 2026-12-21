@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.59",
+  "version": "0.9.60",
   "updates": [
     {
       "from": "0.2.0",
@@ -9193,6 +9193,60 @@
       ],
       "from": "0.9.58",
       "to": "0.9.59"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.60/project.godot",
+          "sha256": "545a0628662bab68c552ec0e2469d4b13d91cd54ca2f741dd044d565fca7bb7f"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.60/scripts/season.gd",
+          "sha256": "52e9f80c241da9e2a95a4f2722cb3ba0ecc31f84be5e433539de5cbe08d3523a"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.60/scripts/client_ui.gd",
+          "sha256": "6ef295f9b098bb05fbaf9084e534909d196c9caf88c56dada05fda2338c19267"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.60/scripts/main.gd",
+          "sha256": "c44673115048df3eb772503fbd93c6a53a44daa9a1dd7a37c8afd3108bc15998"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.60/scripts/arena_v70.gd",
+          "sha256": "82f4e4b1272683e9077ed50868c6331a333bbd708e54eee5dd119a3d587cc241"
+        },
+        {
+          "path": "scripts/practice_v87.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.60/scripts/practice_v87.gd",
+          "sha256": "ed91f3c29535d8ce203fcf3a2b752d9a196c1c222d32cec3387c03c2565f44b1"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.60/scripts/aram_v71.gd",
+          "sha256": "7ae316fdee7e02f25585fb161ff883a5adaccb74e5b4219188ef7e8a2466c13e"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.60/scripts/presentation_v814.gd",
+          "sha256": "ab4aeb3a2c59b058dd94a5cb5e78e0c0ab6adf7d934ea65302d7af161e359c29"
+        }
+      ],
+      "from": "0.9.59",
+      "to": "0.9.60"
     }
   ]
 }
