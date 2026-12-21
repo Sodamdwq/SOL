@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.66",
+  "version": "0.9.67",
   "updates": [
     {
       "from": "0.2.0",
@@ -9703,6 +9703,48 @@
       ],
       "from": "0.9.65",
       "to": "0.9.66"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.67/project.godot",
+          "sha256": "bf4570cfed7ae4d0debe43ecb6203a428c01400bd4235b9e98a9c47195ecd342"
+        },
+        {
+          "path": "scripts/alice961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.67/scripts/alice961.gd",
+          "sha256": "abf00fc25a0b163100087e66796bd3b8f3c7159613d8c13eb221ddfbbb3abcb4"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.67/scripts/audio_siege_v81.gd",
+          "sha256": "39c62caa52224431381ab20bf94c5a8629429545f9c182266cf27b0a3ef01ab4"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.67/scripts/client_ui.gd",
+          "sha256": "60a031de9ec6c04283c74ecd793b7ef2bf5a8e70a7cc81502a483a9afff8ed4a"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.67/scripts/season.gd",
+          "sha256": "85bc9bdf0aa40bbbd3f43e86f01ae2f48fc02b6aa9959ee35f28f28c3748f50b"
+        },
+        {
+          "path": "assets/alice_audio961.json",
+          "operation": "download",
+          "source": "updates/files/0.9.67/assets/alice_audio961.json",
+          "sha256": "e365c65b9e65ec0d66b6bbc791e5d0465f62afe127f18ba8f6d113fcf7fbdabe"
+        }
+      ],
+      "from": "0.9.66",
+      "to": "0.9.67"
     }
   ]
 }
