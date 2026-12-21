@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.63",
+  "version": "0.9.64",
   "updates": [
     {
       "from": "0.2.0",
@@ -9589,6 +9589,60 @@
       ],
       "from": "0.9.62",
       "to": "0.9.63"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.64/project.godot",
+          "sha256": "196610434de78c5b88b5271a610e1a48ec2b92e5ad46fad849eddf2dcd477634"
+        },
+        {
+          "path": "scripts/alice961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.64/scripts/alice961.gd",
+          "sha256": "618997d9cba260bab0a4595ced7276a628a376bf263b33d3f930385b654745dc"
+        },
+        {
+          "path": "scripts/alice_fx961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.64/scripts/alice_fx961.gd",
+          "sha256": "f72b7d1164ee29848e856adc8024107fc859ad11840b2b4ce8921637c97a0df8"
+        },
+        {
+          "path": "scripts/alice_pose961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.64/scripts/alice_pose961.gd",
+          "sha256": "9a43a76a85e8246c42e340f61f297362b2fa0c2700c6de50bc9f0179577b272c"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.64/scripts/client_ui.gd",
+          "sha256": "a5e3b301b49c62079a7a516566588e931aab37b374968da7354c0c8e4c4dfefe"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.64/scripts/combat.gd",
+          "sha256": "c13a2f33fa6834bc9f43f8f9dea0fe408320227f02fbb94afbcb6fcd094aaf9c"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.64/scripts/data.gd",
+          "sha256": "87403f493a35dabac38e8a4ce0df872a91b9d43ee434540cf3e1ae26431fccf5"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.64/scripts/season.gd",
+          "sha256": "fdbb591dc134ca6e54e86b5077b6f83e446294f7472caf1063ad058c226664da"
+        }
+      ],
+      "from": "0.9.63",
+      "to": "0.9.64"
     }
   ]
 }
