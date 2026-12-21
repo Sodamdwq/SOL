@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.52",
+  "version": "0.9.53",
   "updates": [
     {
       "from": "0.2.0",
@@ -8857,6 +8857,36 @@
       ],
       "from": "0.9.51",
       "to": "0.9.52"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.53/project.godot",
+          "sha256": "97ac680f354d32ade17e16396c211c566ac3d3478b0fed9ce3bddbcc9fe80d22"
+        },
+        {
+          "path": "assets/gear951.json",
+          "operation": "download",
+          "source": "updates/files/0.9.53/assets/gear951.json",
+          "sha256": "8e238d50b16943b038e93d34b2fd4c0dbae3cb6bf4adad427f8d572a7424f55d"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.53/scripts/season.gd",
+          "sha256": "8267cbc28079027f6d5983cf2175c65c5a0227fa01f7eb788358ea4d5c9b3a66"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.53/scripts/client_ui.gd",
+          "sha256": "e9809bd3dffb95d8bebb8b0c839829bc920aa1e3539843123eb637b9a194776d"
+        }
+      ],
+      "from": "0.9.52",
+      "to": "0.9.53"
     }
   ]
 }
