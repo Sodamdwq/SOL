@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.54",
+  "version": "0.9.55",
   "updates": [
     {
       "from": "0.2.0",
@@ -8917,6 +8917,60 @@
       ],
       "from": "0.9.53",
       "to": "0.9.54"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.55/project.godot",
+          "sha256": "2ebff347c0ee95061b0e6151fe6b7c75489b3edb3778b3dc079ac86de0ea6313"
+        },
+        {
+          "path": "assets/gear951.json",
+          "operation": "download",
+          "source": "updates/files/0.9.55/assets/gear951.json",
+          "sha256": "f02febfbb1ced00279e7b637288e92ca9c37b4e89ff6613378c3baa1e32c7c41"
+        },
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.55/scripts/reforge_v72.gd",
+          "sha256": "c372bd3b31e25a5a23a6e71258e3a68a98e258b9dec57e433834e819bfdd4f70"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.55/scripts/tactics_v83.gd",
+          "sha256": "f85cb9aec8a9a4939db5263d6275b37603f2b79f6dab43c02f9f1f58235a8b48"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.55/scripts/shop_v73.gd",
+          "sha256": "ddda81b2a7bf37e60cb0708806f81d080cec18515acc7384054f88e6e0c121d7"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.55/scripts/items_v89.gd",
+          "sha256": "41c9587cc412920d13559ebfa832979ebfa47658747a9245c9407fa0eddc2126"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.55/scripts/season.gd",
+          "sha256": "b8f4f69fa8f273023b5dc4c1b9e1a609f96bc83754767cda625227359e913527"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.55/scripts/client_ui.gd",
+          "sha256": "1c2d6668796912e4f8498856b6951cb249361693e280f7021dba5a139b77375c"
+        }
+      ],
+      "from": "0.9.54",
+      "to": "0.9.55"
     }
   ]
 }
