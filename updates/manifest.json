@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.55",
+  "version": "0.9.56",
   "updates": [
     {
       "from": "0.2.0",
@@ -8971,6 +8971,54 @@
       ],
       "from": "0.9.54",
       "to": "0.9.55"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.56/project.godot",
+          "sha256": "29d2d5b6231c4d6ab89c8039070c6aa4a4754bf06752455634cf9748bed77a65"
+        },
+        {
+          "path": "assets/gear951.json",
+          "operation": "download",
+          "source": "updates/files/0.9.56/assets/gear951.json",
+          "sha256": "a008fb4c5f9c5f420fcab4b8d8dda7ac9b6845528ab11553fb151b5caa887891"
+        },
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.56/scripts/reforge_v72.gd",
+          "sha256": "1ef9c1eb195fc284baeb96f3d3401f36e83dd526375d2caa3e745cedb1d5b960"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.56/scripts/tactics_v83.gd",
+          "sha256": "302d90e68d027e00e729c97411a0c49f684fd0a03cd1bfd0d591eb3a61a760c1"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.56/scripts/items_v89.gd",
+          "sha256": "d5d35f3bce0c60e1d518e0c97d4012a7c37d36865a860dd8a3dbf3c129a5184b"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.56/scripts/season.gd",
+          "sha256": "fe965556260ac0ccdfdbe8ae35b1532445ed668e872cc504d941068f2eb80b18"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.56/scripts/client_ui.gd",
+          "sha256": "56073ea42542ccff3119a5e6562f091d56f3eddf254725eb477c2f98c5cfab0b"
+        }
+      ],
+      "from": "0.9.55",
+      "to": "0.9.56"
     }
   ]
 }
