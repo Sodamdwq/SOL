@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.64",
+  "version": "0.9.65",
   "updates": [
     {
       "from": "0.2.0",
@@ -9643,6 +9643,36 @@
       ],
       "from": "0.9.63",
       "to": "0.9.64"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.65/project.godot",
+          "sha256": "75e8a8fda4b3776a34745889bfd39e7d1df4192c9fbd579aca174f85a8d9adbf"
+        },
+        {
+          "path": "scripts/alice_fx961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.65/scripts/alice_fx961.gd",
+          "sha256": "67a0c4a42530a8994f46d72ab8e0d0dd21a5a582d83a85c8b6f2ba53c7e537f6"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.65/scripts/client_ui.gd",
+          "sha256": "73858167e832492d30b53370b0a74330127bff5c1a8214b7d73a839259d0e80a"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.65/scripts/season.gd",
+          "sha256": "70cda88be008927426b3248dc332e57abe85c14a773039fde48eb9fd84ff527d"
+        }
+      ],
+      "from": "0.9.64",
+      "to": "0.9.65"
     }
   ]
 }
