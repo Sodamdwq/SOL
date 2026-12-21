@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.69",
+  "version": "0.9.70",
   "updates": [
     {
       "from": "0.2.0",
@@ -9841,6 +9841,66 @@
       ],
       "from": "0.9.68",
       "to": "0.9.69"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.70/project.godot",
+          "sha256": "c10ff05a5a9f499902c899371383c73e3a5f02d4e403b623276be5ad0e69974b"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.70/scripts/audio_siege_v81.gd",
+          "sha256": "2761a751ccbd5b900622f8526edc03a3d4dba22d488995b53f4268be7c5b0ad8"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.70/scripts/client_ui.gd",
+          "sha256": "57b786bc75c0c9b42f0432ded276466c578e3e894abe4d527e83c6e7f425aad5"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.70/scripts/kairon923.gd",
+          "sha256": "2bb04078980db070532c01828eb10131af57c68a75db3389eb4c6654fba87c1d"
+        },
+        {
+          "path": "scripts/kairon_art923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.70/scripts/kairon_art923.gd",
+          "sha256": "f30b619c81519977d2012fc416593e149a001fa4e6b31152a781921d26ccb4cd"
+        },
+        {
+          "path": "scripts/knight_audio925.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.70/scripts/knight_audio925.gd",
+          "sha256": "a89348df67276f93626b9a7360309a679fae945a34e3520d9b644c5303182ef7"
+        },
+        {
+          "path": "scripts/knight_glow970.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.70/scripts/knight_glow970.gd",
+          "sha256": "7f3efb6b6d15d3f5e83e6fc17bb7c1cb2184c26f497b13509ffbedd15231f76b"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.70/scripts/season.gd",
+          "sha256": "d57bffd8f8f1c3658ae88e9550ca381028afe4c36455b20c6436ee2eb93a7f82"
+        },
+        {
+          "path": "assets/knight970.json",
+          "operation": "download",
+          "source": "updates/files/0.9.70/assets/knight970.json",
+          "sha256": "cc46143f9bdbe00d8b913e732c11eab807bc1ca923c7012ccb581b1e9e1e065b"
+        }
+      ],
+      "from": "0.9.69",
+      "to": "0.9.70"
     }
   ]
 }
