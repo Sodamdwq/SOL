@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.62",
+  "version": "0.9.63",
   "updates": [
     {
       "from": "0.2.0",
@@ -9529,6 +9529,66 @@
       ],
       "from": "0.9.61",
       "to": "0.9.62"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.63/project.godot",
+          "sha256": "d091606f225d973d0ea01c7707fd2b0be06940cc828398454c91f8670483770b"
+        },
+        {
+          "path": "scripts/alice_fx961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.63/scripts/alice_fx961.gd",
+          "sha256": "f26b048ee6d343475637339d58c6db4a8baeb9bdfa6def7b71c5853b57a4a778"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.63/scripts/client_ui.gd",
+          "sha256": "46a461450170ca42f66d09d9ef6dd52bc6763b20759b6540f6325a35265602a4"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.63/scripts/season.gd",
+          "sha256": "9384ff1c531e9a5498913e70730718d73767516f45b44ca1215627200a5577ce"
+        },
+        {
+          "path": "assets/alice961_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.63/assets/alice961_0.b64",
+          "sha256": "da9bbfec3459efb0d8e94c5aa2af6610002249ce96d3117780115419025de3f6"
+        },
+        {
+          "path": "assets/alice961_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.63/assets/alice961_1.b64",
+          "sha256": "1d5f86ede19bf492e20a363f3df29b62021c47b57fd50050367dfab900b23143"
+        },
+        {
+          "path": "assets/alice961_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.63/assets/alice961_2.b64",
+          "sha256": "f08ad9f410c7ce054ead606623a8cad4829e4387aeee78b15c505fb0a1425c41"
+        },
+        {
+          "path": "assets/alice961_3.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.63/assets/alice961_3.b64",
+          "sha256": "6dbf9b4095040170d07c59a4d17706c869305a3b3784dbec359e9c094782aa2a"
+        },
+        {
+          "path": "assets/alice961_4.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.63/assets/alice961_4.b64",
+          "sha256": "0149fdb54f25d38fab5bfac15a5ab9e0bbbb69027dbb4c8910deac84754971a3"
+        }
+      ],
+      "from": "0.9.62",
+      "to": "0.9.63"
     }
   ]
 }
