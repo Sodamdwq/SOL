@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.48",
+  "version": "0.9.49",
   "updates": [
     {
       "from": "0.2.0",
@@ -8653,6 +8653,78 @@
       ],
       "from": "0.9.47",
       "to": "0.9.48"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.49/project.godot",
+          "sha256": "49b4d02e3365c86efafdacd71273d128d568d40a51de5b04aef8eb2bb6177ed0"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.49/scripts/main.gd",
+          "sha256": "971ca2de9e788df2232cac4e8bc5c1910d5c9ede2e2485f52ade19e12d943385"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.49/scripts/data.gd",
+          "sha256": "174dc96da392b7b5e4b2122b7cea61b6f9f34eece839a1817ece6a7b6f91bf04"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.49/scripts/combat.gd",
+          "sha256": "32c9d0b30ece396ca144a51b9b81553baca3e525032122bed8895ad098b17bcb"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.49/scripts/kairon923.gd",
+          "sha256": "7fa74b6e9cbd8b62a0159bd211799ec9b18ddf9d3cebefed1bc996cdc8feeaac"
+        },
+        {
+          "path": "scripts/kane_combat912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.49/scripts/kane_combat912.gd",
+          "sha256": "779e0873e6023b06bf623a6a2c2342c77a69f38c3dcdc620b35de1a53adda7d7"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.49/scripts/presentation_v814.gd",
+          "sha256": "33c14130944fbf39ae966bd00f5f72cc7443bc5595ea5085884a829d0be5efcb"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.49/scripts/tactics_v83.gd",
+          "sha256": "670f49e1cebf1cb1624bb9d223d6f0057f9857f6291deaf89f2557eece959fdd"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.49/scripts/items_v89.gd",
+          "sha256": "5153baeae84bde54987056001ee97690ea38a3ed823ce6f2faf5af3e63a4bcb7"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.49/scripts/season.gd",
+          "sha256": "f824d244e2e559e7f75bf4677b39bed36528d53fd423e00bd18e5643a8d1e8e2"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.49/scripts/client_ui.gd",
+          "sha256": "5df672fb00fe0be5fdf39a880e438bc257421a46d821f714d3195fda9cfa316e"
+        }
+      ],
+      "from": "0.9.48",
+      "to": "0.9.49"
     }
   ]
 }
