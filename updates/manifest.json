@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.61",
+  "version": "0.9.62",
   "updates": [
     {
       "from": "0.2.0",
@@ -9415,6 +9415,120 @@
       ],
       "from": "0.9.60",
       "to": "0.9.61"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.62/project.godot",
+          "sha256": "647c5e2ce012b81400b28cdfb3dc09417b3d5df3e0eda0e92ad6b86854110be9"
+        },
+        {
+          "path": "scripts/alice961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.62/scripts/alice961.gd",
+          "sha256": "56f900e310e3fd1b3bd94a139f07bd731f4aca37a9fe3d03ee68b3f8340e27f1"
+        },
+        {
+          "path": "scripts/alice_fx961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.62/scripts/alice_fx961.gd",
+          "sha256": "3b01836d7d4cf4ce15751dcedeb7cc621feb8752ba5236bb13fdc55deca50faa"
+        },
+        {
+          "path": "scripts/alice_pose961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.62/scripts/alice_pose961.gd",
+          "sha256": "ae0d28331f43982eaf68f38b4c901007f95b749b46ed7956447d719f252bcef9"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.62/scripts/client_ui.gd",
+          "sha256": "446209dda455c3fea8e48340cf54fc5834e011e7684d51f622bac03a89ebf964"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.62/scripts/combat.gd",
+          "sha256": "c2a3ef53192c3b1f9f48552b695cf35217913135b4036ebbdb4c98aec8d84480"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.62/scripts/data.gd",
+          "sha256": "56d79157dd986356b458371dd9a2037ed0bc9bedbc4a7cf24f146565eab76c50"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.62/scripts/presentation_v814.gd",
+          "sha256": "0cc450326985237f35a2ed555daec695686303b3e9916f97e8800fbae478f9b2"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.62/scripts/season.gd",
+          "sha256": "3b31fb369421a593e00534cdf8f68b544020b82e0fd91d1f17314e6e599a69f1"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.62/scripts/shop_v73.gd",
+          "sha256": "f7f69146352c301b24cb88c20a088f7bfbcf2a5812ac97eb8abf1b8e4283136a"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.62/scripts/upgrade.gd",
+          "sha256": "6e88552da88f8b572daa2718bc9e6132f7deb10b639fe6e3b7ef7801e9a460b5"
+        },
+        {
+          "path": "assets/alice961_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.62/assets/alice961_0.b64",
+          "sha256": "45913fbfbbb4cf30634ce636d61b282b1cbe1896793dc994ead85ce6bb784b27"
+        },
+        {
+          "path": "assets/alice961_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.62/assets/alice961_1.b64",
+          "sha256": "440071e13ea7f2f93aa8bb1b9860053f53050cf0cc80da8fa77b2b885dd656f5"
+        },
+        {
+          "path": "assets/alice961_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.62/assets/alice961_2.b64",
+          "sha256": "0c67d65c45cc0160b019bac356c567ee21d2efb8e729b4193e4fb3c537182f6d"
+        },
+        {
+          "path": "assets/alice961_3.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.62/assets/alice961_3.b64",
+          "sha256": "4a2033047a923e24e4418a3497502e696cbfa33103d4fe7ebdd372e7dca7cf52"
+        },
+        {
+          "path": "assets/alice961_4.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.62/assets/alice961_4.b64",
+          "sha256": "379e7c0e53137a881f0f779125f1f32631fd652e511dfde7d9587b090ccbc5de"
+        },
+        {
+          "path": "assets/alice_vfx962_0.json",
+          "operation": "download",
+          "source": "updates/files/0.9.62/assets/alice_vfx962_0.json",
+          "sha256": "75711eafec7f5f89ff343173944db3a5c32ea1fed4ee26f3f4a0d891c130c489"
+        },
+        {
+          "path": "assets/alice_vfx962_1.json",
+          "operation": "download",
+          "source": "updates/files/0.9.62/assets/alice_vfx962_1.json",
+          "sha256": "048e7dc54eb7f3cd62f91c5f924d68d262d80b82f9c2b41028b533f05164a661"
+        }
+      ],
+      "from": "0.9.61",
+      "to": "0.9.62"
     }
   ]
 }
