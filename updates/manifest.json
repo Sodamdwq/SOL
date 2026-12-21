@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.67",
+  "version": "0.9.68",
   "updates": [
     {
       "from": "0.2.0",
@@ -9745,6 +9745,42 @@
       ],
       "from": "0.9.66",
       "to": "0.9.67"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.68/project.godot",
+          "sha256": "8ce6701cc425f4a29a3897e17a0fdcdd470959fa92d71b5eaa04431e41002879"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.68/scripts/client_ui.gd",
+          "sha256": "4fe3c3a2193f2d309349ee640eb9cb9ec2dd9c39d0d96af24c4b9f3a5ebae630"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.68/scripts/presentation_v814.gd",
+          "sha256": "713a8a50dbcf3a0a8c461f8f523a26e613e24ac4ee1a1a1e1945f611d6234a8d"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.68/scripts/season.gd",
+          "sha256": "41d015fb1cbc04f6418e5b552c16983335de469b0329b3828dba258db2655ae1"
+        },
+        {
+          "path": "scripts/skill_tips968.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.68/scripts/skill_tips968.gd",
+          "sha256": "40fdc22c4ec48eca931ead957c536bb71c987489a31ca01fc1d77452ed289ec2"
+        }
+      ],
+      "from": "0.9.67",
+      "to": "0.9.68"
     }
   ]
 }
