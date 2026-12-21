@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.58",
+  "version": "0.9.59",
   "updates": [
     {
       "from": "0.2.0",
@@ -9121,6 +9121,78 @@
       ],
       "from": "0.9.57",
       "to": "0.9.58"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.59/project.godot",
+          "sha256": "8578259e345921f9cdc9abb4a351f3e01146b5db939b6718a28b052c1e0ea224"
+        },
+        {
+          "path": "assets/gear958.json",
+          "operation": "download",
+          "source": "updates/files/0.9.59/assets/gear958.json",
+          "sha256": "65df0c24856c1d9cbae52a69615fdc5ee6cbf0bb2adfe61b955c8d7a4ce25ab1"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.59/scripts/season.gd",
+          "sha256": "6cc266cdf4e204e5ffd3711926cc784c9a437a3dbcff767809590b643a41848e"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.59/scripts/client_ui.gd",
+          "sha256": "7fe64fc04d062a7f0714612e9630caf6589fde44652f3b2c4ab0eb2a8eaba766"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.59/scripts/main.gd",
+          "sha256": "ac9d7ea7322e617c386b677ebf5d2d9ea3c64f7c8ae160eb1a71b4b353447f72"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.59/scripts/shop_v73.gd",
+          "sha256": "f8d549b47ada42a8f263957ef9b83636b15707468877ebea7a12af0bd0c03776"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.59/scripts/items_v89.gd",
+          "sha256": "824367c42905d11a304e6f168f5522c6af20ee23fa77a4aa5eb0168535cb0104"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.59/scripts/aram_v71.gd",
+          "sha256": "e002ce7d14d60ad86198585bee223e4990f9489b2e3ec39dae14cdee7795a931"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.59/scripts/presentation_v814.gd",
+          "sha256": "32f99b51cbf0ac89dd145014c85c40c06aa29e10dd186643adc42d392562109a"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.59/scripts/audio_siege_v81.gd",
+          "sha256": "533c7485102c3c7c6f4056a57dc070a1b8e9f781cf4502c30f6e16bb4ba2b2bb"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.59/scripts/tactics_v83.gd",
+          "sha256": "6c26aa2a422ac48383b9dd2704ed28cd5e5d132ee1ee8d433869c5336dfdfc52"
+        }
+      ],
+      "from": "0.9.58",
+      "to": "0.9.59"
     }
   ]
 }
