@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.74",
+  "version": "0.9.75",
   "updates": [
     {
       "from": "0.2.0",
@@ -10207,6 +10207,66 @@
       ],
       "from": "0.9.73",
       "to": "0.9.74"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.75/project.godot",
+          "sha256": "f5f748a78fb894d0e33f18ccb760d6117f70d440a41112ecf04d9f6af56e0a10"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.75/scripts/client_ui.gd",
+          "sha256": "f445a9c3a4e208087edb79b97dbc753c622c7f2d9b563061da56a600f7349a5d"
+        },
+        {
+          "path": "scripts/hud_v62.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.75/scripts/hud_v62.gd",
+          "sha256": "61540c14ea585870466094773b83f9f6c63b0cba01c8e302938e020c6ac7e717"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.75/scripts/items_v89.gd",
+          "sha256": "4d46b6e532dced39e3b42600fdc0362fbd2ab38f7f1c66ea69d938e0015a4ccc"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.75/scripts/main.gd",
+          "sha256": "be62ab034ea27115508fec6fa11f84012b3049e7ed6ea2f2e2a9469fe02e9bc9"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.75/scripts/presentation_v814.gd",
+          "sha256": "248437bf5b08c16f36f222ed66ddfa0a1dc1c8b9ead6b60b192704a770612b59"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.75/scripts/season.gd",
+          "sha256": "2b7999b77e611ebffc89b90131e9799d1d923ea13d48a3cd8b6a5d43aa3438df"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.75/scripts/tactics_v83.gd",
+          "sha256": "1adfaac607a200634981214be0aaf9a33d9742c0149afb4d699955a5a6a71b06"
+        },
+        {
+          "path": "assets/ap975.json",
+          "operation": "download",
+          "source": "updates/files/0.9.75/assets/ap975.json",
+          "sha256": "31745c2d1dfb10bbc4a3a67ca69d42e7463247b8f7d57f891fbf3fe3b8c456cb"
+        }
+      ],
+      "from": "0.9.74",
+      "to": "0.9.75"
     }
   ]
 }
