@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.50",
+  "version": "0.9.51",
   "updates": [
     {
       "from": "0.2.0",
@@ -8749,6 +8749,84 @@
       ],
       "from": "0.9.49",
       "to": "0.9.50"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.51/project.godot",
+          "sha256": "3b85a5d8415bb5ff6981e1951c49c9e186959d07f14fea1b469a55259f70f7d8"
+        },
+        {
+          "path": "assets/gear951.json",
+          "operation": "download",
+          "source": "updates/files/0.9.51/assets/gear951.json",
+          "sha256": "fd4d1dd5b9e2f095ddcfe5d2d36ce0fd8238a65b72a4d37375968e2dc3850e14"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.51/scripts/combat.gd",
+          "sha256": "be0d885f3fa5313c6177edab83152e42fd8261b83e99837a8e2f4159ae200466"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.51/scripts/kairon923.gd",
+          "sha256": "54b4bb248bda9a7af5d98fe3684b945ec817c4ff93ace2a52c60f9b59bf43d0e"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.51/scripts/presentation_v814.gd",
+          "sha256": "f397bad03680b5158adf1b9a3d984e1b349882ee03a8b2fc481e31ee317ac8d2"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.51/scripts/tactics_v83.gd",
+          "sha256": "1b04d79d5c0133c5a84913250aa46eed31f3a997f294c63ba2b65cdb952578f7"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.51/scripts/main.gd",
+          "sha256": "59f3bbdfb2568a1b96c16992773857541bf3ef6466ab09b331e5b8adc0563efa"
+        },
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.51/scripts/akane_v812.gd",
+          "sha256": "2616fbe47365f56f5bf308d5fb39b9ea2dbc39cea66006e779ba2575d72811eb"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.51/scripts/items_v89.gd",
+          "sha256": "516c269e98fb03fc9493430e35d91ee5cc77eed9851b6614cd6fdd3a5403523a"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.51/scripts/season.gd",
+          "sha256": "e60e8081e50a8a81470f9d986ab336dd39f385772334715d57bfb13ca8872b3f"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.51/scripts/data.gd",
+          "sha256": "dfd13860f20e440b8f678c86fa631c8c6ab2561e5c14c09b1897b361c32b34e6"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.51/scripts/client_ui.gd",
+          "sha256": "33edf4a731082a172b8e14afab50ab0fb8e90599bdc38e92875d11804045df0b"
+        }
+      ],
+      "from": "0.9.50",
+      "to": "0.9.51"
     }
   ]
 }
