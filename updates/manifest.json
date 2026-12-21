@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.68",
+  "version": "0.9.69",
   "updates": [
     {
       "from": "0.2.0",
@@ -9781,6 +9781,66 @@
       ],
       "from": "0.9.67",
       "to": "0.9.68"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.69/project.godot",
+          "sha256": "c7d75d7de516600f17f7a082ead567dfdbb4a7520829bffe60ad8e9d35e19826"
+        },
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.69/scripts/akane_v812.gd",
+          "sha256": "24d795497626ff6562f710f100603c3553b6531220376d7aa38dbd9149651259"
+        },
+        {
+          "path": "scripts/alice961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.69/scripts/alice961.gd",
+          "sha256": "39d6c3abece666730002a03d61b581cfcbea4009b38ff8959bb9bf9417518c77"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.69/scripts/client_ui.gd",
+          "sha256": "20d2d2a6f9f14be1b2c62b3179cd20d39cc349c724c16f507ca58060fd770472"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.69/scripts/kairon923.gd",
+          "sha256": "adaddab6b49a9b24033eefa550b99f3c8100a012b1ac468ef5d4133ca5b03d49"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.69/scripts/main.gd",
+          "sha256": "430e07da8b864d90ef97a93d61946fa2e734c82e800659c32b77c43b373da2a7"
+        },
+        {
+          "path": "scripts/practice_v87.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.69/scripts/practice_v87.gd",
+          "sha256": "fb490f7860bf50f868f78d86c1d4e963b4d5b73dfbacc809acc1285d8193d44c"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.69/scripts/presentation_v814.gd",
+          "sha256": "3ecef58190eee0e7a0761f57bc0d93a27571e28bed9b2141cafa38cce828b884"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.69/scripts/season.gd",
+          "sha256": "130b23e27ffb419032eb462f1271bf9d3b22bd32e3c412b2cd3386e60c298d4b"
+        }
+      ],
+      "from": "0.9.68",
+      "to": "0.9.69"
     }
   ]
 }
