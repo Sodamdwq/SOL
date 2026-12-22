@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.77",
+  "version": "0.9.78",
   "updates": [
     {
       "from": "0.2.0",
@@ -10417,6 +10417,96 @@
       ],
       "from": "0.9.76",
       "to": "0.9.77"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.78/project.godot",
+          "sha256": "a6a3c333b6eb3a2d34b54f4329a4d5f37336bd35691d8f63f9199de78d4e23af"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/arena_v70.gd",
+          "sha256": "d4a762b01d0795fa17068a888d6637cc9a4b5f5cbb894dd028169c01de482b27"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/audio_siege_v81.gd",
+          "sha256": "e4c600e84b8d0021842b32788ca4d8084bedd26edbb076606fa53847dff1073d"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/client_ui.gd",
+          "sha256": "2731c222139240380721d9823ec66ef5bf09915e911715cfbb929b0f63375339"
+        },
+        {
+          "path": "scripts/fog917.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/fog917.gd",
+          "sha256": "665a8532140600126fa8ec5199a9a1e7500f9fb1dc1d0cf61997c6f113b438b0"
+        },
+        {
+          "path": "scripts/kane_fx913.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/kane_fx913.gd",
+          "sha256": "7acd57ae4eb880766a967953ceec114fc3f8b7dc37f5f7a4b0e73667a5b9f2e0"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/main.gd",
+          "sha256": "6abfdb2ebe7a5ad097c55d40cd784f56180dd53aa61101296cc5a20cdb5dc507"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/minimap.gd",
+          "sha256": "06a37175cbae0a35a7ab75619758209d4b280815be5eb92376642a684f9b7690"
+        },
+        {
+          "path": "scripts/polish.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/polish.gd",
+          "sha256": "bde528b3c0e243456cd005523b189e1ff626eda8d5d256223de32c92d274b5cc"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/presentation_v814.gd",
+          "sha256": "2f7629f98236c710fdcf644e6955ff471f9f95a1e0eeb98775811f6434ab74ef"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/season.gd",
+          "sha256": "5f48d855417d105485234bac1330f60aab79048517481c7ae896fd60171ecd08"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/shop_v73.gd",
+          "sha256": "c4668a9a863767c3eaea73a990d3ea8232da3527776aba10d9a550cd0f65b134"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/tactics_v83.gd",
+          "sha256": "1fbcf4c17ab3457b72cc4a014cf00e0063675b1fc03805ede583d7210647a82f"
+        },
+        {
+          "path": "scripts/terrain978.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.78/scripts/terrain978.gd",
+          "sha256": "1e751b22a1c96da95d47e3f35c0c22d90dfd46df057390eb3a519e7a58ce5c06"
+        }
+      ],
+      "from": "0.9.77",
+      "to": "0.9.78"
     }
   ]
 }
