@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.81",
+  "version": "0.9.82",
   "updates": [
     {
       "from": "0.2.0",
@@ -10819,6 +10819,72 @@
       ],
       "from": "0.9.80",
       "to": "0.9.81"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.82/project.godot",
+          "sha256": "fd28148e09b15cd8ec3504b8545909d2e16cd90f8dd1e5c678defbd6df445d7c"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.82/scripts/client_ui.gd",
+          "sha256": "bf9b95b5a1a21e27e69958737c8cabb13bbb0eed7ac6fea0a345518b25d417cc"
+        },
+        {
+          "path": "scripts/fog917.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.82/scripts/fog917.gd",
+          "sha256": "53347e7ad06142e3f1c12e5865f8ea03bd829036ecb85ff3e320730f8bb8079b"
+        },
+        {
+          "path": "scripts/hud_v62.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.82/scripts/hud_v62.gd",
+          "sha256": "88022a9fdcc30e622800c9e07668335f0141a17ecc0e25bf662435d23ff33927"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.82/scripts/minimap.gd",
+          "sha256": "ba39db21bef5d2ce12824f7b7b6f351a1f70665e04672cec1c8817cff3c41665"
+        },
+        {
+          "path": "scripts/polish.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.82/scripts/polish.gd",
+          "sha256": "34c97cd9cbbd287f426789826c913dbba5a126fc1dedf9794071b27223f84655"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.82/scripts/season.gd",
+          "sha256": "9846589e900b3a1e2366f26e84f604dcf85c12e4e96fa19670063ae7db38e5d2"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.82/scripts/shop_v73.gd",
+          "sha256": "27bd2134575f3b3128a40c3705a2d1a50191e3b25e7f470c24fb968dfbe0a030"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.82/scripts/tactics_v83.gd",
+          "sha256": "293b97ca287e8216cd1f8c88decfbd265be6779947f53cc06677d1cc37dd4680"
+        },
+        {
+          "path": "scripts/terrain978.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.82/scripts/terrain978.gd",
+          "sha256": "2d6a20b2bd438de2aea46d625b4ccd9753b5cf2c7f0a77f6bf5b62e06eebeaf3"
+        }
+      ],
+      "from": "0.9.81",
+      "to": "0.9.82"
     }
   ]
 }
