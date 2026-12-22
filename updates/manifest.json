@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.80",
+  "version": "0.9.81",
   "updates": [
     {
       "from": "0.2.0",
@@ -10705,6 +10705,120 @@
       ],
       "from": "0.9.79",
       "to": "0.9.80"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.81/project.godot",
+          "sha256": "c94f1152aea7f74e2316fb1e9a969807a41e9369e8ae443e6f6a0e57a81d6c7e"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/arena_v70.gd",
+          "sha256": "26e26b37dc78ec2ee4161d6541af6a03696b3b4c3363717e2b16f8e60eb917e8"
+        },
+        {
+          "path": "scripts/causeway933.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/causeway933.gd",
+          "sha256": "4393d41894e04c48ee20b6bc00f1177b86004d11228667c987f367baf903ccad"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/client_ui.gd",
+          "sha256": "5cfb414cbd45dd70a2f24972419a5e4bfc8d42ff9b131809ca0ba376bb33e564"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/combat.gd",
+          "sha256": "968a5e50303815aa88b09161948caf750984be8cad49416855aa71feb4868b21"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/data.gd",
+          "sha256": "f527f5c25d630e2578b91be6f821e1aa7b5e31c3eb94ed8a3e852c0b5beccaba"
+        },
+        {
+          "path": "scripts/hud_v62.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/hud_v62.gd",
+          "sha256": "5021bf7ccf9e0f5778f95e84a545c25ff879ae2207d159f03afe5a76f6371958"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/kairon923.gd",
+          "sha256": "51bfcbd7375e1cdecc496e1b4ceb2ee8abe84d3d1b7cafe4c2ec944aedb569d5"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/main.gd",
+          "sha256": "0104d974096fdf3923f5d6efb0d0c7aad74f129fe169308adcbba7df25911e6f"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/minimap.gd",
+          "sha256": "e7579f60a0fbbf4b1d809596926e76bd58f16d003719bd4738903cb4b4ee549e"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/presentation_v814.gd",
+          "sha256": "14bb61d827020398c3d643a1db37b099031c0057063e2f69aca877cec6f39d4b"
+        },
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/reforge_v72.gd",
+          "sha256": "6395c26b9ed9263ea404417fb8947b3b0c330a6ca865d3c715dacaa911e02e28"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/season.gd",
+          "sha256": "f37d0c3c4a0ae7b7c4903932f23c96ddaf66307c798894eab30d695d533063c9"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/shop_v73.gd",
+          "sha256": "f3d65482f7d36a08c0c558783034f862b9ff9f201140cb2f6f2d6191e23d1a19"
+        },
+        {
+          "path": "scripts/skill_tips968.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/skill_tips968.gd",
+          "sha256": "23f26803440e45cc08fd2c8b64a177f4287db7bf9c29c0be5c52c1acac3dafeb"
+        },
+        {
+          "path": "scripts/spells935.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/spells935.gd",
+          "sha256": "0e3aea4857fbbe1b1277a2c53c98a727acc51225b59f61177e19d475ec791ff6"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/tactics_v83.gd",
+          "sha256": "26e3b1680dfc78952d4eb3e0b4a110778c5eb342e6d6cf62abf653c2caf6bc28"
+        },
+        {
+          "path": "scripts/terrain978.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.81/scripts/terrain978.gd",
+          "sha256": "90f36b15f4b97f84ed828bb149d1efc01718f1335925a2369756a4123c5231ca"
+        }
+      ],
+      "from": "0.9.80",
+      "to": "0.9.81"
     }
   ]
 }
