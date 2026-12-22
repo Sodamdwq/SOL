@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.76",
+  "version": "0.9.77",
   "updates": [
     {
       "from": "0.2.0",
@@ -10351,6 +10351,72 @@
       ],
       "from": "0.9.75",
       "to": "0.9.76"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.77/project.godot",
+          "sha256": "1e7fdaf84c6bec82c95359351cd3681299be4c603799375564d561ac6a5363fa"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.77/scripts/aram_v71.gd",
+          "sha256": "6a1c80860ef216ab2480f56ae48f78755749a69a5e69e395f7c0e477425d3d67"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.77/scripts/client_ui.gd",
+          "sha256": "f6e7105340085f0da8c099804d80940b46229d0f14e30e18e86a6d337ed22805"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.77/scripts/items_v89.gd",
+          "sha256": "a11ff80231c744f104ca8269f1302c9d24a160d16965cf5eda8de9dd46f2d121"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.77/scripts/season.gd",
+          "sha256": "839f9ec30814726d37d2482c41d34387a8d385a43fcbf93968146e2a73d8fc33"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.77/scripts/shop_v73.gd",
+          "sha256": "426736e59b90503dde006d818eaace19bda405300b3e5d598e8d3b7bf233b258"
+        },
+        {
+          "path": "scripts/starter938.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.77/scripts/starter938.gd",
+          "sha256": "bfcf708e6efb658d099aead7885d482496140f1c26cc4ca887246d7f0fe61f79"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.77/scripts/tactics_v83.gd",
+          "sha256": "9470d5695ed2f4cb2868c69c951a776d5bc202b0d8d5b978b0b255025d1eba8a"
+        },
+        {
+          "path": "assets/mana977_0.json",
+          "operation": "download",
+          "source": "updates/files/0.9.77/assets/mana977_0.json",
+          "sha256": "4fc755359468c1aebd0a00af4e7a629cff73baf193c1b0eeee124d0b8779375b"
+        },
+        {
+          "path": "assets/mana977_1.json",
+          "operation": "download",
+          "source": "updates/files/0.9.77/assets/mana977_1.json",
+          "sha256": "04d79962677c2d9c3670e9728e2be15bb785ada32cc1ffb70eff33baa93c3ad4"
+        }
+      ],
+      "from": "0.9.76",
+      "to": "0.9.77"
     }
   ]
 }
