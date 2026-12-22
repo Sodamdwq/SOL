@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.82",
+  "version": "0.9.83",
   "updates": [
     {
       "from": "0.2.0",
@@ -10885,6 +10885,42 @@
       ],
       "from": "0.9.81",
       "to": "0.9.82"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.83/project.godot",
+          "sha256": "07ea0c21b197201314a713e9140227e85daf2fa3bec4b3b3efdc5d337264e5ee"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.83/scripts/client_ui.gd",
+          "sha256": "f919221482ff6a90a45e3eda8e19f93724c87a680d77c3ec92d97ed9a8fc7cb9"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.83/scripts/season.gd",
+          "sha256": "91314edb43d32229135801fbb076c8e55de73e420e5dd4c127281bad12548798"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.83/scripts/tactics_v83.gd",
+          "sha256": "d754c60578665cab4ad16467ab58ad5a48b02f66972bc4cb8a59b5fe3aec7141"
+        },
+        {
+          "path": "scripts/terrain978.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.83/scripts/terrain978.gd",
+          "sha256": "1de782ef0804c88e112c186331ea42bbfc5699258778d3fc48c69a5c7a6acd25"
+        }
+      ],
+      "from": "0.9.82",
+      "to": "0.9.83"
     }
   ]
 }
