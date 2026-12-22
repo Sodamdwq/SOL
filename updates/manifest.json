@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.85",
+  "version": "0.9.86",
   "updates": [
     {
       "from": "0.2.0",
@@ -11077,6 +11077,84 @@
       ],
       "from": "0.9.84",
       "to": "0.9.85"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.86/project.godot",
+          "sha256": "a50e56149d6370ab40918b3893f416d9a3e3e4574b093f5855a5d265f25f1851"
+        },
+        {
+          "path": "Main.tscn",
+          "operation": "download",
+          "source": "updates/files/0.9.86/Main.tscn",
+          "sha256": "b7caa290005539cf9a84da3d254f362858f5dab30977c76ead3230e17f9f1326"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.86/scripts/client_ui.gd",
+          "sha256": "b59261e2442002d049d0e1708a1dd3bce525e1c46f0ad70971fe988a678b42d4"
+        },
+        {
+          "path": "scripts/equipment986.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.86/scripts/equipment986.gd",
+          "sha256": "695886a88379c71942b5e4d9df868e4ffb69da5fc35c598f9ed7bf828082ed34"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.86/scripts/items_v89.gd",
+          "sha256": "20323c98e8e1aa96221ca461b986d2c63433f6d593002edf24492e08d7a35789"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.86/scripts/main.gd",
+          "sha256": "6fc9f533359ddff5b4e5f7f7d5650ae7d1899cefdf348ce9c521877ae15d8a14"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.86/scripts/presentation_v814.gd",
+          "sha256": "1d02426f5789ebf27eb332aeb90daadf9fe83125713b2766fe2c14e8e46b5477"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.86/scripts/season.gd",
+          "sha256": "5600907da531c55e0025c5898274c4c5c95d51e16afbf619065e9163d31b5643"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.86/scripts/upgrade.gd",
+          "sha256": "ae630eeabe9c9ddcf0a36eab64725ac63713fc040e5a267e4306f48e718560e9"
+        },
+        {
+          "path": "assets/equipment986_0.json",
+          "operation": "download",
+          "source": "updates/files/0.9.86/assets/equipment986_0.json",
+          "sha256": "69f0c9f3cd99bc5e2a26a5205cb8839c4da38d8d57ac62053ab6003f4ca58417"
+        },
+        {
+          "path": "assets/equipment986_1.json",
+          "operation": "download",
+          "source": "updates/files/0.9.86/assets/equipment986_1.json",
+          "sha256": "29b539ad06672dcd7ea5f933839c908426012f60d759e0df1b2fa41e2eecb572"
+        },
+        {
+          "path": "assets/equipment986_2.json",
+          "operation": "download",
+          "source": "updates/files/0.9.86/assets/equipment986_2.json",
+          "sha256": "0be28b6cd4d4901e3569a7f053f227194469143a15186bdc7cf7f6d167fce716"
+        }
+      ],
+      "from": "0.9.85",
+      "to": "0.9.86"
     }
   ]
 }
