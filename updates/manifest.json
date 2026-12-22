@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.83",
+  "version": "0.9.84",
   "updates": [
     {
       "from": "0.2.0",
@@ -10921,6 +10921,42 @@
       ],
       "from": "0.9.82",
       "to": "0.9.83"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.84/project.godot",
+          "sha256": "fce5995d69f37fdd0de11c89b324ae30a05456a6b7b310bf65baccd0353de5dd"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.84/scripts/aram_v71.gd",
+          "sha256": "7021808f4975062d24fcae1cde5040cefec48b88e5ae7b233444162fecb5e813"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.84/scripts/client_ui.gd",
+          "sha256": "71fde39a71f9a27fd87c6fd59b2747d11efffa7adf36b618b454ddd3f740387a"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.84/scripts/season.gd",
+          "sha256": "1209075381396668f56f7ffec03fa0623a19748d6b5026a5e3cf8fb87a3cb824"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.84/scripts/tactics_v83.gd",
+          "sha256": "c8f89fc2d3fb5282f983211bda79ebbee11d73dceb615aeeb636f0f09003451c"
+        }
+      ],
+      "from": "0.9.83",
+      "to": "0.9.84"
     }
   ]
 }
