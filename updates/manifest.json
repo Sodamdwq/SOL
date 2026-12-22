@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.78",
+  "version": "0.9.79",
   "updates": [
     {
       "from": "0.2.0",
@@ -10507,6 +10507,102 @@
       ],
       "from": "0.9.77",
       "to": "0.9.78"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.79/project.godot",
+          "sha256": "b2b6f0659c959409c806fdffc0d85bb7a284af450a51c9d9c3f057cb1878c22a"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/aram_v71.gd",
+          "sha256": "81c129854ee346017f5fd5bbc20274516b17b86eedfd35cabed818fa26cff846"
+        },
+        {
+          "path": "scripts/causeway933.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/causeway933.gd",
+          "sha256": "b3fff736ca3c9503b7a0038d1f3961c7a8aa3fb0d0909503651477d9036e6760"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/client_ui.gd",
+          "sha256": "1895bb3898969d094c57b4750a859c316c7b0c494dd9514caa6de5fb5b6959d0"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/combat.gd",
+          "sha256": "bbcf9378261f468d3587743edfb23fb2e395ca348704f814a982751bea252e4f"
+        },
+        {
+          "path": "scripts/combat_art917.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/combat_art917.gd",
+          "sha256": "5971dbd19b7027451d6f7fac43d8786707c8f54218af7d63ba0246aa8df642b1"
+        },
+        {
+          "path": "scripts/items_v89.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/items_v89.gd",
+          "sha256": "a15816186bbcf9812cef5404b8332b1c1a133f9e913eab31d0be3b9aaf628192"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/main.gd",
+          "sha256": "48cacb70a8f1fe30e3b6b60bae0fc28716786b098e228741dd3e70df12438f20"
+        },
+        {
+          "path": "scripts/minimap.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/minimap.gd",
+          "sha256": "412cdcad90340347417be7a2ffc88a3b90e695d489e0a4a5eae1ebdcf68ee98d"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/presentation_v814.gd",
+          "sha256": "7a93a34c6614559d15287bc2aee557ee159a19038542f6fedfc316d7109f46bc"
+        },
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/reforge_v72.gd",
+          "sha256": "2fc0b456f49cc55949de0a319988f434ab43157e6fe9e8e3b9bee94d47f4f1d1"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/season.gd",
+          "sha256": "f3ced8b9ce6f478d56ddf70ecb00a740403343ec2dda436eba43b89783c18475"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/shop_v73.gd",
+          "sha256": "222d8b3c08588221768775f0c980f4cfbdf0c5fb1bcaa29cc23325976a80fef3"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/tactics_v83.gd",
+          "sha256": "db8edeea85906056351c36e524e769881482e3fdd9c6244eef2d67b1a33a099d"
+        },
+        {
+          "path": "scripts/terrain978.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.79/scripts/terrain978.gd",
+          "sha256": "fda5236a1bfb06e4b47d152a4d2df216ec5ac2495305dcf24ea63bf81bc381ce"
+        }
+      ],
+      "from": "0.9.78",
+      "to": "0.9.79"
     }
   ]
 }
