@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.86",
+  "version": "0.9.87",
   "updates": [
     {
       "from": "0.2.0",
@@ -11155,6 +11155,48 @@
       ],
       "from": "0.9.85",
       "to": "0.9.86"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.87/project.godot",
+          "sha256": "d5682c6bd677654d120b130e804b08edb2a09e91619d7a510f92c033ddb74e91"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.87/scripts/client_ui.gd",
+          "sha256": "4607bdc4d70224fa66b0316ccd820cddc29919ce441ea8d77e6e31d0be49196e"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.87/scripts/season.gd",
+          "sha256": "7a26e5cbbe3426d1cdacba3c5a5064b1fef76e616951717319bb05b3d9b3079c"
+        },
+        {
+          "path": "assets/equipment986_0.json",
+          "operation": "download",
+          "source": "updates/files/0.9.87/assets/equipment986_0.json",
+          "sha256": "ccf73a6fbf7e69ea63ef5eece75b9277586755fd6f795e3b041fc0a9c2ade9e9"
+        },
+        {
+          "path": "assets/equipment986_1.json",
+          "operation": "download",
+          "source": "updates/files/0.9.87/assets/equipment986_1.json",
+          "sha256": "002ebc192f5e9fc9e5a3daedc02c8070485785b2fe01c97d77eb9dc18da26b92"
+        },
+        {
+          "path": "assets/equipment986_2.json",
+          "operation": "download",
+          "source": "updates/files/0.9.87/assets/equipment986_2.json",
+          "sha256": "8503cf4ed89a4af8f3c9a0d3db88766c06451841702d0a53eaefdfcf378c74ba"
+        }
+      ],
+      "from": "0.9.86",
+      "to": "0.9.87"
     }
   ]
 }
