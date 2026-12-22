@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.91",
+  "version": "0.9.92",
   "updates": [
     {
       "from": "0.2.0",
@@ -11401,6 +11401,72 @@
       ],
       "from": "0.9.90",
       "to": "0.9.91"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.92/project.godot",
+          "sha256": "0b845b7a742c357a2295e3a8042b551abb054267f29a5a1e91401fa5b6397df0"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.92/scripts/client_ui.gd",
+          "sha256": "1c0ab68b0a84ab883098b66b0bcb0d463970b791eddb38427a29c783bdb0bd10"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.92/scripts/season.gd",
+          "sha256": "76ba8ce68b23789ade57bb2817086777bbd4f09fb9c9b67949c9647e398c1398"
+        },
+        {
+          "path": "scripts/roster921.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.92/scripts/roster921.gd",
+          "sha256": "83a254c3945993dade2f18c7ccd90c8fd71e2c58a8329cbcbbcfc95d241d3bb8"
+        },
+        {
+          "path": "scripts/motion930.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.92/scripts/motion930.gd",
+          "sha256": "cc3f83fd5968bed47563241a8766c14e47fe31cf442ac3be3d4e9bc83af0151e"
+        },
+        {
+          "path": "scripts/kairon_art923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.92/scripts/kairon_art923.gd",
+          "sha256": "df163f16850d660f8762974b37f29b20297ceb5e56ba3a4d97b123afc17e9fe1"
+        },
+        {
+          "path": "assets/kairon992_0.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.92/assets/kairon992_0.b64",
+          "sha256": "2c264b952fc57503f5635d4188c7a385e2d58e5d4976535c9cd61458505c2099"
+        },
+        {
+          "path": "assets/kairon992_1.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.92/assets/kairon992_1.b64",
+          "sha256": "cc3d577c646a6717a62c987f26d322430815fd72b3116827658bca725a43a422"
+        },
+        {
+          "path": "assets/kairon992_2.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.92/assets/kairon992_2.b64",
+          "sha256": "7856aa655dec7f3f8bc374f85f916118cd1da286134688c4aaf73e2e462f40b7"
+        },
+        {
+          "path": "assets/kairon992_3.b64",
+          "operation": "download",
+          "source": "updates/files/0.9.92/assets/kairon992_3.b64",
+          "sha256": "60988e7d07aac960fbc26ff7d006ca82f6e9cd07a0b8e044e0d1258dc40eaf02"
+        }
+      ],
+      "from": "0.9.91",
+      "to": "0.9.92"
     }
   ]
 }
