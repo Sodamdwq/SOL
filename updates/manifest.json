@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.88",
+  "version": "0.9.89",
   "updates": [
     {
       "from": "0.2.0",
@@ -11299,6 +11299,48 @@
       ],
       "from": "0.9.87",
       "to": "0.9.88"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.89/project.godot",
+          "sha256": "c312ab08cf401838234b1a6703c96641e05dad82e432049a6b98625f19333ff9"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.89/scripts/client_ui.gd",
+          "sha256": "564595b69529aa56b5fb94caf53d368b218a23953fe73de0693115564eaac838"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.89/scripts/season.gd",
+          "sha256": "899cb7cfb54305d7679260b688f4eef3e0895b4a7396c1f9bf684a4c51d1c4c8"
+        },
+        {
+          "path": "scripts/audio_siege_v81.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.89/scripts/audio_siege_v81.gd",
+          "sha256": "c6aa70bea1a538443eb9c78333e6cbdd529ca77b96dba5777f0c204acdab7bca"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.89/scripts/combat.gd",
+          "sha256": "eef9b9b652e67d201a3c1e983f2411cb0feb05ceae17777aa421b4d0ed18fbea"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.89/scripts/presentation_v814.gd",
+          "sha256": "411942609e3b1ec9c51f5554e204ba73d971a635f7bd1f235760576cd953e54b"
+        }
+      ],
+      "from": "0.9.88",
+      "to": "0.9.89"
     }
   ]
 }
