@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.84",
+  "version": "0.9.85",
   "updates": [
     {
       "from": "0.2.0",
@@ -10957,6 +10957,126 @@
       ],
       "from": "0.9.83",
       "to": "0.9.84"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.85/project.godot",
+          "sha256": "791cb802f727ba01d98a469983495ab082b48306db16d73251a69e72bfd4ab6b"
+        },
+        {
+          "path": "scripts/akane_v812.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/akane_v812.gd",
+          "sha256": "ee082f8974957a2f2c0f37044e990526319a2bddd5a11bd23bd67d8265daed54"
+        },
+        {
+          "path": "scripts/alice961.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/alice961.gd",
+          "sha256": "a55b8e06211bc653a58e2f13656c57f52271f3e08ed16f57b94d6c81c80937a8"
+        },
+        {
+          "path": "scripts/aram_v71.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/aram_v71.gd",
+          "sha256": "3a0639cc2f66c8cdc3e2a2044d216cddb2e5d2fd14398218f25b7ae5e755778f"
+        },
+        {
+          "path": "scripts/arena_v70.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/arena_v70.gd",
+          "sha256": "490a4c0965df1829817c25926354ab0c48c86e32ecfad5df26b39cd9a72e8c20"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/client_ui.gd",
+          "sha256": "a80a7f6b3f0f603cce7a8219476c6745e375093bc6d341ec6ebccb9235016254"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/data.gd",
+          "sha256": "54bdd81126e40f7b260ff47c21a6ce5182ffcf91c22f64eba51b8750e0ddc8e1"
+        },
+        {
+          "path": "scripts/kairon923.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/kairon923.gd",
+          "sha256": "090ca9f16358d13fbe3d6ba581ebd2c962561024609f02f74086fb485b1806a1"
+        },
+        {
+          "path": "scripts/kane_combat912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/kane_combat912.gd",
+          "sha256": "299fc8f1a22297f742d90a62a778da76d984133914d290d9967b5bbf23d2fa9c"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/main.gd",
+          "sha256": "f1a1e5b4ea766abaeddfadb96b62421755ebb28c833af9a97d44c633eaca7eac"
+        },
+        {
+          "path": "scripts/polish.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/polish.gd",
+          "sha256": "a141895c31e1df4e713e122f44288401c927c34a54455d2f9288003bb72893d3"
+        },
+        {
+          "path": "scripts/presentation_v814.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/presentation_v814.gd",
+          "sha256": "f47a1c8950fdd61f10c1bf4d6a8d2a9e11d46452ff90913a02a31858dcda8def"
+        },
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/reforge_v72.gd",
+          "sha256": "37f8acf50aace5a94e54bd8b18c335f3b389a2266dbf0fc10d09619a5aa0ccbf"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/season.gd",
+          "sha256": "dbd3b404784511193041ff8eac33aa5f39dc12e89efb70edddb6841ff4448359"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/shop_v73.gd",
+          "sha256": "5db2fba0c2f5fad4929946bef06c9836dd2fc0f5cdc984130b89f01719ab7fb0"
+        },
+        {
+          "path": "scripts/skill_tips968.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/skill_tips968.gd",
+          "sha256": "8a7581a07d96a02a71658af3b3de8da938da747baf4de451ee23dba9246a3f45"
+        },
+        {
+          "path": "scripts/spells935.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/spells935.gd",
+          "sha256": "49d784f96b3286a2c6848603b18a99dc6343f5ad8bf662a5523f8a76b9bd0d65"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/tactics_v83.gd",
+          "sha256": "8bb24c014b9530f18b9e578918d5519e475982e36e743a788f6d0e05dfd3a26d"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.85/scripts/upgrade.gd",
+          "sha256": "d7b92d569fa0a0f20df336ea1bae43d68bf081f29e1f45c7534028633b87189d"
+        }
+      ],
+      "from": "0.9.84",
+      "to": "0.9.85"
     }
   ]
 }
