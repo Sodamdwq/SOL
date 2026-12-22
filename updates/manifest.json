@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "0.9.87",
+  "version": "0.9.88",
   "updates": [
     {
       "from": "0.2.0",
@@ -11197,6 +11197,108 @@
       ],
       "from": "0.9.86",
       "to": "0.9.87"
+    },
+    {
+      "files": [
+        {
+          "path": "project.godot",
+          "operation": "download",
+          "source": "updates/files/0.9.88/project.godot",
+          "sha256": "a4f6d8016713c8c0fa68ad2e6338f7c50d1395a6eba827c6f20b1d0e9d2fd89b"
+        },
+        {
+          "path": "scripts/client_ui.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/client_ui.gd",
+          "sha256": "c9558eec003474d4c763d4ccdc3c55306ea9565645dd3efa55e507dd8ed523bc"
+        },
+        {
+          "path": "scripts/season.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/season.gd",
+          "sha256": "415077fb0cc05b35f23ca051e53dffa53d768f880e5942c274be758b8f132f22"
+        },
+        {
+          "path": "scripts/equipment986.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/equipment986.gd",
+          "sha256": "7a7f9f8b8ab2d4eb7f021119e3154ed8efe4d8a449eca4843bdf1f50874b49c2"
+        },
+        {
+          "path": "scripts/tactics_v83.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/tactics_v83.gd",
+          "sha256": "fcbe3a1cab57dee8804dd6f9ac59e2cd252bc4088921a65eca420b6df1e4343c"
+        },
+        {
+          "path": "scripts/reforge_v72.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/reforge_v72.gd",
+          "sha256": "3b5529598615ec0028d03e26680a3b9a2987c6469786f9c5141516224394681b"
+        },
+        {
+          "path": "scripts/main.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/main.gd",
+          "sha256": "72b96c7c3b7432ac40eb8120ce57efc2ff5be7f4af9f1ba849d33734e34f8185"
+        },
+        {
+          "path": "scripts/upgrade.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/upgrade.gd",
+          "sha256": "84d88a2a3f01702ac3fe0796c810d79566c54567732059caf22ec6e60bd077d5"
+        },
+        {
+          "path": "scripts/shop_v73.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/shop_v73.gd",
+          "sha256": "2089ec16ff7498de3ddcda3df6de6225b1b27e6ff7b86870319a9e4ff6a30c7e"
+        },
+        {
+          "path": "scripts/kane_combat912.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/kane_combat912.gd",
+          "sha256": "ea4721a79a15b43dca5de4ae9745b7ef35e47dfb76002739d1aa1d22ecfe1229"
+        },
+        {
+          "path": "scripts/data.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/data.gd",
+          "sha256": "a3895d60bc7f993820b8238b5b4c56358ff4fbf034afb227b680b0483684dc2e"
+        },
+        {
+          "path": "scripts/combat.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/combat.gd",
+          "sha256": "7e251f1fc93f8bef9cf613c8925c2bb9c3b9eb9e0d222baf02efb7586d9f1c2d"
+        },
+        {
+          "path": "scripts/skill_tips968.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/skill_tips968.gd",
+          "sha256": "f18d1ad0d45a6de53420e38fb427dd57ed44ef05f74c2d9561b969e989bd3b3c"
+        },
+        {
+          "path": "scripts/terrain978.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/terrain978.gd",
+          "sha256": "bfaadf124bb36bfcb9ee46663439fb5b9782d24cd3e926eb1a93f05d536fe8b2"
+        },
+        {
+          "path": "scripts/spells935.gd",
+          "operation": "download",
+          "source": "updates/files/0.9.88/scripts/spells935.gd",
+          "sha256": "49ad492bce5ec984cbe41b0759877dddba4a72fc0f2d3f1ed560e0c4c36d0ba3"
+        },
+        {
+          "path": "assets/equipment986_2.json",
+          "operation": "download",
+          "source": "updates/files/0.9.88/assets/equipment986_2.json",
+          "sha256": "9cc520ed17bf328d315c11805ba9c800652ad361fb090a20832adce99615f246"
+        }
+      ],
+      "from": "0.9.87",
+      "to": "0.9.88"
     }
   ]
 }
